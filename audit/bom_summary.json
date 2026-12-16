@@ -1,0 +1,658 @@
+{
+  "board": "hardware/pcie_accel_20l.kicad_pcb",
+  "board_sha256": "bac63a8cb2502cf093310ad6825a22fb73a96d86a88fddc82339bacf557f8c51",
+  "catalog": [
+    {
+      "lcsc": "C1525",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": "Basic",
+      "mpn": "CL05B104KO5NNNC",
+      "price_url": "https://jlcpcb.com/partdetail/C1525",
+      "qty": 91,
+      "usd_unit_by_lot": {
+        "1": 0.0021,
+        "5": 0.0021,
+        "100": 0.0013
+      }
+    },
+    {
+      "lcsc": "C730432",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C730432.html",
+      "library": "Extended",
+      "mpn": "CL05B224KQ5NNNC",
+      "price_url": "https://jlcpcb.com/partdetail/C730432",
+      "qty": 7,
+      "usd_unit_by_lot": {
+        "1": 0.0091,
+        "5": 0.0091,
+        "100": 0.0073
+      }
+    },
+    {
+      "lcsc": "C52923",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C52923.html",
+      "library": "Basic",
+      "mpn": "CL05A105KA5NQNC",
+      "price_url": "https://jlcpcb.com/partdetail/C52923",
+      "qty": 27,
+      "usd_unit_by_lot": {
+        "1": 0.0047,
+        "5": 0.0047,
+        "100": 0.0036
+      }
+    },
+    {
+      "lcsc": "C32949",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C32949.html",
+      "library": "Basic",
+      "mpn": "CL05C100JB5NNNC",
+      "price_url": "https://jlcpcb.com/partdetail/C32949",
+      "qty": 2,
+      "usd_unit_by_lot": {
+        "1": 0.0049,
+        "5": 0.0049,
+        "100": 0.0049
+      }
+    },
+    {
+      "lcsc": "C19702",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C19702.html",
+      "library": "Basic",
+      "mpn": "CL10A106KP8NNNC",
+      "price_url": "https://jlcpcb.com/partdetail/C19702",
+      "qty": 6,
+      "usd_unit_by_lot": {
+        "1": 0.0099,
+        "5": 0.0099,
+        "100": 0.0066
+      }
+    },
+    {
+      "lcsc": "C2880349",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C2880349.html",
+      "library": "Extended",
+      "mpn": "EDK107BBJ226MA-T",
+      "price_url": "https://jlcpcb.com/partdetail/C2880349",
+      "qty": 10,
+      "usd_unit_by_lot": {
+        "1": 0.191,
+        "5": 0.1528,
+        "100": 0.1159
+      }
+    },
+    {
+      "lcsc": "C45783",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C45783.html",
+      "library": "Basic",
+      "mpn": "CL21A226MAQNNNE",
+      "price_url": "https://jlcpcb.com/partdetail/C45783",
+      "qty": 60,
+      "usd_unit_by_lot": {
+        "1": 0.0731,
+        "5": 0.0587,
+        "100": 0.0451
+      }
+    },
+    {
+      "lcsc": "C16780",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C16780.html",
+      "library": "Basic",
+      "mpn": "CL21A476MQYNNNE",
+      "price_url": "https://jlcpcb.com/partdetail/C16780",
+      "qty": 40,
+      "usd_unit_by_lot": {
+        "1": 0.0375,
+        "5": 0.0301,
+        "100": 0.0221
+      }
+    },
+    {
+      "lcsc": "C28323",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C28323.html",
+      "library": "Basic",
+      "mpn": "CL21B105KBFNNNE",
+      "price_url": "https://jlcpcb.com/partdetail/C28323",
+      "qty": 60,
+      "usd_unit_by_lot": {
+        "1": 0.0233,
+        "5": 0.0166,
+        "100": 0.0145
+      }
+    },
+    {
+      "lcsc": "C15850",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C15850.html",
+      "library": "Basic",
+      "mpn": "CL21A106KAYNNNE",
+      "price_url": "https://jlcpcb.com/partdetail/C15850",
+      "qty": 40,
+      "usd_unit_by_lot": {
+        "1": 0.0221,
+        "5": 0.0167,
+        "100": 0.0124
+      }
+    },
+    {
+      "lcsc": "C72043",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C72043.html",
+      "library": "Extended",
+      "mpn": "19-217/GHC-YR1S2/3T",
+      "price_url": "https://jlcpcb.com/partdetail/C72043",
+      "qty": 1,
+      "usd_unit_by_lot": {
+        "1": 0.0239,
+        "5": 0.0239,
+        "100": 0.0239
+      }
+    },
+    {
+      "lcsc": "C72041",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C72041.html",
+      "library": "Extended",
+      "mpn": "19-217/BHC-ZL1M2RY/3T",
+      "price_url": "https://jlcpcb.com/partdetail/C72041",
+      "qty": 1,
+      "usd_unit_by_lot": {
+        "1": 0.0218,
+        "5": 0.0218,
+        "100": 0.0218
+      }
+    },
+    {
+      "lcsc": "C729291",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C729291.html",
+      "library": "Extended",
+      "mpn": "LC191JFCT-UEI",
+      "price_url": "https://jlcpcb.com/partdetail/C729291",
+      "qty": 1,
+      "usd_unit_by_lot": {
+        "1": 0.0164,
+        "5": 0.0164,
+        "100": 0.0164
+      }
+    },
+    {
+      "lcsc": "C2290",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C2290.html",
+      "library": "Basic",
+      "mpn": "KT-0603W",
+      "price_url": "https://jlcpcb.com/partdetail/C2290",
+      "qty": 1,
+      "usd_unit_by_lot": {
+        "1": 0.0123,
+        "5": 0.0123,
+        "100": 0.0123
+      }
+    },
+    {
+      "lcsc": "C5372809",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C5372809.html",
+      "library": "Extended",
+      "mpn": "PZ127-2-05-Z",
+      "price_url": "https://jlcpcb.com/partdetail/C5372809",
+      "qty": 1,
+      "usd_unit_by_lot": {
+        "1": 0.134,
+        "5": 0.134,
+        "100": 0.1067
+      }
+    },
+    {
+      "lcsc": "C25744",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C25744.html",
+      "library": "Basic",
+      "mpn": "0402WGF1002TCE",
+      "price_url": "https://jlcpcb.com/partdetail/C25744",
+      "qty": 14,
+      "usd_unit_by_lot": {
+        "1": 0.0009,
+        "5": 0.0009,
+        "100": 0.0007
+      }
+    },
+    {
+      "lcsc": "C25130",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C25130.html",
+      "library": "Extended",
+      "mpn": "0402WGF6800TCE",
+      "price_url": "https://jlcpcb.com/partdetail/C25130",
+      "qty": 4,
+      "usd_unit_by_lot": {
+        "1": 0.001,
+        "5": 0.001,
+        "100": 0.001
+      }
+    },
+    {
+      "lcsc": "C25879",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C25879.html",
+      "library": "Basic",
+      "mpn": "0402WGF2201TCE",
+      "price_url": "https://jlcpcb.com/partdetail/C25879",
+      "qty": 3,
+      "usd_unit_by_lot": {
+        "1": 0.0011,
+        "5": 0.0011,
+        "100": 0.0011
+      }
+    },
+    {
+      "lcsc": "C17168",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C17168.html",
+      "library": "Basic",
+      "mpn": "0402WGF0000TCE",
+      "price_url": "https://jlcpcb.com/partdetail/C17168",
+      "qty": 2,
+      "usd_unit_by_lot": {
+        "1": 0.001,
+        "5": 0.001,
+        "100": 0.001
+      }
+    },
+    {
+      "lcsc": "C53454381",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C53454381.html",
+      "library": "Extended",
+      "mpn": "XL2EL89CKI-111YLC-25M",
+      "price_url": "https://jlcpcb.com/partdetail/C53454381",
+      "qty": 1,
+      "usd_unit_by_lot": {
+        "1": 0.0778,
+        "5": 0.0778,
+        "100": 0.0613
+      }
+    }
+  ],
+  "catalog_date": "2026-12-14",
+  "cny_per_usd": 7.2,
+  "common_bom_by_lot": [
+    {
+      "boards": 1,
+      "cny_lot": 78.03,
+      "cny_per_board": 78.03,
+      "usd_lot": 10.84,
+      "usd_per_board": 10.837
+    },
+    {
+      "boards": 5,
+      "cny_lot": 312.37,
+      "cny_per_board": 62.47,
+      "usd_lot": 43.39,
+      "usd_per_board": 8.677
+    },
+    {
+      "boards": 100,
+      "cny_lot": 4818.6,
+      "cny_per_board": 48.19,
+      "usd_lot": 669.25,
+      "usd_per_board": 6.6925
+    }
+  ],
+  "common_bom_cny": 78.03,
+  "common_bom_usd": 10.837,
+  "concept_placeholders": [
+    {
+      "reference": "U1",
+      "suggestion": "AMD Versal Prime • new BGA, power tree and I/O map required",
+      "value": "NOVA_AX16_BGA400"
+    },
+    {
+      "reference": "U2",
+      "suggestion": "Micron MT60B2G8HB DDR5 x8 • replace custom ball map and retrain memory",
+      "value": "DDR5_x8_FBGA"
+    },
+    {
+      "reference": "U3",
+      "suggestion": "Micron MT60B2G8HB DDR5 x8 • replace custom ball map and retrain memory",
+      "value": "DDR5_x8_FBGA"
+    },
+    {
+      "reference": "U4",
+      "suggestion": "Micron MT60B2G8HB DDR5 x8 • replace custom ball map and retrain memory",
+      "value": "DDR5_x8_FBGA"
+    },
+    {
+      "reference": "U5",
+      "suggestion": "Micron MT60B2G8HB DDR5 x8 • replace custom ball map and retrain memory",
+      "value": "DDR5_x8_FBGA"
+    },
+    {
+      "reference": "U6",
+      "suggestion": "Skyworks Si5341 • remap clock outputs, package and rails",
+      "value": "LowJitter_PLL_2OUT_QFN20"
+    },
+    {
+      "reference": "U8",
+      "suggestion": "TI TCA9535 • redesign pin map and I²C strap network",
+      "value": "I2C_IO16_QFN24"
+    },
+    {
+      "reference": "U9",
+      "suggestion": "TI TPSM846C23 • reselect module and compensation for 1.1V",
+      "value": "VDDQ_Buck_12A_LGA"
+    },
+    {
+      "reference": "U10",
+      "suggestion": "Infineon XDPE12284C • redesign PWM and sensing",
+      "value": "DIGITAL_PWM_4PH_QFN32"
+    },
+    {
+      "reference": "U11",
+      "suggestion": "MPS MP86945A family • recheck continuous current, cooling and land pattern",
+      "value": "DrMOS_60A_6x6"
+    },
+    {
+      "reference": "U12",
+      "suggestion": "MPS MP86945A family • recheck continuous current, cooling and land pattern",
+      "value": "DrMOS_60A_6x6"
+    },
+    {
+      "reference": "U13",
+      "suggestion": "MPS MP86945A family • recheck continuous current, cooling and land pattern",
+      "value": "DrMOS_60A_6x6"
+    },
+    {
+      "reference": "U14",
+      "suggestion": "MPS MP86945A family • recheck continuous current, cooling and land pattern",
+      "value": "DrMOS_60A_6x6"
+    }
+  ],
+  "cpl_angle_changes": [
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C1"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C2"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C3"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C4"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C5"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C6"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C7"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C8"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C9"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C10"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C11"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C12"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C13"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C14"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C15"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C16"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C17"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C18"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C19"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C20"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C21"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C22"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C23"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C24"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C25"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C26"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C27"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C28"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C29"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C30"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C31"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C32"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C100"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C101"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C102"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C103"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C104"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C105"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C106"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C107"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C108"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C109"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C122"
+    },
+    {
+      "cpl_deg": 90.0,
+      "kicad_deg": 0.0,
+      "reference": "C123"
+    }
+  ],
+  "cpl_basis": "KiCad absolute X, -Y in mm, CCW. R/C long axis relative to horizontal.",
+  "csv_designators": 398,
+  "csv_scope": "Full audit",
+  "currency": "USD",
+  "engineering_review": [
+    {
+      "reason": "Extended references only • CND-tek C50159077 host 38P + C50159078 cage • verify full assembly, pinout, holes and panel",
+      "reference": "J2"
+    },
+    {
+      "reason": "Extended references only • CND-tek C50159077 host 38P + C50159078 cage • verify full assembly, pinout, holes and panel",
+      "reference": "J3"
+    },
+    {
+      "reason": "Extended references only • HCTL HC-5557-2*4AW C2845789 4.2mm • verify PCIe keying, sense, current and mounting",
+      "reference": "J5"
+    },
+    {
+      "reason": "Extended references only • FXL0840-R22-M C5359190 220nH 8.8×8.2mm, 36A rated / 60A saturation only • reselect for thermal load",
+      "reference": "L1"
+    },
+    {
+      "reason": "Extended references only • FXL0840-R22-M C5359190 220nH 8.8×8.2mm, 36A rated / 60A saturation only • reselect for thermal load",
+      "reference": "L2"
+    },
+    {
+      "reason": "Extended references only • FXL0840-R22-M C5359190 220nH 8.8×8.2mm, 36A rated / 60A saturation only • reselect for thermal load",
+      "reference": "L3"
+    },
+    {
+      "reason": "Extended references only • FXL0840-R22-M C5359190 220nH 8.8×8.2mm, 36A rated / 60A saturation only • reselect for thermal load",
+      "reference": "L4"
+    },
+    {
+      "reason": "Extended references only • BOYAMICRO BY25FQ256ESSIG C46638715 2.7–3.6V SOP8-208mil, check span. Winbond W25Q256JVFIM C2641269 is SOIC-16, needs redesign",
+      "reference": "U7"
+    }
+  ],
+  "excluded_board_features": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "J1"
+  ],
+  "feeder_basis": "One load per SMD SKU per side",
+  "feeder_loads_by_library": {
+    "Basic": 14,
+    "Extended": 7
+  },
+  "kicad_angles_deg": {
+    "0.0": 398
+  },
+  "layers": {
+    "Bottom": 205,
+    "Top": 193
+  },
+  "library_counts": {
+    "Basic": 346,
+    "Extended": 26
+  },
+  "matched_lcsc_count": 372,
+  "matched_lcsc_percent": 93.4673,
+  "matched_unique_skus": 20,
+  "production_ready": false,
+  "smt_candidates": 371,
+  "smt_joints": 744,
+  "tht_review": [
+    "J4"
+  ],
+  "total_footprints": 398,
+  "total_pads": 2168,
+  "unique_skus_by_library": {
+    "Basic": 12,
+    "Extended": 8
+  }
+}

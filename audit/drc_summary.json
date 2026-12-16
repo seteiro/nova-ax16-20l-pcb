@@ -1,0 +1,133 @@
+{
+  "board": "hardware/pcie_accel_20l.kicad_pcb",
+  "board_sha256": "bac63a8cb2502cf093310ad6825a22fb73a96d86a88fddc82339bacf557f8c51",
+  "kicad_version": "10.0.6",
+  "drc": {
+    "raw": {
+      "report": "manufacturing/drc_raw.json",
+      "errors": 0,
+      "warnings": 0,
+      "unconnected": 0,
+      "exclusions": 0,
+      "exit_code": 0
+    },
+    "refilled": {
+      "report": "manufacturing/drc_refilled.json",
+      "errors": 0,
+      "warnings": 0,
+      "unconnected": 0,
+      "exclusions": 0,
+      "exit_code": 0
+    },
+    "ignored_checks": [
+      "missing_courtyard",
+      "track_not_centered_on_via",
+      "tuning_profile_track_geometries",
+      "footprint_filters_mismatch",
+      "footprint_type_mismatch"
+    ],
+    "schematic_parity_checked": false
+  },
+  "gerber_count": 27,
+  "gerber_job_count": 1,
+  "copper_layers": 20,
+  "drill": {
+    "PTH": {
+      "holes": 2028,
+      "by_diameter_mm": {
+        "0.300": 1990,
+        "0.560": 10,
+        "1.000": 20,
+        "1.550": 8
+      }
+    },
+    "NPTH": {
+      "holes": 4,
+      "by_diameter_mm": {
+        "3.180": 4
+      }
+    }
+  },
+  "ipc2581": {
+    "file": "manufacturing/ipc2581/pcie_accel_20l.xml",
+    "revision": "C",
+    "bytes": 48960896,
+    "sha256": "8c1b9365a279e144fd87c250f03078aba327eb8386072608a9a85b96a7ac0b60",
+    "conductor_layers": 20,
+    "components": 398,
+    "unique_set_net_attributes": 258,
+    "hole_counts": {
+      "VIA": 1990,
+      "NONPLATED": 4,
+      "PLATED": 38
+    },
+    "xml_well_formed": true,
+    "eda_import_tested": false
+  },
+  "renders": {
+    "resolution_px": [
+      2400,
+      1200
+    ],
+    "kicad_requested_px": [
+      2400,
+      1200
+    ],
+    "kicad_native_output_px": [
+      2384,
+      1176
+    ],
+    "transparent_padding_per_side_px": {
+      "left": 8,
+      "right": 8,
+      "top": 12,
+      "bottom": 12
+    },
+    "padding_command": "sips -p 1200 2400",
+    "rotation_deg": [
+      -18,
+      0,
+      0
+    ],
+    "zoom": 1.86,
+    "quality": "high",
+    "background": "transparent",
+    "component_models_in_source": 0,
+    "top": {
+      "file": "docs/figures/render_top_3d.png",
+      "nontransparent_bbox_px": [
+        100,
+        169,
+        2300,
+        1051
+      ]
+    },
+    "bottom": {
+      "file": "docs/figures/render_bottom_3d.png",
+      "nontransparent_bbox_px": [
+        100,
+        169,
+        2300,
+        1051
+      ]
+    }
+  },
+  "svg": {
+    "files": 22,
+    "copper_layers": 20,
+    "viewBox_mm": [
+      -0.05,
+      -0.05,
+      167.75,
+      69.0
+    ],
+    "viewport_margin_mm": 0.05,
+    "browser_pixel_check": "passed"
+  },
+  "fabrication_review": {
+    "status": "Rev 0.1 PoC - hold for DFM",
+    "bevel_deg_board": 20,
+    "bevel_deg_requested": 45,
+    "notes": "manufacturing/FAB_NOTES.md"
+  }
+}

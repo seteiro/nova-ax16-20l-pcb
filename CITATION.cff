@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the project revision and frozen PCB SHA-256 when comparing results."
+title: "NOVA AX16 — A 20-layer PCIe accelerator engineering review reference"
+type: software
+authors:
+  - name: "seteiro"
+    # email: "276597748+seteiro@users.noreply.github.com"
+# repository-code: "https://github.com/seteiro/nova-ax16-20l-pcb"
+version: "0.5"
+date-released: 2026-12-15
+license: CERN-OHL-S-2.0
+abstract: >-
+  Five revisions of an open hardware benchmark with KiCad sources, CAD and
+  simulation reviews, component mapping and offline copper and BOM viewers.
+  Rev 0.5 uses concept pinouts and remains on fabrication hold.
+  Frozen PCB SHA-256 is 90b9ac7ad349201c67c77f478d86bf69ef9c7d37b8a5b1f6ec9ff36e76cb0536.
+keywords:
+  - PCB
+  - KiCad
+  - signal integrity
+  - power integrity
+  - design for manufacturing

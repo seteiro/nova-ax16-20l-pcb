@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: file:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="NOVA AX16 • Rev 0.6. Explore six revisions of a 20-layer PCIe accelerator concept, its copper stack, audited BOM and review exports.">
+<link rel="icon" href="data:,">
+<title>NOVA AX16 — 20-layer PCIe Gen5 · Rev 0.6</title>
+<style>
+:root{color-scheme:dark;--bg:#09111c;--fg:#eef5ff;--sub:#a2b4ca;--aqua:#5cf2d6;--rule:#27374a;--panel:#0e1b2c;--gold:#ffc069;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}button{background:none;color:inherit;font:inherit;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--aqua);outline-offset:4px}
+a,button{transition:background .16s,color .16s,border-color .16s}
+a:hover,button:hover{color:var(--aqua)}
+html[lang=en] .zh,html[lang=zh-CN] .en,[hidden]{display:none!important}
+.wrap{max-width:1416px;padding:0 clamp(18px,5vw,78px);margin:auto}
+.row,nav,.brand,.actions,.switch,.btn,.status,.meta,.stage figcaption,.brand i{display:flex;align-items:center}
+.brand{font-weight:800;letter-spacing:.075em;font-size:20px;gap:12px}
+.brand i{gap:4px;transform:skewX(-28deg);margin:0 5px}
+.brand i:before,.brand i:after,.brand i b{content:"";width:6px;height:22px;background:var(--aqua)}
+header{border-bottom:1px solid var(--rule)}
+header .row{height:74px;gap:24px}
+nav{gap:32px;margin-left:auto;font-size:14px;color:#c5d1e0}
+#language,.btn,.switch button,.expand{border:1px solid #354960;border-radius:6px;font-size:14px;font-weight:550}
+#language{padding:5px 13px;margin-left:8px}
+.meta,.kicker,.identifier,.num,.size,code{font:12px/1.55 var(--mono)}
+.meta,.kicker{letter-spacing:.105em;color:var(--aqua);gap:14px}
+.hero{padding-top:58px;display:grid;grid-template-columns:36% 62%;gap:2%;align-items:center}
+.kicker,.meta{font-weight:600}
+.kicker{display:flex;align-items:center;gap:11px}
+.kicker:before{content:"";height:1px;width:25px;background:currentColor}
+h1{font-size:clamp(50px,5.25vw,76px);line-height:1.05;margin:22px 0 14px;font-weight:820;letter-spacing:-.065em;white-space:nowrap}
+h1 em{font-style:normal;color:var(--aqua)}
+.lead{font-size:clamp(19px,1.65vw,24px);letter-spacing:-.02em;font-weight:550;line-height:1.35}
+.spec{font:14px/1.8 var(--mono);color:var(--sub);margin:14px 0 30px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(362px,100%)}
+.actions .btn{padding-inline:10px}
+.actions .btn{justify-content:center}
+.actions .primary svg{width:22px;height:22px}
+.diagram{margin:auto;max-width:1120px}
+.license{display:flex;flex-wrap:wrap;gap:14px}
+.license a:hover{color:var(--aqua)}
+.btn{padding:13px 20px;gap:12px;line-height:1.55;background:var(--panel);white-space:nowrap}
+.btn svg,.file svg,.expand svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.btn:hover,#language:hover,.expand:hover{border-color:var(--aqua)}
+.primary{background:var(--aqua);border-color:var(--aqua);color:#052b29}
+.primary:hover{background:#b2fff0;color:#052b29}
+.stage{position:relative;background:radial-gradient(ellipse at 52% 51%,#22427199,transparent 74%),linear-gradient(#86baff09 1px,transparent 1px),linear-gradient(90deg,#86baff09 1px,transparent 1px);background-size:auto,34px 34px,34px 34px;padding:0 10px}
+.stage:before,.stage:after{content:"";position:absolute;width:13px;height:13px;border-color:#59718e}
+.stage:before{top:0;left:0;border-left:1px solid #59718e;border-top:1px solid #59718e}
+.stage:after{right:0;bottom:0;border-right:1px solid #59718e;border-bottom:1px solid #59718e}
+.stage img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 14px #02081090)}
+.stage>a{display:block}
+.stage figcaption{justify-content:space-between;gap:10px;padding:0 10px 12px}
+.identifier,.size,.num{color:var(--sub)}
+.switch{border:1px solid var(--rule);border-radius:7px;padding:3px;gap:3px;background:#08111d}
+.switch button{font-size:12px;padding:4px 13px;border:0;color:var(--sub)}
+.switch button[aria-pressed=true]{background:#213c53;color:var(--fg)}
+.expand{display:flex;padding:8px;color:var(--sub)}
+.status{gap:15px;padding:17px 21px;background:#221e1b;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;margin:36px 0 0;flex-wrap:wrap;font-size:14px;color:#f4d9b3}
+.status strong{color:var(--gold)}
+.status code{background:#3a2d1f;color:#ffd296;padding:2px 7px;border-radius:4px}
+.status a{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin:36px 0 58px}
+.metrics>div{padding-left:clamp(10px,1.9vw,30px);border-left:1px solid var(--rule)}
+.metrics>div:first-child{padding-left:0;border:0}
+dt{font-size:14px;color:var(--sub)}
+dd{font-size:clamp(29px,2.5vw,36px);line-height:1.15;letter-spacing:-.035em;margin:8px 0 6px;font-weight:650;font-variant-numeric:tabular-nums}
+dd small{font:16px var(--mono);letter-spacing:0;color:var(--aqua)}
+section.block{padding:54px 0 64px;border-top:1px solid var(--rule)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:8px 0 28px}
+h2{font-size:clamp(26px,2.45vw,36px);letter-spacing:-.04em;line-height:1.25;font-weight:670}
+.section-head>a,.cta{color:var(--aqua);font-size:14px}
+.history{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:22px}
+.history article{background:var(--panel);padding:20px 18px;border:1px solid var(--rule);border-radius:8px}
+.history .latest{background:#0e2b30;border-color:#296b69}
+.history .latest .num,.latest h3{color:var(--aqua)}
+h3{margin:10px 0 8px;font-size:17px;line-height:1.45}
+.history p{font-size:14px;color:#b5c7da}
+.chart{display:block;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.chart img{display:block;width:100%;height:auto}
+.chart:hover,.file:hover{border-color:var(--aqua)}
+.note{color:var(--sub);font-size:14px;margin-top:15px;max-width:960px;line-height:1.75}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.file{background:var(--panel);border:1px solid var(--rule);border-radius:8px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:20px}
+.file b{font-size:16px}
+.file svg{grid-column:2;grid-row:1/3;color:var(--aqua)}
+.file .size{grid-column:1}
+.closing{margin-top:26px;gap:13px 24px;flex-wrap:wrap}
+.closing a{border-bottom:1px solid #446575;font-size:14px;color:#c3e7f1}
+.closing a:hover{color:var(--aqua)}
+footer{border-top:1px solid var(--rule);padding:24px 0 42px}
+footer .row{justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer code{color:var(--sub);overflow-wrap:anywhere}
+@media(max-width:1120px){.history{grid-template-columns:repeat(3,1fr)}.metrics .identifier{font-size:10px}.metrics dt{font-size:12px}.metrics dd{font-size:28px}.wrap{padding:0 4vw}.hero{grid-template-columns:40% 58%}.btn{padding:12px 15px}.status{gap:9px}.history article{padding:15px 12px}.history h3{font-size:15px}.history p{font-size:13px}}
+@media(max-width:860px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding-top:40px}.stage{max-width:710px;width:100%;align-self:center}.spec{margin:10px 0 21px}.status{margin-top:22px}.history{grid-template-columns:repeat(2,1fr)}.metrics>div:last-child{grid-column:1/-1}.files{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr);gap:26px 16px}.metrics>div:nth-child(odd){padding-left:0;border:0}.metrics>div:nth-child(even){padding-left:18px}nav{gap:20px}nav a:first-child{display:none}.status a{margin-left:0}.metrics{margin-bottom:38px}.hero h1{font-size:clamp(42px,11vw,74px)}}
+@media(max-width:540px){header .row{height:60px;gap:5px}.wrap{padding:0 18px}.brand{font-size:16px;gap:8px}.brand i{gap:3px}.brand i:before,.brand i:after,.brand i b{width:4px;height:17px}nav{font-size:13px;gap:15px}#language{font-size:12px;padding:4px 9px}.spec{font-size:12px}.btn{padding:11px 13px;gap:8px}.actions{gap:9px}.stage{padding:0}.stage figcaption{padding:0 9px 10px}.stage .identifier{font-size:10px}.switch button{padding:4px 9px}.status{padding:15px;font-size:13px}.status p{width:100%}.metrics dt{font-size:13px}.metrics dd{font-size:27px}.metrics small{font-size:13px}.identifier{font-size:11px}.files{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:10px;margin-bottom:20px}section.block{padding:34px 0 40px}.file{padding:17px}.meta,.kicker{font-size:11px}.closing{gap:12px 17px}}
+@media(max-width:540px){nav a[href="#architecture"]{display:none}}
+@media(max-width:360px){nav a[href="#history"]{display:none}.actions .btn{padding:10px 7px;gap:6px}.history{grid-template-columns:1fr}.stage .identifier{display:none}.btn{font-size:13px}.metrics dd{font-size:24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.7 7.2v9.6L12 22l9.3-5.2V7.2ZM3 7.2l9 5 9-5M12 12.2V22M7.5 4.6l9.2 5.1"/></symbol>
+ <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+ <symbol id="grow" viewBox="0 0 24 24"><path d="M14 3h7v7M10 21H3v-7M21 3l-7 7M3 21l7-7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+</svg>
+<header><div class="wrap row">
+ <div class="brand"><i aria-hidden="true"><b></b></i>NOVA</div>
+ <nav><a href="#overview"><span class="zh">板卡概览</span><span class="en">Overview</span></a><a href="#architecture"><span class="zh">系统架构</span><span class="en">Architecture</span></a><a href="#history"><span class="zh">版本演进</span><span class="en">History</span></a><a href="#files"><span class="zh">下载</span><span class="en">Files</span></a></nav>
+ <button id="language" aria-label="切换语言 / Language">English</button>
+</div></header>
+<main class="wrap" id="overview">
+ <div class="hero">
+  <div>
+   <div class="kicker">OPEN HARDWARE &nbsp; / &nbsp; REV 0.6</div>
+   <h1>NOVA <em>AX16</em></h1>
+   <p class="lead"><span class="zh">20 层 PCIe Gen5 加速卡参考设计</span><span class="en">20-layer PCIe Gen5 accelerator concept</span></p>
+   <p class="spec">PCIe ×16 &nbsp; / &nbsp; 2 × QSFP28 &nbsp; / &nbsp; DDR5</p>
+   <div class="actions">
+    <a class="btn primary" id="interactive" href="viewer3d.html"><svg aria-hidden="true"><use href="#cube"/></svg><span class="zh">360° 整卡 3D</span><span class="en">360° 3D</span></a>
+    <a class="btn" href="layer-viewer-rev06.html"><svg aria-hidden="true"><use href="#stack"/></svg><span class="zh">20 层透视</span><span class="en">20-layer X-ray</span></a>
+    <a class="btn" href="#mechanical"><svg aria-hidden="true"><use href="#down"/></svg><span class="zh">结构图纸</span><span class="en">Drawings</span></a>
+    <a class="btn" href="ibom_rev06.html"><svg aria-hidden="true"><use href="#list"/></svg><span class="zh">交互式 BOM</span><span class="en">Explore BOM</span></a>
+   </div>
+  </div>
+  <figure class="stage">
+   <a id="front" href="figures/render_top_3d_rev06.png"><img width="4064" height="2016" src="figures/render_top_3d_rev06.png" alt="Rev 0.6 正面光追，双光笼、主控和四相供电 / Front ray trace with cages, ASIC and four phases"></a>
+   <a id="back" hidden href="figures/render_bottom_3d_rev06.png"><img width="4064" height="2016" src="figures/render_bottom_3d_rev06.png" alt="Rev 0.6 背面光追，核心去耦及供电 / Rear ray trace with core decoupling and power stages"></a>
+   <figcaption>
+    <div class="switch"><button data-face="front" aria-pressed="true"><span class="zh">正面</span><span class="en">Front</span></button><button data-face="back" aria-pressed="false"><span class="zh">背面</span><span class="en">Back</span></button></div>
+    <span class="identifier">167.65 × 68.90 × 1.57 mm</span>
+    <a class="expand" href="figures/render_top_3d_rev06.png" aria-label="查看原图 / Full resolution"><svg aria-hidden="true"><use href="#grow"/></svg></a>
+   </figcaption>
+  </figure>
+ </div>
+ <div class="status">
+  <strong>Engineering Review Reference</strong><code>production_ready=false</code>
+  <p><span class="zh">概念芯片与球图尚未验证，暂停制造、装配与上电。</span><span class="en">Concept pinouts remain unverified. Hold fabrication, assembly and power-up.</span></p>
+  <a href="ERRATA.md"><span class="zh">签核边界</span><span class="en">Open issues</span> ↗</a>
+ </div>
+ <dl class="metrics">
+  <div><dt><span class="zh">图板一致的位号</span><span class="en">Matched references</span></dt><dd>524<small>/524</small></dd><span class="identifier">2,461 PADS · 8 SHEETS</span></div>
+  <div><dt><span class="zh">PCIe 双窗越限对数</span><span class="en">PCIe TDR misses</span></dt><dd>0 / 0 / 0</dd><span class="identifier">−5% · NOM · +5%</span></div>
+  <div><dt><span class="zh">VDDQ 最差正线压降</span><span class="en">Worst VDDQ drop</span></dt><dd>8.081 <small>mV</small></dd><span class="identifier">U2.D7 · 8 A · 85 °C</span></div>
+  <div><dt><span class="zh">核心 PDN 压力峰值</span><span class="en">Stressed core PDN</span></dt><dd>2.429 <small>mΩ</small></dd><span class="identifier">C80 · L120 · 2× ESR</span></div>
+  <div><dt><span class="zh">同面庭院间距</span><span class="en">Courtyard spacing</span></dt><dd>≥ 0.200 <small>mm</small></dd><span class="identifier">529 COURTYARDS</span></div>
+ </dl>
+ <section class="block" id="architecture">
+  <div class="meta">01 &nbsp; / &nbsp; SYSTEM</div>
+  <div class="section-head"><h2><span class="zh">电源、数据与管理总线</span><span class="en">Power, data and management buses</span></h2><a href="figures/system_block_diagram.svg"><span class="zh">查看矢量原图</span><span class="en">Open full SVG</span> ↗</a></div>
+  <a class="chart diagram" href="figures/system_block_diagram.svg"><img width="1440" height="1320" src="figures/system_block_diagram.svg" alt="双 12 V 合路、PCIe、DDR5、光口、复位联锁与 ESD / Rails, data, PCA9540B, interlock and ESD"></a>
+  <p class="note"><span class="zh">U17 PCA9540B 在两个 0x50 模块之间单选。U18、U19 分别监测合路后的 12 V 与 VDDQ，三级与门依次控制核心使能、就绪与本地复位。13 颗 TVS 保护接口控制线。</span><span class="en">U17 selects one of two modules at 0x50. Two supervisors sense the ORed input and VDDQ. Three AND gates qualify core enable, ready and local reset release. Thirteen TVS devices protect control lines.</span> <a class="cta" href="POWER_SEQUENCING_I2C.md"><span class="zh">时序与地址表</span><span class="en">Sequence and addresses</span> ↗</a></p>
+ </section>
+ <section class="block" id="mechanical">
+  <div class="meta">02 &nbsp; / &nbsp; MECHANICAL ASSEMBLY</div>
+  <div class="section-head"><h2><span class="zh">整卡结构与散热</span><span class="en">Hardware and cooling</span></h2><a id="explode-link" href="viewer3d.html#exploded"><span class="zh">打开 3D 爆炸视图</span><span class="en">Open exploded view</span> ↗</a></div>
+  <a class="chart" href="figures/mech_exploded_rev06.png"><img loading="lazy" width="3840" height="2160" src="figures/mech_exploded_rev06.png" alt="整卡结构分解图 / Cooler, front and rear thermal interfaces, 20-layer PCB, backplate and I/O bracket"></a>
+  <p class="note"><span class="zh">在 3D 页切换结构套件，拖动爆炸滑块查看 9 个正面接触台阶和背面导热区。524 个位号与三大结构件共 1,572 组检查，名义碰撞 0 次。正面高 32.00 mm，按双槽设计。背面 2.54 mm，限高余量 0.13 mm。</span><span class="en">Toggle hardware and drag the exploded view slider to inspect nine front seats and the rear thermal pads. The nominal screen found zero collisions in 1,572 checks across 524 references. Front height is 32.00 mm for a dual-slot target. The 2.54 mm rear stack leaves 0.13 mm.</span></p>
+  <p class="note"><strong style="color:var(--gold)"><span class="zh">热验证待完成</span><span class="en">Thermal hold</span></strong> · <span class="zh">45 °C 进风、6 m/s、核心 204 W 加其他 20 W 时，估算结温 143.43 °C，超出假设温限。仍需 CFD、风洞和实物验证。</span><span class="en">At 45 °C inlet and 6 m/s the 204 W core plus 20 W shared load projects to 143.43 °C. Validate with CFD, a wind tunnel and physical hardware.</span></p>
+  <div class="files">
+   <a class="file" href="../releases/rev06/mechanical/nova_ax16_full_assembly_rev06.step" download><b><span class="zh">整卡总装</span><span class="en">Complete assembly</span></b><span class="size">STEP AP214 · 30.9 MiB</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="file" href="../releases/rev06/mechanical/BRACKET_DRAWING_rev06.pdf"><b><span class="zh">I/O 挡板钣金图</span><span class="en">I/O bracket drawing</span></b><span class="size">PDF · A3 · SUS304</span><svg aria-hidden="true"><use href="#grow"/></svg></a>
+   <a class="file" href="../releases/rev06/mechanical/MECH_ASSEMBLY_DRAWING_rev06.pdf"><b><span class="zh">总装及 CNC 图</span><span class="en">Assembly and CNC drawings</span></b><span class="size">PDF · A3 · 2 SHEETS</span><svg aria-hidden="true"><use href="#grow"/></svg></a>
+  </div>
+  <div class="row closing">
+   <a href="../audit/mechanical_clearance_rev06.json"><span class="zh">逐位号间隙与热阻链</span><span class="en">Clearance and thermal audit</span> · JSON</a>
+   <a href="MECHANICAL_PCIE_CEM.md"><span class="zh">结构说明与公差</span><span class="en">Mechanical notes</span></a>
+   <a href="models/nova_ax16_mech_rev06.glb" download><span class="zh">结构网格</span><span class="en">Kit mesh</span> · GLB ↓</a>
+   <a href="../mech/build_mechanical_assembly.py" download><span class="zh">生成脚本</span><span class="en">Generator</span> · Python ↓</a>
+   <a href="../releases/rev06/mechanical/bracket_hhhl_rev06.step" download><span class="zh">挡板</span><span class="en">Bracket</span> · STEP ↓</a>
+   <a href="../releases/rev06/mechanical/bracket_hhhl_rev06.stl" download><span class="zh">挡板</span><span class="en">Bracket</span> · STL ↓</a>
+   <a href="../releases/rev06/mechanical/heatsink_rev06.step" download><span class="zh">散热器</span><span class="en">Cooler</span> · STEP ↓</a>
+   <a href="../releases/rev06/mechanical/heatsink_rev06.stl" download><span class="zh">散热器</span><span class="en">Cooler</span> · STL ↓</a>
+   <a href="../releases/rev06/mechanical/backplate_rev06.step" download><span class="zh">背板</span><span class="en">Backplate</span> · STEP ↓</a>
+   <a href="../releases/rev06/mechanical/backplate_rev06.stl" download><span class="zh">背板</span><span class="en">Backplate</span> · STL ↓</a>
+  </div>
+ </section>
+ <section class="block" id="history">
+  <div class="meta">03 &nbsp; / &nbsp; REV 0.1 → 0.6</div>
+  <div class="section-head"><h2><span class="zh">六代板卡的设计演进</span><span class="en">Six design revisions</span></h2><a href="figures/rev01_to_rev06_evolution.png"><span class="zh">查看 4K 对照图</span><span class="en">Open the 4K comparison</span> ↗</a></div>
+  <div class="history">
+   <article><div class="num">0.1 &nbsp; / &nbsp; 398 REF</div><h3><span class="zh">冻结基线</span><span class="en">Baseline</span></h3><p><span class="zh">139 个高速孔距地孔超过 1.2 mm。</span><span class="en">139 signal vias exceeded the 1.2 mm return limit.</span></p></article>
+   <article><div class="num">0.2 &nbsp; / &nbsp; 408 REF</div><h3><span class="zh">补齐回流地孔</span><span class="en">Return paths</span></h3><p><span class="zh">回流超距降至 0，最细线宽仅 42 µm。</span><span class="en">No distant returns. Minimum trace width fell to 42 µm.</span></p></article>
+   <article><div class="num">0.3 &nbsp; / &nbsp; 454 REF</div><h3><span class="zh">恢复 3 mil 线宽</span><span class="en">3 mil minimum</span></h3><p><span class="zh">低于 3 mil 的线段从 4,750 条降至 0。</span><span class="en">All 4,750 segments below 3 mil cleared.</span></p></article>
+   <article><div class="num">0.4 &nbsp; / &nbsp; 455 REF</div><h3><span class="zh">补齐分层原理图</span><span class="en">Eight sheets</span></h3><p><span class="zh">板厚降至 1.57 mm，红队发现 24 处 IPC 错位。</span><span class="en">1.57 mm stack. Review found 24 misplaced IPC pins.</span></p></article>
+   <article><div class="num">0.5 &nbsp; / &nbsp; 467 REF</div><h3><span class="zh">修正引脚与供电</span><span class="en">Pins and power</span></h3><p><span class="zh">IPC 错位清零，新增 36 处核心馈电与 12 颗去耦。</span><span class="en">IPC offsets resolved. 36 new feeds and 12 extra capacitors.</span></p></article>
+   <article class="latest"><div class="num">0.6 &nbsp; / &nbsp; 524 REF</div><h3><span class="zh">电源联锁与保护</span><span class="en">Power interlock</span></h3><p><span class="zh">新增 57 个位号，PCIe 三个介质角落均通过双窗筛查。</span><span class="en">57 new parts. All 33 PCIe pairs pass both windows at three corners.</span></p></article>
+  </div>
+  <a class="chart" href="figures/rev01_to_rev06_evolution.png"><img width="3840" height="2160" src="figures/rev01_to_rev06_evolution.png" alt="六代板卡光追与镜像残铜差 / Six board renders and copper balance"></a>
+  <p class="note"><span class="zh">以上为 CAD 检查和模型结果。19 层介质同步减薄 5% 时，16 对 QSFP 的静态阻抗全部偏低（93.647–94.584 Ω），即使双窗 TDR 通过也须验证实板。核心 PDN 压力工况叠加有效容值 −20%、局部电感 +20% 与器件 ESR 翻倍。</span><span class="en">These are CAD checks and simulations. With all 19 dielectrics 5% thinner, all 16 QSFP static estimates fall below 95 Ω despite passing both TDR windows. Core PDN stress combines 80% effective capacitance, 120% local inductance and double device ESR.</span></p>
+ </section>
+ <section class="block" id="files">
+  <div class="meta">04 &nbsp; / &nbsp; REV 0.6</div>
+  <div class="section-head"><h2><span class="zh">工程评审文件</span><span class="en">Engineering review files</span></h2><a href="../releases/SHA256SUMS.txt">SHA-256 ↗</a></div>
+  <div class="files">
+   <a class="file" href="../releases/rev06/manufacturing/pcie_accel_20l_rev06_schematics.pdf"><b><span class="zh">八页原理图</span><span class="en">8-sheet schematic</span></b><span class="size">PDF · 2.3 MiB</span><svg aria-hidden="true"><use href="#grow"/></svg></a>
+   <a class="file" href="../releases/rev06/mechanical/nova_ax16_20l_rev06.step" download><b><span class="zh">装件 PCB</span><span class="en">Populated PCB</span></b><span class="size">STEP · 23.5 MiB</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="file" href="https://github.com/seteiro/nova-ax16-20l-pcb/releases/download/v0.6.0/nova-ax16-20l-rev06-release.zip" download><b><span class="zh">制造评审包</span><span class="en">Release package</span></b><span class="size">ZIP · 53.2 MiB</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="file" href="../bom/bom_global_mpn.csv" download><b><span class="zh">全球采购 BOM</span><span class="en">Global BOM</span></b><span class="size">CSV · DigiKey / Mouser / LCSC</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="file" href="../bom/bom_jlcpcb_rev06.csv" download><b>JLCPCB BOM</b><span class="size">CSV · 74 GROUPS</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="file" href="../bom/cpl_jlcpcb_rev06.csv" download><b>JLCPCB CPL</b><span class="size">CSV · 524 REF</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+  </div>
+  <p class="note"><span class="zh">两份 BOM 都保留 524 个位号。498 个候选件待核准，另有 8 个 DNI、13 个概念器件和 5 个板内特征。模型含 70 处简化外形。ZIP 仅含 Rev 0.6 发布目录，双轨 BOM 与设计源文件单列。</span><span class="en">Both BOMs list 524 references. Review 498 candidates and exclude 8 DNI, 13 concepts and 5 board features. The model includes 70 simplified placements. The ZIP contains the Rev 0.6 release directory. Download the sourcing files and CAD separately.</span></p>
+  <p class="note"><strong style="color:var(--gold)"><span class="zh">装配冲突</span><span class="en">Assembly conflict</span></strong> · <span class="zh">IPC 仍指示装配全部 8 个 DNI，7 件共保留 92 个正面锡膏开口。装配变体与钢网待统一。</span><span class="en">IPC still requests all eight DNI parts. Seven retain 92 paste apertures. Reconcile the variant and stencil before any build.</span></p>
+  <div class="row closing">
+   <a href="../releases/rev06/manufacturing/FAB_DRAWING_rev06.pdf"><span class="zh">制造图</span><span class="en">Fabrication drawing</span> · PDF ↗</a>
+   <a href="../releases/rev06/manufacturing/ASSEMBLY_DRAWING_rev06.pdf"><span class="zh">装配图</span><span class="en">Assembly drawing</span> · PDF ↗</a>
+   <a href="../releases/rev06/manufacturing/pcie_accel_20l_rev06.d356" download>IPC-D-356A ↓</a>
+   <a href="PINOUT_NOVA_AX16.csv" download>U1 <span class="zh">引脚表</span><span class="en">Pinout</span> · CSV ↓</a>
+   <a href="../hardware/rev06/pcie_accel_20l_rev06.kicad_pcb" download>KiCad PCB ↓</a>
+   <a href="REV06_CHANGELOG.md"><span class="zh">变更记录</span><span class="en">Change log</span></a>
+   <a href="COST_ANALYSIS.md"><span class="zh">成本对照</span><span class="en">Cost comparison</span></a>
+   <a href="../audit/rev06_comparison.json"><span class="zh">仿真与审计</span><span class="en">Audit JSON</span></a>
+   <a href="../releases/rev06/si/channel_summary.csv"><span class="zh">49 对通道</span><span class="en">49 channels</span> · CSV</a>
+   <a href="figures/eye_32gt_rev06.png"><span class="zh">眼图</span><span class="en">Eye diagram</span> · PNG</a>
+   <a href="../releases/rev06/pi/VDDQ_85C.csv">VDDQ · CSV</a>
+   <a href="../releases/rev06/pi/pdn_85C.csv">PDN · CSV</a>
+   <a href="../releases/rev06/manufacturing/SEQUENCE_TRUTH_TABLE.csv"><span class="zh">联锁真值表</span><span class="en">Interlock truth table</span> · CSV</a>
+   <a href="../releases/rev06/verification/qualification.json"><span class="zh">工程核验</span><span class="en">Verification</span> · JSON</a>
+   <a href="../audit/redteam_si_rev06.json">SI <span class="zh">复核</span><span class="en">review</span></a>
+   <a href="../audit/redteam_pi_rev06.json">PI <span class="zh">复核</span><span class="en">review</span></a>
+   <a href="../audit/redteam_dfm_sch_rev06.json">DFM <span class="zh">复核</span><span class="en">review</span></a>
+   <a href="../audit/global_bom_summary.json"><span class="zh">料号与价格来源</span><span class="en">Catalog sources</span></a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap row"><div class="license identifier"><a href="../LICENSES/CERN-OHL-S-2.0.txt">CERN-OHL-S-2.0</a><a href="../LICENSES/MIT.txt">MIT</a><a href="../LICENSES/CC-BY-4.0.txt">CC-BY-4.0</a></div><code>PCB SHA-256 &nbsp; c4d12155c0fea09c8331923563179463b254e6e4d38de32a03b1f8cdc459c93a</code></div></footer>
+<script>
+const language = document.getElementById('language');
+function setLanguage(en) {
+ document.getElementById('interactive').href = 'viewer3d.html' + (en ? '?lang=en' : '');
+ document.getElementById('explode-link').href = 'viewer3d.html' + (en ? '?lang=en' : '') + '#exploded';
+ document.documentElement.lang = en ? 'en' : 'zh-CN';
+ language.textContent = en ? '中文' : 'English';
+}
+setLanguage(new URLSearchParams(location.search).get('lang') === 'en');
+language.onclick = () => setLanguage(document.documentElement.lang !== 'en');
+const faces = document.querySelectorAll('[data-face]');
+for (const button of faces) button.onclick = () => {
+ for (const item of faces) {
+  const selected = item === button;
+  item.setAttribute('aria-pressed', String(selected));
+  const link = document.getElementById(item.dataset.face);
+  link.hidden = !selected;
+  if (selected) document.querySelector('.expand').href = link.href;
+ }
+};
+</script>
+</body>
+</html>

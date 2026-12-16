@@ -1,0 +1,1255 @@
+{
+  "verdict": "FAIL",
+  "scope": "按零忽略 DRC 与制造交付一致性裁决，禁止按现版直接投产。原理图、PCB 与 Gerber 电气连通性通过，未证实实物撞件或异网短路。作者声明 production_ready=false，本判定不否认其标称 CAD 结果。",
+  "independent_metrics": {
+    "kicad": {
+      "kicad_cli": "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+      "version": "10.0.6",
+      "working_mode": "本机临时副本。先按原项目跑，再在独立副本把报告中所有 ignored_checks 的严重度改为 warning。不改几何或限值，不回存原板。",
+      "drc": "pcb drc --severity-all --all-track-errors --exit-code-violations --format json",
+      "drc_modes": {
+        "raw": "原板",
+        "refilled": "--refill-zones",
+        "parity": "--schematic-parity",
+        "combined_1 / combined_2 / strict_drc": "--refill-zones --schematic-parity"
+      },
+      "erc": "sch erc --severity-all --exit-code-violations --format json",
+      "default_ignored_drc": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ],
+      "default_ignored_erc": [
+        "single_global_label",
+        "four_way_junction",
+        "simulation_model_issue",
+        "footprint_filter"
+      ],
+      "results": {
+        "raw": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 5,
+          "unconnected": 0,
+          "parity_issues": null
+        },
+        "refilled": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 5,
+          "unconnected": 0,
+          "parity_issues": null
+        },
+        "parity": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 5,
+          "unconnected": 0,
+          "parity_issues": 0
+        },
+        "combined_1": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 5,
+          "unconnected": 0,
+          "parity_issues": 0
+        },
+        "combined_2": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 5,
+          "unconnected": 0,
+          "parity_issues": 0
+        },
+        "erc": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 4,
+          "sheets": 8
+        },
+        "strict_drc": {
+          "exit_code": 5,
+          "errors": 0,
+          "warnings": 220,
+          "exclusions": 0,
+          "ignored_count": 0,
+          "unconnected": 0,
+          "parity_issues": 0,
+          "types": {
+            "track_not_centered_on_via": 19,
+            "missing_courtyard": 199,
+            "footprint_type_mismatch": 2
+          }
+        },
+        "strict_erc": {
+          "exit_code": 0,
+          "errors": 0,
+          "warnings": 0,
+          "exclusions": 0,
+          "ignored_count": 0,
+          "sheets": 8
+        }
+      },
+      "export_exit_codes": {
+        "netlist": 0,
+        "pdf": 0,
+        "gerbers": 0,
+        "drill": 0,
+        "ipc": 0
+      },
+      "stderr": "涉及原理图的命令提示 Fontconfig 无法加载默认配置。XML 成功导出，8 页 PDF 的逐页内容流与发布版相同。"
+    },
+    "project_rules": {
+      "project_sha256": "f2391ed8a00d87cd57711fbd222af4cceedfbcac107606cc64215095a2f7e232",
+      "applicable_dru": null,
+      "other_dru": [
+        "hardware/pcie_accel_20l_rev02.kicad_dru"
+      ],
+      "rev04_mm": {
+        "min_clearance": 0.1,
+        "min_hole_clearance": 0.17,
+        "min_hole_to_hole": 0.25,
+        "min_track_width": 0.0762,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.075,
+        "min_via_diameter": 0.35
+      },
+      "project_drc_exclusions": [],
+      "custom_severity_overrides": 0,
+      "net_class": [
+        {
+          "name": "Default",
+          "clearance": 0.1,
+          "track_width": 0.2,
+          "via_diameter": 0.5,
+          "via_drill": 0.3,
+          "priority": 2147483647
+        }
+      ],
+      "netclass_patterns": [],
+      "local_clearance_mm_zone_counts": {
+        "0.10": 6,
+        "0.15": 5,
+        "0.21": 22
+      },
+      "local_pad_or_footprint_clearance_overrides": 0,
+      "rule_area_or_net_tie_exceptions": 0,
+      "assessment": "与 Rev 0.3 的规则和默认网络类相同。Rev 0.2 的 0.042 mm 线宽及同名 DRU 未应用于 Rev 0.4。0.20 mm 是默认布线值，0.0762 mm 才是板级下限。"
+    },
+    "schematic_vs_pcb": {
+      "root": "pcie_accel_20l_rev04.kicad_sch",
+      "root_sha256": "8e7e83bcd12daa0024cd3674633ba3f3c41c322b21cafc4eb78280b9cfe8eea7",
+      "sheet_count": 8,
+      "subsheet_stats": {
+        "rev04_ASIC": {
+          "board": 60,
+          "off_board": [],
+          "wires": 754,
+          "global_labels": 410,
+          "no_connect": 0
+        },
+        "rev04_Bypass": {
+          "board": 204,
+          "off_board": [],
+          "wires": 1224,
+          "global_labels": 22,
+          "no_connect": 0
+        },
+        "rev04_Control": {
+          "board": 34,
+          "off_board": [],
+          "wires": 127,
+          "global_labels": 81,
+          "no_connect": 0
+        },
+        "rev04_DDR5": {
+          "board": 48,
+          "off_board": [],
+          "wires": 820,
+          "global_labels": 568,
+          "no_connect": 0
+        },
+        "rev04_Optics": {
+          "board": 25,
+          "off_board": [],
+          "wires": 218,
+          "global_labels": 138,
+          "no_connect": 3
+        },
+        "rev04_PCIe": {
+          "board": 33,
+          "off_board": [],
+          "wires": 215,
+          "global_labels": 215,
+          "no_connect": 13
+        },
+        "rev04_Power": {
+          "board": 51,
+          "off_board": [
+            "#FLG01",
+            "#FLG02"
+          ],
+          "wires": 272,
+          "global_labels": 226,
+          "no_connect": 0
+        }
+      },
+      "wires": 3630,
+      "global_labels": 1660,
+      "local_footprint_files": 59,
+      "components": 455,
+      "numbered_pads": 2300,
+      "unnumbered_objects": {
+        "NPTH": 4,
+        "paste_only": 8
+      },
+      "signal_or_power_nets": 264,
+      "isolated_nc_count": 16,
+      "isolated_nc": {
+        "J1": 13,
+        "U8": 3
+      },
+      "xml_node_types": {
+        "passive": 1158,
+        "power_out": 6,
+        "power_in": 760,
+        "input": 163,
+        "open_collector": 4,
+        "output": 95,
+        "bidirectional": 98,
+        "passive+no_connect": 16
+      },
+      "ref_value_footprint_path_mismatches": 0,
+      "duplicate_ref_or_pin_keys": 0,
+      "missing_or_extra_pins": 0,
+      "net_name_or_membership_differences": 0,
+      "method": "用本次 kicadxml 导出的 ref、value、footprint、sheetpath+tstamps 对照 PCB 的位号、值、封装和路径。逐个 (ref,pin) 精确比较网络名称并核对 PCB 网络号，含 16 个独立 NC，不合并空名。4 个 H 位号没有编号电气脚。",
+      "negative_control": "只在另一临时副本去掉 Power 子页 589–594 行的两个 RAIL_SOURCE 及其短线和标签，严格 ERC 报 2 个 power_pin_not_driven，分别为 U9.1 的 +12V 与 U1.J13 的 VCCINT_0V85。原图有明确的供电假设，ERC 可以实际发现缺失源声明。"
+    },
+    "gerber_connectivity": {
+      "feature_count": 54494,
+      "pad_keys": 2300,
+      "nets": 280,
+      "connected_components": 280,
+      "with_pads": 280,
+      "through_count": 2224,
+      "split_nets": [],
+      "cross_net_contacts": [],
+      "method": "独立解析发布 Gerber X2 的 D01、D03、G36/G37 和板框弧。按同层铜图形相交建图，再用 Excellon 镀孔逐层一一关联焊盘。网络名只用来核验分量。采用孔前铜图形、每圆 128 段与理想镀通孔，未模拟孔壁缺陷或装配后的器件内部通路。"
+    },
+    "assembly": {
+      "baseline": "以 Rev 0.1 作差集合，Rev 0.2 新增 10，Rev 0.3 新增 46，Rev 0.4 只新增 R24。没有删号。另将既有 C107、C109、C110、C114、C117、C118、C119、C121 的 0201 或 0306 纳入全板检查。",
+      "added": 57,
+      "added_by_value": {
+        "100n_0603": [
+          "C411",
+          "C412",
+          "C413",
+          "C414",
+          "C415",
+          "C416"
+        ],
+        "1u_0402": [
+          "C417",
+          "C442",
+          "C444",
+          "C445",
+          "C447"
+        ],
+        "1u_0306": [
+          "C418",
+          "C419",
+          "C420",
+          "C421",
+          "C422",
+          "C423"
+        ],
+        "470n_0306": [
+          "C424",
+          "C425",
+          "C426",
+          "C427",
+          "C428",
+          "C429"
+        ],
+        "4.7u_0402": [
+          "C430",
+          "C432",
+          "C434",
+          "C436",
+          "C438",
+          "C440"
+        ],
+        "2.2u_0402": [
+          "C431",
+          "C433",
+          "C435",
+          "C437",
+          "C439",
+          "C441"
+        ],
+        "220n_0402": [
+          "C443",
+          "C446"
+        ],
+        "220u_polyB": [
+          "C448",
+          "C449",
+          "C450",
+          "C451"
+        ],
+        "100n_0201": [
+          "C452",
+          "C453",
+          "C454",
+          "C455",
+          "C456",
+          "C457",
+          "C458",
+          "C459",
+          "C460",
+          "C461",
+          "C462"
+        ],
+        "CSD17577Q3A": [
+          "Q1",
+          "Q2"
+        ],
+        "1K_0402": [
+          "R24"
+        ],
+        "LM74700QDBVRQ1": [
+          "U15",
+          "U16"
+        ]
+      },
+      "added_pads": 136,
+      "added_sides": {
+        "F": 5,
+        "B": 52
+      },
+      "actual_courtyards": 0,
+      "board_footprints_without_courtyard": 455,
+      "local_modules_without_courtyard": 59,
+      "actual_courtyard_overlap_count": null,
+      "body_source": "440 颗采用 PCB Fab 矩形并集。C411–C416、U15、U16、Q1、Q2 用各自 STEP 对应的本机 KiCad 标准封装 Fab 外形及模型旋转、翻面补足。J1 为板边触点，H1–H4 为 NPTH，另查焊盘及开窗。没有模拟高度与贴装公差。",
+      "actual_body_shapes": 450,
+      "without_step": 32,
+      "added_body_vs_body_hits": 0,
+      "added_body_vs_foreign_pad_hits": 0,
+      "all_intercomponent_pad_hits": 0,
+      "all_silk_vs_pad_hits": 0,
+      "all_silk_vs_mask_opening_hits": 0,
+      "added_silk_vs_body_hits": 0,
+      "old_front_silk_vs_fab_hits": [
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "U1",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "nearest_mm": {
+        "added_vs_old_body": [
+          0.25,
+          "Q1",
+          "J3"
+        ],
+        "added_vs_old_pad": [
+          0.31,
+          "C417.2",
+          "C112.1"
+        ],
+        "added_vs_added_body": [
+          0.35,
+          "C418",
+          "C419"
+        ],
+        "added_vs_added_pad": [
+          0.22,
+          "C424.2",
+          "C442.1"
+        ],
+        "added_pad_vs_silk": [
+          0.164796,
+          "Q2.5"
+        ],
+        "added_body_vs_silk": [
+          0.358396,
+          "Q2"
+        ],
+        "all_body": [
+          0.15,
+          "C110",
+          "C112"
+        ],
+        "all_intercomponent_pads": [
+          0.175,
+          "C110.1",
+          "C112.2"
+        ]
+      },
+      "reference_screen": "本机 KiCad SharedSupport/footprints 下与 STEP 同名的标准 CrtYd，逐个按模型方向和板面放置。覆盖 409 颗，其中新增 45 颗。缺模型的 32 颗和缩放 0603 模拟的 14 颗 0306 不做此替代。该筛查只提示装配余量，不能据此认定本体碰撞。",
+      "reference_pairs_involving_added_area_mm2": [
+        [
+          "C112",
+          "C417",
+          0.1564
+        ],
+        [
+          "C113",
+          "C417",
+          0.1564
+        ],
+        [
+          "C430",
+          "C432",
+          0.1104
+        ],
+        [
+          "C431",
+          "C433",
+          0.1104
+        ],
+        [
+          "C432",
+          "C434",
+          0.1104
+        ],
+        [
+          "C433",
+          "C435",
+          0.1104
+        ],
+        [
+          "C434",
+          "C436",
+          0.1104
+        ],
+        [
+          "C435",
+          "C437",
+          0.1104
+        ],
+        [
+          "C438",
+          "C440",
+          0.1104
+        ],
+        [
+          "C439",
+          "C441",
+          0.1104
+        ],
+        [
+          "C442",
+          "C443",
+          0.0364
+        ],
+        [
+          "C443",
+          "C444",
+          0.0364
+        ],
+        [
+          "C444",
+          "C445",
+          0.0364
+        ],
+        [
+          "C445",
+          "C446",
+          0.0364
+        ],
+        [
+          "C446",
+          "C447",
+          0.0364
+        ]
+      ],
+      "reference_footprints_with_added_conflicts": "背面 C_0402_1005Metric，标准参考外廓 1.82 × 0.92 mm，2 对新旧和 13 对新增之间有正面积重叠。",
+      "per_added_mm_columns": [
+        "ref",
+        "side",
+        "nearest_foreign_pad_gap",
+        "nearest_body_gap",
+        "pad_to_silk",
+        "body_to_silk"
+      ],
+      "per_added_mm": [
+        [
+          "C411",
+          "F",
+          0.81,
+          0.66,
+          0.561844,
+          0.636844
+        ],
+        [
+          "C412",
+          "B",
+          0.685839,
+          0.66,
+          5.271024,
+          5.651327
+        ],
+        [
+          "C413",
+          "F",
+          0.5,
+          1.6,
+          3.161841,
+          3.611841
+        ],
+        [
+          "C414",
+          "B",
+          0.5,
+          1.6,
+          1.803495,
+          2.043162
+        ],
+        [
+          "C415",
+          "F",
+          0.725,
+          1.3,
+          2.72,
+          2.795
+        ],
+        [
+          "C416",
+          "B",
+          0.95,
+          0.6,
+          0.783391,
+          1.233391
+        ],
+        [
+          "C417",
+          "B",
+          0.31,
+          0.45,
+          2.889895,
+          2.933255
+        ],
+        [
+          "C418",
+          "B",
+          0.37,
+          0.35,
+          2.028059,
+          2.114015
+        ],
+        [
+          "C419",
+          "B",
+          0.37,
+          0.35,
+          0.99,
+          1.23
+        ],
+        [
+          "C420",
+          "B",
+          0.37,
+          0.35,
+          0.99,
+          1.23
+        ],
+        [
+          "C421",
+          "B",
+          0.37,
+          0.35,
+          1.132052,
+          1.318651
+        ],
+        [
+          "C422",
+          "B",
+          0.37,
+          0.4,
+          1.207188,
+          1.377985
+        ],
+        [
+          "C423",
+          "B",
+          0.37,
+          0.4,
+          0.99,
+          1.23
+        ],
+        [
+          "C424",
+          "B",
+          0.22,
+          0.35,
+          0.695697,
+          0.875684
+        ],
+        [
+          "C425",
+          "B",
+          0.22,
+          0.35,
+          2.344279,
+          2.379836
+        ],
+        [
+          "C426",
+          "B",
+          0.22,
+          0.35,
+          2.397846,
+          2.637846
+        ],
+        [
+          "C427",
+          "B",
+          0.37,
+          0.35,
+          2.546253,
+          2.777941
+        ],
+        [
+          "C428",
+          "B",
+          0.37,
+          0.4,
+          2.494167,
+          2.734167
+        ],
+        [
+          "C429",
+          "B",
+          0.37,
+          0.4,
+          2.623926,
+          2.803549
+        ],
+        [
+          "C430",
+          "B",
+          0.42,
+          0.45,
+          6.166862,
+          6.214848
+        ],
+        [
+          "C431",
+          "B",
+          0.42,
+          0.45,
+          5.267055,
+          5.264848
+        ],
+        [
+          "C432",
+          "B",
+          0.42,
+          0.45,
+          4.47677,
+          4.607829
+        ],
+        [
+          "C433",
+          "B",
+          0.42,
+          0.45,
+          4.44,
+          4.58
+        ],
+        [
+          "C434",
+          "B",
+          0.42,
+          0.45,
+          2.797981,
+          2.923637
+        ],
+        [
+          "C435",
+          "B",
+          0.42,
+          0.45,
+          2.74,
+          2.88
+        ],
+        [
+          "C436",
+          "B",
+          0.42,
+          0.45,
+          1.174508,
+          1.279304
+        ],
+        [
+          "C437",
+          "B",
+          0.42,
+          0.45,
+          1.04,
+          1.18
+        ],
+        [
+          "C438",
+          "B",
+          0.42,
+          0.45,
+          2.74,
+          2.88
+        ],
+        [
+          "C439",
+          "B",
+          0.42,
+          0.7,
+          0.377059,
+          0.377059
+        ],
+        [
+          "C440",
+          "B",
+          0.42,
+          0.45,
+          1.04,
+          1.18
+        ],
+        [
+          "C441",
+          "B",
+          0.42,
+          0.7,
+          0.417816,
+          0.446893
+        ],
+        [
+          "C442",
+          "B",
+          0.22,
+          0.4,
+          0.81,
+          0.81
+        ],
+        [
+          "C443",
+          "B",
+          0.220497,
+          0.4,
+          1.379453,
+          1.519453
+        ],
+        [
+          "C444",
+          "B",
+          0.22,
+          0.4,
+          1.022566,
+          1.126633
+        ],
+        [
+          "C445",
+          "B",
+          0.22,
+          0.4,
+          0.898053,
+          1.037846
+        ],
+        [
+          "C446",
+          "B",
+          0.22,
+          0.4,
+          0.897846,
+          1.037846
+        ],
+        [
+          "C447",
+          "B",
+          0.22,
+          0.4,
+          1.225767,
+          1.306272
+        ],
+        [
+          "C448",
+          "B",
+          1.49,
+          2.4,
+          0.28262,
+          0.74262
+        ],
+        [
+          "C449",
+          "B",
+          1.491059,
+          2.4,
+          0.28262,
+          0.74262
+        ],
+        [
+          "C450",
+          "B",
+          1.49,
+          2.2,
+          0.28262,
+          0.74262
+        ],
+        [
+          "C451",
+          "B",
+          1.49,
+          2.2,
+          0.28262,
+          0.74262
+        ],
+        [
+          "C452",
+          "B",
+          1.34,
+          1.8,
+          0.686415,
+          0.903718
+        ],
+        [
+          "C453",
+          "B",
+          1.34,
+          1.8,
+          1.744276,
+          1.794276
+        ],
+        [
+          "C454",
+          "B",
+          1.34,
+          1.8,
+          2.07089,
+          2.216486
+        ],
+        [
+          "C455",
+          "B",
+          1.34,
+          1.8,
+          1.744271,
+          1.794271
+        ],
+        [
+          "C456",
+          "B",
+          1.34,
+          1.8,
+          1.744271,
+          1.794271
+        ],
+        [
+          "C457",
+          "B",
+          1.85,
+          1.95,
+          0.316893,
+          0.366893
+        ],
+        [
+          "C458",
+          "B",
+          1.85,
+          1.95,
+          0.316893,
+          0.366893
+        ],
+        [
+          "C459",
+          "B",
+          1.85,
+          1.95,
+          0.316893,
+          0.366893
+        ],
+        [
+          "C460",
+          "B",
+          1.85,
+          1.95,
+          0.470507,
+          0.520507
+        ],
+        [
+          "C461",
+          "B",
+          1.85,
+          1.95,
+          0.470507,
+          0.520507
+        ],
+        [
+          "C462",
+          "B",
+          1.85,
+          1.95,
+          0.470507,
+          0.520507
+        ],
+        [
+          "Q1",
+          "F",
+          0.725,
+          0.25,
+          1.601841,
+          1.387139
+        ],
+        [
+          "Q2",
+          "B",
+          0.775,
+          0.6,
+          0.164796,
+          0.358396
+        ],
+        [
+          "R24",
+          "B",
+          2.484745,
+          2.778939,
+          1.03,
+          1.22
+        ],
+        [
+          "U15",
+          "F",
+          0.5,
+          0.66,
+          2.321844,
+          2.131416
+        ],
+        [
+          "U16",
+          "B",
+          0.5,
+          0.66,
+          3.210712,
+          3.176844
+        ]
+      ]
+    },
+    "dfm": {
+      "track_count": 7711,
+      "track_width_mm_counts": {
+        "0.4": 7,
+        "0.2": 805,
+        "0.32": 10,
+        "0.26": 63,
+        "0.176": 1314,
+        "0.106": 1774,
+        "0.188": 360,
+        "0.11": 1424,
+        "0.13": 268,
+        "0.0784": 1640,
+        "2.16": 4,
+        "0.25": 30,
+        "0.35": 4,
+        "0.22": 6,
+        "0.55": 1,
+        "0.16": 1
+      },
+      "minimum_width_mm": 0.0784,
+      "minimum_outer_width_mm": 0.13,
+      "meets_0_076_mm": true,
+      "minimum_distinct_net_copper_gap_mm_approx": 0.100499,
+      "gap_method": "Gerber 128 边圆近似。地平面与 +12V_AUX 附近只比 0.1 mm 下限多约 0.5 µm，属 CAD 几何值。",
+      "minimum_drill_mm": 0.2,
+      "thickness_mm": 1.57,
+      "thickness_range_at_8pct_mm": [
+        1.4444,
+        1.6956
+      ],
+      "aspect_ratio": 7.85,
+      "aspect_ratio_at_plus8pct": 8.478,
+      "minimum_hole_edge_gap_mm": 0.3167892,
+      "minimum_via_annular_ring_mm": 0.075,
+      "vias_at_minimum_ring": 87,
+      "drill_mm_counts": {
+        "via": {
+          "0.20": 506,
+          "0.30": 1680
+        },
+        "component_PTH": {
+          "0.56": 10,
+          "1.00": 20,
+          "1.55": 8
+        },
+        "NPTH": {
+          "3.18": 4
+        }
+      },
+      "via_centers_in_smd_pads": 1411,
+      "added_via_centers_in_smd_pads": 106,
+      "smd_pads_with_via_centers": 1509,
+      "added_smd_pads_with_via_centers": 98,
+      "copper_um": [
+        35,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        70,
+        70,
+        70,
+        70,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        35
+      ],
+      "dielectric_um": [
+        65,
+        54,
+        70,
+        54,
+        54,
+        70,
+        54,
+        38,
+        38,
+        38,
+        38,
+        38,
+        54,
+        70,
+        54,
+        54,
+        70,
+        54,
+        65
+      ],
+      "masks_um": [
+        10,
+        10
+      ],
+      "mirror_symmetric_stack": true,
+      "profile_area_mm2": 10880.5908585,
+      "copper_method": "从发布 Gerber 独立求线、焊盘、过孔盘、填充区并集，裁至 Edge.Cuts，扣 Excellon 实孔后除以板框总面积。圆离散 192 段。128 段复验最大差 0.6094272 pp。",
+      "layer_copper_pct": {
+        "F.Cu": 17.3427969,
+        "In1.Cu": 89.4460029,
+        "In2.Cu": 3.9567097,
+        "In3.Cu": 4.1335236,
+        "In4.Cu": 89.4460029,
+        "In5.Cu": 4.0346579,
+        "In6.Cu": 4.54648,
+        "In7.Cu": 89.4460029,
+        "In8.Cu": 85.0994131,
+        "In9.Cu": 85.1610449,
+        "In10.Cu": 84.6480147,
+        "In11.Cu": 85.0994131,
+        "In12.Cu": 89.4460029,
+        "In13.Cu": 4.5755183,
+        "In14.Cu": 4.0072675,
+        "In15.Cu": 89.4460029,
+        "In16.Cu": 4.0768341,
+        "In17.Cu": 4.566133,
+        "In18.Cu": 89.4460029,
+        "B.Cu": 17.0483541
+      },
+      "mirror_delta_pp": {
+        "F.Cu / B.Cu": 0.2944428,
+        "In1.Cu / In18.Cu": 0.0,
+        "In2.Cu / In17.Cu": 0.6094233,
+        "In3.Cu / In16.Cu": 0.0566895,
+        "In4.Cu / In15.Cu": 0.0,
+        "In5.Cu / In14.Cu": 0.0273904,
+        "In6.Cu / In13.Cu": 0.0290383,
+        "In7.Cu / In12.Cu": 0.0,
+        "In8.Cu / In11.Cu": 0.0,
+        "In9.Cu / In10.Cu": 0.5130302
+      },
+      "maximum_mirror_delta_pp": 0.6094233,
+      "under_1_5pp": true
+    },
+    "manufacturing": {
+      "reexport": "sch export netlist --format kicadxml、sch export pdf、pcb export gerbers --no-protel-ext --layers 指定 27 层、pcb export drill --excellon-separate-th、pcb export ipc2581 --version C --bom-col-dist-pn LCSC。",
+      "manifest_hash_matches": 37,
+      "schematics_library_and_sheet_hash_matches": 67,
+      "gerber_set": {
+        "copper": 20,
+        "mask": 2,
+        "paste": 2,
+        "silk": 2,
+        "profile": 1,
+        "job": 1
+      },
+      "missing_files": [],
+      "plot_or_drill_differences_after_date_removal": 0,
+      "job_matches_except_date": true,
+      "excellon_pth": 2224,
+      "excellon_npth": 4,
+      "paste_openings": {
+        "F": 1553,
+        "B": 551
+      },
+      "overlapping_paste_openings": 0,
+      "paste_outside_mask": 0,
+      "export_notes": "逐项检查 job 文件名、层功能、有效绘图及结束标记。27 张图与 2 份钻孔去除生成时间后逐行相同。272 个孔中心因 Excellon 小数位取整而改变，板上 2228 个孔在 0.0005 mm 内按孔径与孔类逐一对应。",
+      "ipc_sha256": "818dfb9e41e9c7d4c858fc6d035ef69324d82f293553e43b6a63f82db77d41dc",
+      "ipc_verification": "发布及新导出 XML 分别解析，比较全部导体层、叠层、器件位号、面别、位置、孔、铜层 PinRef 网络与坐标、每层过孔、封装脚位。两者得到相同计数和编号冲突。未做 XSD 或板厂 CAM 导入认证，也未声称两次 IPC 字节相同。",
+      "cam": {
+        "gerbers": 27,
+        "drill_files": 2,
+        "drills": 2228,
+        "drill_rounded": 272,
+        "max_axis_error_mm": 0.0005,
+        "max_vector_error_mm": 0.0005,
+        "pdf": 8
+      },
+      "ipc": {
+        "xml_revision": "C",
+        "layer_features": 30,
+        "copper_layers": 20,
+        "components": 455,
+        "holes": 2228,
+        "packages": 36,
+        "pin_layer_instances": 3022,
+        "via_layer_instances": 43720,
+        "unique_pins": 2300,
+        "package_mismatch_refs": [
+          "C418",
+          "C419",
+          "C420",
+          "C421",
+          "C422",
+          "C423",
+          "C424",
+          "C425",
+          "C426",
+          "C427",
+          "C428",
+          "C429"
+        ],
+        "package_mismatch_count": 24,
+        "ambiguity_groups": [
+          {
+            "package": "1u_0306_9",
+            "layer": "B.Cu",
+            "variants": [
+              {
+                "first_pin": [
+                  "1",
+                  0.4,
+                  -0.0
+                ],
+                "references": [
+                  "C110",
+                  "C114"
+                ]
+              },
+              {
+                "first_pin": [
+                  "1",
+                  -0.4,
+                  -0.0
+                ],
+                "references": [
+                  "C418",
+                  "C419",
+                  "C420",
+                  "C421",
+                  "C422",
+                  "C423",
+                  "C424",
+                  "C425",
+                  "C426",
+                  "C427",
+                  "C428",
+                  "C429"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "pcb_sha256": {
+      "0.1": "bac63a8cb2502cf093310ad6825a22fb73a96d86a88fddc82339bacf557f8c51",
+      "0.2": "ea5fa3875ada509e2d961764384a678da463da57d2777b9e01d242ccae08cc05",
+      "0.3": "9bde1c55e9c0c0dc95c9a46ff8055284b5591d459b888b8239e6fd4bcd81cb4d",
+      "0.4": "1a639dd2f1203a9dd2f1c4a145b5563620d499dd9194afae2c5934f115966265"
+    },
+    "rev01_to_rev03_hashes_match": "与 docs/REV03_CHANGELOG.md 和 audit/rev04_comparison.json 中的冻结 SHA-256 全部相同，审计前后重新哈希一致。",
+    "pytest": {
+      "command": "python3 -m pytest -q",
+      "passed": 28,
+      "failed": 0,
+      "output": "28 passed in 1.00s",
+      "scope": "tests/test_audit.py 主要检查 Rev 0.1 的冻结资料、报告和链接，未断言 Rev 0.4 的 IPC 封装脚位或 courtyard。"
+    }
+  },
+  "discrepancies_vs_author": [
+    "原始、重铺、parity、ERC 四份独立报告去日期后与发布报告一致。作者已披露 KiCad 默认忽略列表，原项目没有自定义豁免。零报告项只适用于默认设置，打开全部忽略项后为 220 条 DRC 警告。",
+    "作者的 IPC-2581 层数、孔数、位号和铜厚检查均可复现，但未验证 Package.Pin 与铜层 PinRef 的一致性。独立发现 C418–C429 共 24 个脚位冲突。",
+    "网表、最小线宽、最小钻孔、厚径比、27 张 Gerber 及原板哈希均相符。最大镜像差 0.6094233 pp 与作者的 0.60942 pp 在其精度上一致。"
+  ],
+  "critical_findings": [
+    {
+      "id": "C1",
+      "title": "IPC-2581 复用同一封装，却给出相反的 0306 脚号方位",
+      "evidence": "发布 XML 第 7785–7819、10213–10216、11447–11450、65994–65998、66334–66338 行。C110、C114 和 C418–C429 都使用 1u_0306_9、B.Cu、180°、mirror=true。封装 1 脚相对 x 为 +0.40 mm。C110 的 PinRef 1 为 91.60−91.20=+0.40 mm，C418 为 94.15−94.55=−0.40 mm。12 颗新电容的 1、2 脚均相反，重导复现。",
+      "impact": "两端 MLCC 的铜层位置和网络正确。若下游按封装复建引脚，可能与实际焊盘或测试点映射冲突。",
+      "release_gate": "拆分脚序相反的封装或修正实例变换，再导入下游 CAM，要求全部 2300 个脚位的实例与铜层映射一致。"
+    },
+    {
+      "id": "C2",
+      "title": "全板缺失 courtyard，不能签署零装配冲突",
+      "evidence": "PCB 只声明了 CrtYd 层，没有任何封装 courtyard 几何。59 个本地库文件也未定义。严格 DRC 列出 199 条 missing_courtyard，直接计数为 455 个缺失。参考库筛查有 15 对涉及新增件，C417 与 C112、C113 各重叠 0.1564 mm²。",
+      "impact": "57 颗新增件的 Fab 或参考本体、异件焊盘和丝印未实撞，仍需验证贴装公差及返修空间。",
+      "release_gate": "补齐真实器件的装配外廓，重点确认背面 0402 阵列、反向 0306 和 Q1 与 J3 的 0.25 mm 名义间隙。重跑无忽略 DRC 并处理全部报告项。"
+    },
+    {
+      "id": "C3",
+      "title": "制板关键工艺仍需板厂书面确认",
+      "evidence": "1411 个独立过孔中心位于 SMD 盘内，新增件涉及 106 个。PCB 标题栏要求 VIPPO、选择性硬金和 20° 倒角。Gerber job 给出 ENIG，IPC 为 ENIG-N，VIPPO 字样在丝印出现，未见逐孔填平盖镀或金手指局部镀层与倒角加工定义。",
+      "impact": "工艺未落实会影响可焊性和端接可靠性。1.57/0.20=7.85，厚度 +8% 时为 8.478。87 个过孔环宽恰为 0.075 mm。70 µm 铜邻接 38 µm 介质，不能从全板残铜差推断压合良率。",
+      "release_gate": "随 CAM 补发 VIPPO 孔表与填孔、封帽、平整度验收，确认金手指硬金与倒角范围、压合树脂填充、成品插接厚度及最小孔镀通能力。未取得这些确认前不放行，并无证据证明该工艺必然不可制造。"
+    }
+  ],
+  "minor_findings": [
+    "严格模式另报 19 条走线端点偏离过孔中心和 2 条封装类型不匹配。J2、J3 有贴片触点及各 10 个镀通孔屏蔽脚，IPC 的 mountType 为 SMT。复核混装工序及偏心过孔，不应把这 21 条警告计作断路。",
+    "Q1、Q2 各自的 9 脚与 5–8 脚有 0.005 mm 宽的同网铜和开窗重合，每处 0.0015 mm²，均为 +12V。锡膏窗没有交叠。需确认共漏极连片设计符合贴装要求。",
+    "17 个既有正面 Fab 投影内存在丝印，未侵入阻焊开窗。检查装配后标识可见性。",
+    "这是以 CAD 反建的概念引脚图。3630 段连线及 7 个有效子页、非全被动引脚、负对照 ERC、逐脚网表和 Gerber 图均支持其真实连通性。器件厂商球位、引脚方向和电源功能仍需独立签核。"
+  ]
+}

@@ -1,0 +1,3 @@
+(sym_lib_table (version 7)
+(lib (name "NOVA04")(type "KiCad")(uri "${KIPRJMOD}/schematics/NOVA04.kicad_sym")(options "")(descr "NOVA AX16 Rev 0.4 pin map"))
+)

@@ -1,0 +1,250 @@
+[IBIS Ver] 5.0
+[File Name] nova_ax16_io_reference.ibs
+[File Rev] 0.5
+[Date] 16-Dec-2026
+[Source] NOVA AX16 Rev 0.5 concept U1 ball map and analytical examples
+[Notes] Reference/Nominal Model -- Not Silicon-Characterized
+        Selected U1 pins only. Nominal identical corners are intentional.
+        Differential pairs use two complementary single-ended buffers.
+        The package and die capacitance are illustrative. No AMI, equalizer,
+        modulation training, adaptive termination or validated clamp curves.
+        Replace these values before using the model for any design decision.
+[Disclaimer] No silicon, compliance or fabrication claims.
+[Copyright] Copyright (c) 2026 <MAINTAINER_HANDLE>
+| SPDX-License-Identifier: MIT
+|
+[Component] NOVA_AX16_IO_REFERENCE
+[Manufacturer] Concept
+[Package]
+| variable   typ      min      max
+R_pkg        35m      35m      35m
+L_pkg        0.45nH   0.45nH   0.45nH
+C_pkg        0.20pF   0.20pF   0.20pF
+|
+[Pin] signal_name       model_name
+V1    PCIE_TX00_P       PCIE_GEN5_TX
+V3    PCIE_TX00_N       PCIE_GEN5_TX
+Y1    PCIE_RX00_P       PCIE_GEN5_RX
+Y3    PCIE_RX00_N       PCIE_GEN5_RX
+N12   QSFP2_TX1_P       QSFP28_TX
+L12   QSFP2_TX1_N       QSFP28_TX
+L7    QSFP2_RX1_P       QSFP28_RX
+N7    QSFP2_RX1_N       QSFP28_RX
+A3    DDR5_DQ0          DDR5_DQ
+F3    DDR5_DQS0_P       DDR5_DQ
+F1    DDR5_DQS0_N       DDR5_DQ
+F8    DDR5_CK_P         DDR5_CK
+F10   DDR5_CK_N         DDR5_CK
+G1    VDDQ_DDR5_1V1     POWER
+U3    VCCINT_0V85       POWER
+U1    GND               GND
+|
+[Diff Pin] inv_pin vdiff tdelay_typ tdelay_min tdelay_max
+V1         V3      NA    0          NA         NA
+Y1         Y3      100mV NA         NA         NA
+N12        L12     NA    0          NA         NA
+L7         N7      100mV NA         NA         NA
+F3         F1      100mV 0          NA         NA
+F8         F10     NA    0          NA         NA
+|
+| Driver tables use I_pd = Vpin/R and I_pu = -(Vref - Vpin)/R.
+| Receiver clamps approximate split bias with 2*R to each reference.
+| Serial swing is 0.8 Vpp differential into the matched load.
+| Ramp values represent 20-80% voltage changes with R_load = R.
+|
+| PCIe Gen5, 85 ohm differential, 42.5 ohm per leg.
+[Model] PCIE_GEN5_TX
+Model_type Output
+Polarity Non-Inverting
+Vmeas = 0.40V
+Vref = 0.40V
+Rref = 42.5
+Cref = 0pF
+C_comp 0.28pF  0.28pF  0.28pF
+[Temperature Range] 25 25 25
+[Voltage Range] 0.8V  0.8V  0.8V
+[Pulldown]
+| V        I(typ)     I(min)     I(max)
+-0.80     -0.0188235  -0.0188235  -0.0188235
+-0.40     -0.0094118  -0.0094118  -0.0094118
+0.00      0.0000000  0.0000000  0.0000000
+0.40      0.0094118  0.0094118  0.0094118
+0.80      0.0188235  0.0188235  0.0188235
+1.20      0.0282353  0.0282353  0.0282353
+1.60      0.0376471  0.0376471  0.0376471
+[Pullup]
+| V        I(typ)     I(min)     I(max)
+-0.80     0.0188235  0.0188235  0.0188235
+-0.40     0.0094118  0.0094118  0.0094118
+0.00      0.0000000  0.0000000  0.0000000
+0.40      -0.0094118  -0.0094118  -0.0094118
+0.80      -0.0188235  -0.0188235  -0.0188235
+1.20      -0.0282353  -0.0282353  -0.0282353
+1.60      -0.0376471  -0.0376471  -0.0376471
+[Ramp]
+dV/dt_r 0.24/12p  0.24/12p  0.24/12p
+dV/dt_f 0.24/12p  0.24/12p  0.24/12p
+R_load = 42.5
+|
+| PCIe Gen5, 85 ohm differential, 42.5 ohm per leg.
+[Model] PCIE_GEN5_RX
+Model_type Input
+Polarity Non-Inverting
+Vinl = 0.35V
+Vinh = 0.45V
+C_comp 0.28pF  0.28pF  0.28pF
+[Temperature Range] 25 25 25
+[Voltage Range] 0.8V  0.8V  0.8V
+[GND Clamp]
+| V        I(typ)     I(min)     I(max)
+-0.80     -0.0094118  -0.0094118  -0.0094118
+-0.40     -0.0047059  -0.0047059  -0.0047059
+0.00      0.0000000  0.0000000  0.0000000
+0.40      0.0047059  0.0047059  0.0047059
+0.80      0.0094118  0.0094118  0.0094118
+1.20      0.0141176  0.0141176  0.0141176
+1.60      0.0188235  0.0188235  0.0188235
+[POWER Clamp]
+| V        I(typ)     I(min)     I(max)
+-0.80     0.0094118  0.0094118  0.0094118
+-0.40     0.0047059  0.0047059  0.0047059
+0.00      0.0000000  0.0000000  0.0000000
+0.40      -0.0047059  -0.0047059  -0.0047059
+0.80      -0.0094118  -0.0094118  -0.0094118
+1.20      -0.0141176  -0.0141176  -0.0141176
+1.60      -0.0188235  -0.0188235  -0.0188235
+|
+| QSFP28, 100 ohm differential, 50 ohm per leg.
+[Model] QSFP28_TX
+Model_type Output
+Polarity Non-Inverting
+Vmeas = 0.40V
+Vref = 0.40V
+Rref = 50
+Cref = 0pF
+C_comp 0.32pF  0.32pF  0.32pF
+[Temperature Range] 25 25 25
+[Voltage Range] 0.8V  0.8V  0.8V
+[Pulldown]
+| V        I(typ)     I(min)     I(max)
+-0.80     -0.0160000  -0.0160000  -0.0160000
+-0.40     -0.0080000  -0.0080000  -0.0080000
+0.00      0.0000000  0.0000000  0.0000000
+0.40      0.0080000  0.0080000  0.0080000
+0.80      0.0160000  0.0160000  0.0160000
+1.20      0.0240000  0.0240000  0.0240000
+1.60      0.0320000  0.0320000  0.0320000
+[Pullup]
+| V        I(typ)     I(min)     I(max)
+-0.80     0.0160000  0.0160000  0.0160000
+-0.40     0.0080000  0.0080000  0.0080000
+0.00      0.0000000  0.0000000  0.0000000
+0.40      -0.0080000  -0.0080000  -0.0080000
+0.80      -0.0160000  -0.0160000  -0.0160000
+1.20      -0.0240000  -0.0240000  -0.0240000
+1.60      -0.0320000  -0.0320000  -0.0320000
+[Ramp]
+dV/dt_r 0.24/15p  0.24/15p  0.24/15p
+dV/dt_f 0.24/15p  0.24/15p  0.24/15p
+R_load = 50
+|
+| QSFP28, 100 ohm differential, 50 ohm per leg.
+[Model] QSFP28_RX
+Model_type Input
+Polarity Non-Inverting
+Vinl = 0.35V
+Vinh = 0.45V
+C_comp 0.32pF  0.32pF  0.32pF
+[Temperature Range] 25 25 25
+[Voltage Range] 0.8V  0.8V  0.8V
+[GND Clamp]
+| V        I(typ)     I(min)     I(max)
+-0.80     -0.0080000  -0.0080000  -0.0080000
+-0.40     -0.0040000  -0.0040000  -0.0040000
+0.00      0.0000000  0.0000000  0.0000000
+0.40      0.0040000  0.0040000  0.0040000
+0.80      0.0080000  0.0080000  0.0080000
+1.20      0.0120000  0.0120000  0.0120000
+1.60      0.0160000  0.0160000  0.0160000
+[POWER Clamp]
+| V        I(typ)     I(min)     I(max)
+-0.80     0.0080000  0.0080000  0.0080000
+-0.40     0.0040000  0.0040000  0.0040000
+0.00      0.0000000  0.0000000  0.0000000
+0.40      -0.0040000  -0.0040000  -0.0040000
+0.80      -0.0080000  -0.0080000  -0.0080000
+1.20      -0.0120000  -0.0120000  -0.0120000
+1.60      -0.0160000  -0.0160000  -0.0160000
+|
+| DDR5 DQ 40 ohm single-ended and DQS 80 ohm differential, no ODT.
+[Model] DDR5_DQ
+Model_type I/O
+Polarity Non-Inverting
+Vmeas = 0.55V
+Vref = 0.55V
+Rref = 40
+Cref = 0pF
+Enable Active-High
+Vinl = 0.50V
+Vinh = 0.60V
+C_comp 0.65pF  0.65pF  0.65pF
+[Temperature Range] 25 25 25
+[Voltage Range] 1.1V  1.1V  1.1V
+[Pulldown]
+| V        I(typ)     I(min)     I(max)
+-1.10     -0.0275000  -0.0275000  -0.0275000
+-0.55     -0.0137500  -0.0137500  -0.0137500
+0.00      0.0000000  0.0000000  0.0000000
+0.55      0.0137500  0.0137500  0.0137500
+1.10      0.0275000  0.0275000  0.0275000
+1.65      0.0412500  0.0412500  0.0412500
+2.20      0.0550000  0.0550000  0.0550000
+[Pullup]
+| V        I(typ)     I(min)     I(max)
+-1.10     0.0275000  0.0275000  0.0275000
+-0.55     0.0137500  0.0137500  0.0137500
+0.00      0.0000000  0.0000000  0.0000000
+0.55      -0.0137500  -0.0137500  -0.0137500
+1.10      -0.0275000  -0.0275000  -0.0275000
+1.65      -0.0412500  -0.0412500  -0.0412500
+2.20      -0.0550000  -0.0550000  -0.0550000
+[Ramp]
+dV/dt_r 0.33/55p  0.33/55p  0.33/55p
+dV/dt_f 0.33/55p  0.33/55p  0.33/55p
+R_load = 40
+|
+| DDR5 CK 80 ohm differential, 40 ohm per leg.
+[Model] DDR5_CK
+Model_type Output
+Polarity Non-Inverting
+Vmeas = 0.55V
+Vref = 0.55V
+Rref = 40
+Cref = 0pF
+C_comp 0.5pF  0.5pF  0.5pF
+[Temperature Range] 25 25 25
+[Voltage Range] 1.1V  1.1V  1.1V
+[Pulldown]
+| V        I(typ)     I(min)     I(max)
+-1.10     -0.0275000  -0.0275000  -0.0275000
+-0.55     -0.0137500  -0.0137500  -0.0137500
+0.00      0.0000000  0.0000000  0.0000000
+0.55      0.0137500  0.0137500  0.0137500
+1.10      0.0275000  0.0275000  0.0275000
+1.65      0.0412500  0.0412500  0.0412500
+2.20      0.0550000  0.0550000  0.0550000
+[Pullup]
+| V        I(typ)     I(min)     I(max)
+-1.10     0.0275000  0.0275000  0.0275000
+-0.55     0.0137500  0.0137500  0.0137500
+0.00      0.0000000  0.0000000  0.0000000
+0.55      -0.0137500  -0.0137500  -0.0137500
+1.10      -0.0275000  -0.0275000  -0.0275000
+1.65      -0.0412500  -0.0412500  -0.0412500
+2.20      -0.0550000  -0.0550000  -0.0550000
+[Ramp]
+dV/dt_r 0.33/40p  0.33/40p  0.33/40p
+dV/dt_f 0.33/40p  0.33/40p  0.33/40p
+R_load = 40
+|
+[End]

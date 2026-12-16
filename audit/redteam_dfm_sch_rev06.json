@@ -1,0 +1,1594 @@
+{
+  "audit": "NOVA AX16 Rev 0.6 independent DFM, CAM, IPC-2581C and schematic review",
+  "revision": "0.6",
+  "board": "hardware/rev06/pcie_accel_20l_rev06.kicad_pcb",
+  "pcb_sha256": "c4d12155c0fea09c8331923563179463b254e6e4d38de32a03b1f8cdc459c93a",
+  "frozen_hash_match": true,
+  "snapshot_at": "2026-12-16T13:56:05+08:00",
+  "model_cad_audit_verdict": "PASS",
+  "production_release_verdict": "HOLD",
+  "production_ready": false,
+  "decision_scope": "通过仅覆盖冻结的评审模型、布线连通性及已规范化的发布数据。未经处理的 IPC 封装名核验失败，装配指令冲突未消除。制造、装配及功能验证尚未获准放行。",
+  "summary": {
+    "zero_waiver": true,
+    "drc_raw": 0,
+    "drc_refilled": 0,
+    "erc_sheets": 8,
+    "erc_violations": 0,
+    "schematic_parity_issues": 0,
+    "footprints": 524,
+    "missing_courtyards": 0,
+    "courtyard_min_mm": 0.2,
+    "courtyard_overlap_pairs": 0,
+    "model_body_collision_pairs": 0,
+    "copper_nets": 292,
+    "shorts": 0,
+    "opens": 0,
+    "intentional_single_pin_nets": 16,
+    "target_parts_in_cad": 19,
+    "target_pins": 61,
+    "copper_PinRef": 3183,
+    "pin_inversions": 0,
+    "released_ipc_bom_cad_package_name_differences": 0,
+    "raw_ipc_bom_cad_package_name_differences": 524,
+    "DNI_vs_populate_conflicts": 8,
+    "manifest_matches": 219,
+    "manifest_entries": 219,
+    "historical_board_hashes_matching": 5,
+    "historical_board_hashes_checked": 5,
+    "shared_manifest_differences": 1
+  },
+  "findings": [
+    {
+      "id": "ASSEMBLY-01",
+      "disposition": "BLOCK_PRODUCTION",
+      "title": "装配图与 IPC 装配指令冲突",
+      "affected_refs": [
+        "J2",
+        "J3",
+        "J5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "U7"
+      ],
+      "evidence": "装配图第 1 页明确要求省略这 8 个位号，BOM_REVIEW_rev06.csv 标为 DNP_REDESIGN，但原理图未设 DNP，IPC 仍为 populate=true。F.Paste 的 X2 位号和 D03 闪绘确认，除纯通孔 J5 外，其余 7 个位号共保留 92 个开口。L1–L4 位于四相供电路径，省略后不能按完整功能板验收。",
+      "action": "冻结唯一生产装配变体，确认这些位号的重设计与装配选择，重新导出并比对 BOM、装配图、IPC 和钢网。按批准的钢网工艺处理不装位号。"
+    },
+    {
+      "id": "PARTS-02",
+      "disposition": "BLOCK_PRODUCTION",
+      "title": "关键器件与装配边界仍是评审模型",
+      "evidence": "BOM 有 13 个概念占位、498 个候选料、8 个待重设计位号和 5 个板上结构。70 个模型实例来自 18 个概念包络。零碰撞仅覆盖标称几何。原理图的两个电源声明和引脚类型不能证明硅片实际输出能力或启动顺序。",
+      "action": "锁定可采购料号、封装公差、实物引脚和热机械边界，完成首件测试、电源时序、故障恢复和复位验证。"
+    },
+    {
+      "id": "FAB-03",
+      "disposition": "BLOCK_PRODUCTION",
+      "title": "背钻和填孔仍需板厂签核",
+      "evidence": "1,616 个盘中孔和 102 个背钻中有 56 个共用位置。按表内 ±0.050 mm 深度及 0.030 mm 径向偏移，名义叠层最小轴向余量为 0.044 mm，径向约 0.1205 mm。孔表、层位和铜区几何吻合。图纸标有 ENGINEERING HOLD。",
+      "action": "板厂根据实压叠层和钻尖形状重算背钻，确认填孔、盖铜和背钻顺序，提交切片、阻抗试片及金手指斜边与表面处理验收记录。"
+    },
+    {
+      "id": "IPC-04",
+      "disposition": "EXPORT_PIPELINE_CONSTRAINT",
+      "title": "封装名零差异只适用于规范化后的发布文件",
+      "evidence": "原生 KiCad 导出的 524 个 RefDes.packageRef 均未直接解析到生成的 Package 名。按位号取对应 Component.packageRef 后，524 项与发布版及核对表逐一吻合。原生和发布两版的 3,183 个铜层 PinRef 均未发现错位、错网或反转。",
+      "action": "保留按位号映射与逐层触点检查。不得直接用原生导出覆盖发布 IPC。"
+    },
+    {
+      "id": "ESD-05",
+      "disposition": "VERIFY_ON_HARDWARE",
+      "title": "同网连接不能证明两个入口均受有效保护",
+      "evidence": "D9.1 到 J4.10 的平面直线距离为 2.244 mm，到同网 J1.A11 为 82.324 mm。该值只表示焊盘中心距。",
+      "action": "分别评估两个入口的瞬态回路，并实测钳位及回流路径。"
+    },
+    {
+      "id": "PACKAGE-06",
+      "disposition": "DISTRIBUTION_NOTE",
+      "title": "完整清单需要仓库根目录",
+      "evidence": "发布 ZIP 的 130 个成员与发布目录一致。219 条清单中有 90 条指向压缩包外的源文件、文档、审计和脚本。",
+      "action": "仓库内从根目录验证全部清单。独立分发时同时提供适用于 ZIP 内成员的校验说明。"
+    },
+    {
+      "id": "HISTORY-07",
+      "disposition": "SHARED_MANIFEST_DRIFT",
+      "title": "通用审计清单中的共享文件已变化",
+      "evidence": "历史五版 PCB 及对应制造文件均与本地历史哈希匹配。另查通用 audit/audit_report.json 时出现共享文件差异，详见 integrity.history.rev01.artifact_check.mismatch_detail。该清单涵盖多版共用的项目文档。",
+      "affected_files": [
+        "docs/COST_ANALYSIS.md"
+      ],
+      "action": "在共享文档编辑完成后重新核对通用清单并保留旧基线来源。"
+    }
+  ],
+  "basis": "Local KiCad 10.0.6 on a disposable copy with separate configuration and caches. Independent board parser, contact graph, coordinate joins, file readers and checksums. No repository build or prior audit logic executed. Prior manifest entries supplied hash baselines only. Results cover design data and rendered outputs, with no assumption of physical assembly or production qualification.",
+  "kicad": {
+    "cli": "KiCad 10.0.6",
+    "flags": "--format json --severity-all --exit-code-violations (PCB also --all-track-errors)",
+    "drc_exclusions": [],
+    "erc_exclusions": [],
+    "project_drc_severities": {
+      "missing_courtyard": "warning",
+      "track_not_centered_on_via": "warning",
+      "tuning_profile_track_geometries": "warning",
+      "footprint_filters_mismatch": "warning",
+      "footprint_type_mismatch": "warning"
+    },
+    "project_erc_severities": {
+      "single_global_label": "warning",
+      "four_way_junction": "warning",
+      "simulation_model_issue": "warning",
+      "footprint_filter": "warning"
+    },
+    "project_limits_mm": {
+      "min_clearance": 0.1,
+      "min_hole_clearance": 0.17,
+      "min_hole_to_hole": 0.25,
+      "min_track_width": 0.0762,
+      "min_through_hole_diameter": 0.2,
+      "min_via_annular_width": 0.075,
+      "min_via_diameter": 0.35
+    },
+    "custom_rule_file_present": false,
+    "ignore_values_in_project": 0,
+    "raw": {
+      "command": "pcb drc",
+      "exit_code": 0,
+      "version": "10.0.6",
+      "severities": [
+        "error",
+        "warning",
+        "exclusion"
+      ],
+      "ignored_checks": [],
+      "release_json_matches_except_date": true,
+      "violations": 0,
+      "unconnected_items": 0
+    },
+    "refill": {
+      "command": "pcb drc --refill-zones",
+      "exit_code": 0,
+      "version": "10.0.6",
+      "severities": [
+        "error",
+        "warning",
+        "exclusion"
+      ],
+      "ignored_checks": [],
+      "release_json_matches_except_date": true,
+      "violations": 0,
+      "unconnected_items": 0
+    },
+    "parity": {
+      "command": "pcb drc --schematic-parity",
+      "exit_code": 0,
+      "version": "10.0.6",
+      "severities": [
+        "error",
+        "warning",
+        "exclusion"
+      ],
+      "ignored_checks": [],
+      "release_json_matches_except_date": true,
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    },
+    "erc": {
+      "command": "sch erc",
+      "exit_code": 0,
+      "version": "10.0.6",
+      "severities": [
+        "error",
+        "warning",
+        "exclusion"
+      ],
+      "ignored_checks": [],
+      "release_json_matches_except_date": true,
+      "sheets": {
+        "/": 0,
+        "/ASIC/": 0,
+        "/DDR5/": 0,
+        "/PCIe/": 0,
+        "/Optics/": 0,
+        "/Power/": 0,
+        "/Control/": 0,
+        "/Bypass/": 0
+      },
+      "violations": 0
+    },
+    "zero_waiver": true,
+    "note": "The copied project, relative library tables and local libraries were unchanged. No save-board option. Two declared power sources and 16 explicit NCs describe circuit intent. They do not suppress report entries. Eeschema also emitted a Fontconfig default-configuration diagnostic. Its reports are complete and eight independent page renders match the release."
+  },
+  "schematic_and_bom": {
+    "method": "Independently run sch export netlist --format kicadxml. Compare reference, pin, assigned net, component value and footprint with board and compare exported components and nodes to the released XML. Inspect source instances, on-board flags, power-source markers and labels. Cross-check review CSV placement, side and part metadata.",
+    "source_sheets_sha256": {
+      "hardware/rev06/pcie_accel_20l_rev06.kicad_sch": "48d6e9cc7b12e0290358cd21a06925d74b673da4d07e4a6f2cdccd3989c77f7f",
+      "hardware/rev06/schematics/rev06_ASIC.kicad_sch": "31dc4567e23812c9cb7f40ffc92f60248b02820041414e20b51c68715a43974b",
+      "hardware/rev06/schematics/rev06_Bypass.kicad_sch": "d48d2ab9e909ccd640c88799a78f5f8f8dad27a6d29e0ecc435114c7652072f9",
+      "hardware/rev06/schematics/rev06_Control.kicad_sch": "85fe40db15ffeec12e0ec5695333a3e5cecb0bf82cb5a74469d0110923ee5a5b",
+      "hardware/rev06/schematics/rev06_DDR5.kicad_sch": "f7041286d00f0a99cd9c51ddbc609f01c8c28cddf7be1b1e5eee88cd57600723",
+      "hardware/rev06/schematics/rev06_Optics.kicad_sch": "8f9b64988e7ee3bf58eeae0929f9becf2df21363785d1b2dc3f5e2cabbe44858",
+      "hardware/rev06/schematics/rev06_PCIe.kicad_sch": "40291152b6fd239900db1be9b26d55059cdc6e51669d9f79401ff8128c811034",
+      "hardware/rev06/schematics/rev06_Power.kicad_sch": "65dec7eb837f9bf6bbb493a2e7ca68fedf62d8dfee90ca2a1307910b8c0994f9"
+    },
+    "source_on_board_symbols": 524,
+    "off_board_power_declarations": {
+      "#FLG01": "+12V",
+      "#FLG02": "VCCINT_0V85"
+    },
+    "unexpected_DNP_or_off_board_symbols": [],
+    "intentional_no_connect_markers": 16,
+    "nc_nets_match_graph_singletons": true,
+    "references_by_sheet": {
+      "/ASIC/": 60,
+      "/DDR5/": 48,
+      "/PCIe/": 40,
+      "/Optics/": 37,
+      "/Power/": 51,
+      "/Control/": 54,
+      "/Bypass/": 234
+    },
+    "reference_count": 524,
+    "named_nets": 292,
+    "pin_count": 2461,
+    "pin_type_counts": {
+      "passive": 1286,
+      "power_out": 6,
+      "power_in": 771,
+      "input": 174,
+      "open_collector": 7,
+      "output": 97,
+      "bidirectional": 104,
+      "passive+no_connect": 16
+    },
+    "reference_set_delta": [],
+    "schematic_pcb_package_or_value_diff": [],
+    "schematic_pcb_ref_pin_net_symmetric_difference": 0,
+    "released_netlist_equal_components_and_nodes": true,
+    "bom_csv_rows": 524,
+    "bom_status_counts": {
+      "CANDIDATE_REVIEW": 498,
+      "PCB_FEATURE": 5,
+      "DNP_REDESIGN": 8,
+      "CONCEPT_PLACEHOLDER": 13
+    },
+    "bom_review_csv_vs_board_package_value_side_xy_errors": [],
+    "concept_refs": [
+      "U1",
+      "U10",
+      "U11",
+      "U12",
+      "U13",
+      "U14",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U8",
+      "U9"
+    ],
+    "schematic_source_instances": 526
+  },
+  "courtyard": {
+    "method": "Read closed F/B.CrtYd graphics directly from board-local coordinates and transform to board mm. Compare every pair per face, including opposite-side H1–H4 and J1 outlines. Use filled interior and centerline boundary, ignoring drafting stroke. Circle chord error below 0.000005 mm.",
+    "primitives": {
+      "fp_circle": 8,
+      "fp_rect": 519,
+      "fp_poly": 2
+    },
+    "footprints": 524,
+    "missing": [],
+    "invalid": [],
+    "min_required_mm": 0.2,
+    "numbered_pad_protrusions": 0,
+    "protrusion_examples": [],
+    "F": {
+      "outlines": 210,
+      "pairs_tested": 21945,
+      "overlaps_or_touches": 0,
+      "below_0_200_mm": 0,
+      "minimum_mm": 0.2,
+      "pairs_at_minimum": 20,
+      "closest_examples": [
+        [
+          "C220",
+          "C225"
+        ],
+        [
+          "C221",
+          "C226"
+        ],
+        [
+          "C222",
+          "C227"
+        ],
+        [
+          "C223",
+          "C228"
+        ],
+        [
+          "C224",
+          "C229"
+        ],
+        [
+          "C272",
+          "C277"
+        ],
+        [
+          "C273",
+          "C278"
+        ],
+        [
+          "C274",
+          "C279"
+        ]
+      ]
+    },
+    "B": {
+      "outlines": 319,
+      "pairs_tested": 50721,
+      "overlaps_or_touches": 0,
+      "below_0_200_mm": 0,
+      "minimum_mm": 0.2,
+      "pairs_at_minimum": 20,
+      "closest_examples": [
+        [
+          "C245",
+          "C250"
+        ],
+        [
+          "C246",
+          "C251"
+        ],
+        [
+          "C247",
+          "C252"
+        ],
+        [
+          "C248",
+          "C253"
+        ],
+        [
+          "C249",
+          "C254"
+        ],
+        [
+          "C297",
+          "C302"
+        ],
+        [
+          "C298",
+          "C303"
+        ],
+        [
+          "C299",
+          "C304"
+        ]
+      ]
+    },
+    "minimum_mm": 0.2,
+    "status": "PASS",
+    "total_same_face_pairs_tested": 72666,
+    "total_pairs_at_minimum": 40,
+    "missing_count": 0,
+    "overlap_count": 0
+  },
+  "copper_graph": {
+    "method": "Independent S-expression parser and planar intersection graph. Model segment widths and end caps, numbered pads, plated annuli and saved filled polygons. Repair KiCad slit contours with buffer(0), split islands. Use at least 32 chords per quadrant for round features. One node per via or through pad across 20 copper layers. Union all physical contacts regardless of net name, test labels and roots afterwards. Hole clearances additionally covered by KiCad.",
+    "geometry_engine": "Shapely 2.0.7",
+    "objects": {
+      "pad": 2461,
+      "via": 2349,
+      "track": 8205,
+      "fill": 42
+    },
+    "zones": 34,
+    "named_nets": 292,
+    "distinct_conductive_components": 292,
+    "nets_with_numbered_pads": 292,
+    "multi_pin_nets": 276,
+    "single_pin_nets": [
+      "unconnected-(J1-NC-PadA19)",
+      "unconnected-(J1-NC-PadA32)",
+      "unconnected-(J1-NC-PadA33)",
+      "unconnected-(J1-NC-PadA5)",
+      "unconnected-(J1-NC-PadA50)",
+      "unconnected-(J1-NC-PadA6)",
+      "unconnected-(J1-NC-PadA7)",
+      "unconnected-(J1-NC-PadA8)",
+      "unconnected-(J1-NC-PadB17)",
+      "unconnected-(J1-NC-PadB31)",
+      "unconnected-(J1-NC-PadB48)",
+      "unconnected-(J1-NC-PadB82)",
+      "unconnected-(J1-NC-PadB9)",
+      "unconnected-(U8-NC-Pad16)",
+      "unconnected-(U8-NC-Pad17)",
+      "unconnected-(U8-NC-Pad18)"
+    ],
+    "multi_net_components": 0,
+    "short_contacts": 0,
+    "short_examples": [],
+    "disconnected_pad_nets": [],
+    "fragmented_nets_including_routing_and_pours": [],
+    "per_layer_objects_and_contacts": {
+      "F.Cu": [
+        5790,
+        4548
+      ],
+      "In1.Cu": [
+        2388,
+        1200
+      ],
+      "In2.Cu": [
+        2950,
+        596
+      ],
+      "In3.Cu": [
+        3155,
+        850
+      ],
+      "In4.Cu": [
+        2388,
+        1200
+      ],
+      "In5.Cu": [
+        3142,
+        834
+      ],
+      "In6.Cu": [
+        3220,
+        912
+      ],
+      "In7.Cu": [
+        2388,
+        1200
+      ],
+      "In8.Cu": [
+        2388,
+        263
+      ],
+      "In9.Cu": [
+        2389,
+        305
+      ],
+      "In10.Cu": [
+        2388,
+        93
+      ],
+      "In11.Cu": [
+        2388,
+        263
+      ],
+      "In12.Cu": [
+        2388,
+        1200
+      ],
+      "In13.Cu": [
+        3193,
+        883
+      ],
+      "In14.Cu": [
+        3013,
+        699
+      ],
+      "In15.Cu": [
+        2388,
+        1200
+      ],
+      "In16.Cu": [
+        3414,
+        1118
+      ],
+      "In17.Cu": [
+        2592,
+        285
+      ],
+      "In18.Cu": [
+        2388,
+        1200
+      ],
+      "B.Cu": [
+        4060,
+        2053
+      ]
+    },
+    "status": "PASS",
+    "single_pin_net_count": 16,
+    "undirected_layer_contacts": 20902,
+    "named_net_component_errors": 0
+  },
+  "control_and_protection": {
+    "method": "Compare numbered pad maps with intended function and manufacturer pin tables. Confirm all 19 references on board, BOM candidates, schematic DNP=no, IPC populate=true and mask/paste/copper present. This verifies CAD population only. There is no built board or functional test in this audit.",
+    "pin_arrays_start_at": 1,
+    "parts": {
+      "U17": {
+        "MPN": "PCA9540BDP,118",
+        "side": "B",
+        "position_mm": [
+          26.0,
+          32.4
+        ],
+        "pin_nets": [
+          "QSFP_SCL",
+          "QSFP_SDA",
+          "+3V3",
+          "QSFP1_SDA",
+          "QSFP1_SCL",
+          "GND",
+          "QSFP2_SDA",
+          "QSFP2_SCL"
+        ]
+      },
+      "U18": {
+        "MPN": "TPS3808G01DBVR",
+        "side": "F",
+        "position_mm": [
+          124.4,
+          15.0
+        ],
+        "pin_nets": [
+          "VDDQ_EN",
+          "GND",
+          "3V3_AUX",
+          "OR_DELAY",
+          "OR_SENSE",
+          "+3V3"
+        ]
+      },
+      "U19": {
+        "MPN": "TPS3808G01DBVR",
+        "side": "F",
+        "position_mm": [
+          124.3,
+          20.0
+        ],
+        "pin_nets": [
+          "VDDQ_PGOOD",
+          "GND",
+          "VDDQ_EN",
+          "DQ_DELAY",
+          "DQ_SENSE",
+          "+3V3"
+        ]
+      },
+      "U20": {
+        "MPN": "SN74LVC1G08DBVR",
+        "side": "B",
+        "position_mm": [
+          114.8,
+          25.5
+        ],
+        "pin_nets": [
+          "VDDQ_EN",
+          "VDDQ_PGOOD",
+          "GND",
+          "VCORE_EN",
+          "+3V3"
+        ]
+      },
+      "U21": {
+        "MPN": "SN74LVC1G08DBVR",
+        "side": "B",
+        "position_mm": [
+          112.7,
+          30.2
+        ],
+        "pin_nets": [
+          "VCORE_EN",
+          "VCORE_PGOOD",
+          "GND",
+          "PWR_READY",
+          "+3V3"
+        ]
+      },
+      "U22": {
+        "MPN": "SN74LVC1G08DBVR",
+        "side": "B",
+        "position_mm": [
+          113.0,
+          15.0
+        ],
+        "pin_nets": [
+          "PWR_READY",
+          "HOST_PERST_N",
+          "GND",
+          "PCIE_PERST_N",
+          "+3V3"
+        ]
+      },
+      "D5": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          119.6,
+          6.06
+        ],
+        "pin_nets": [
+          "JTAG_TMS",
+          "GND"
+        ]
+      },
+      "D6": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          119.6,
+          8.13
+        ],
+        "pin_nets": [
+          "JTAG_TCK",
+          "GND"
+        ]
+      },
+      "D7": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          122.2,
+          8.9
+        ],
+        "pin_nets": [
+          "JTAG_TDO",
+          "GND"
+        ]
+      },
+      "D8": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          121.3,
+          11.97
+        ],
+        "pin_nets": [
+          "JTAG_TDI",
+          "GND"
+        ]
+      },
+      "D9": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          120.0,
+          13.24
+        ],
+        "pin_nets": [
+          "HOST_PERST_N",
+          "GND"
+        ]
+      },
+      "D10": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          39.0,
+          21.1
+        ],
+        "pin_nets": [
+          "QSFP1_SCL",
+          "GND"
+        ]
+      },
+      "D11": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          39.0,
+          19.8
+        ],
+        "pin_nets": [
+          "QSFP1_SDA",
+          "GND"
+        ]
+      },
+      "D12": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          39.0,
+          43.9
+        ],
+        "pin_nets": [
+          "QSFP2_SCL",
+          "GND"
+        ]
+      },
+      "D13": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          39.0,
+          42.6
+        ],
+        "pin_nets": [
+          "QSFP2_SDA",
+          "GND"
+        ]
+      },
+      "D14": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          49.05,
+          58.4
+        ],
+        "pin_nets": [
+          "SMB_SCL",
+          "GND"
+        ]
+      },
+      "D15": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          52.25,
+          57.1
+        ],
+        "pin_nets": [
+          "SMB_SDA",
+          "GND"
+        ]
+      },
+      "D16": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          32.6,
+          18.1
+        ],
+        "pin_nets": [
+          "QSFP1_RST_N",
+          "GND"
+        ]
+      },
+      "D17": {
+        "MPN": "TPD1E05U06DYAR",
+        "side": "B",
+        "position_mm": [
+          33.7,
+          40.9
+        ],
+        "pin_nets": [
+          "QSFP2_RST_N",
+          "GND"
+        ]
+      }
+    },
+    "function_order": {
+      "U17": "SCL SDA VDD SD0 SC0 VSS SD1 SC1",
+      "U18": "RESET_N GND MR_N CT SENSE VDD",
+      "U19": "RESET_N GND MR_N CT SENSE VDD",
+      "U20": "A B GND Y VCC",
+      "U21": "A B GND Y VCC",
+      "U22": "A B GND Y VCC"
+    },
+    "mismatched_pin_functions": [],
+    "pin_map_errors_including_support": [],
+    "support_components_checked": {
+      "R13": "2K2_0402",
+      "R14": "2K2_0402",
+      "R29": "255K_0402",
+      "R30": "10K_0402",
+      "R31": "16K2_0402",
+      "R32": "10K_0402",
+      "R33": "10K_0402",
+      "R34": "10K_0402",
+      "R35": "10K_0402",
+      "R36": "47K_0402",
+      "C499": "470p_0402",
+      "C500": "470p_0402",
+      "R20": "10K_0402",
+      "R21": "10K_0402",
+      "R7": "10K_0402",
+      "C493": "100n_0402",
+      "C494": "100n_0402",
+      "C495": "100n_0402",
+      "C496": "100n_0402",
+      "C497": "100n_0402",
+      "C498": "100n_0402",
+      "R25": "2K2_0402",
+      "R26": "2K2_0402",
+      "R27": "2K2_0402",
+      "R28": "2K2_0402"
+    },
+    "missing_cu_mask_or_paste": [],
+    "target_pins": 61,
+    "tvs_distinct_nets": 13,
+    "clamp_signal_pin_to_connector_pin_xy_mm": {
+      "D5": {
+        "J4.2": 1.138
+      },
+      "D6": {
+        "J4.4": 1.138
+      },
+      "D7": {
+        "J4.6": 3.666
+      },
+      "D8": {
+        "J4.8": 3.246
+      },
+      "D9": {
+        "J1.A11": 82.324,
+        "J4.10": 2.244
+      },
+      "D10": {
+        "J2.11": 2.7
+      },
+      "D11": {
+        "J2.12": 3.421
+      },
+      "D12": {
+        "J3.11": 2.7
+      },
+      "D13": {
+        "J3.12": 3.421
+      },
+      "D14": {
+        "J1.B5": 7.169
+      },
+      "D15": {
+        "J1.B6": 8.398
+      },
+      "D16": {
+        "J2.9": 3.956
+      },
+      "D17": {
+        "J3.9": 2.953
+      }
+    },
+    "clamp_note": "Straight-line pad distances, not routing lengths. D9 is local to J4.10. J1.A11 shares the net but is remote, so protection at the edge connector requires separate assessment.",
+    "net_endpoints": {
+      "QSFP_SCL": [
+        "R14.1",
+        "U1.H1",
+        "U17.1",
+        "U8.21"
+      ],
+      "QSFP_SDA": [
+        "R13.1",
+        "U1.K1",
+        "U17.2",
+        "U8.22"
+      ],
+      "QSFP1_SCL": [
+        "D10.1",
+        "J2.11",
+        "R25.1",
+        "U17.5"
+      ],
+      "QSFP1_SDA": [
+        "D11.1",
+        "J2.12",
+        "R26.1",
+        "U17.4"
+      ],
+      "QSFP2_SCL": [
+        "D12.1",
+        "J3.11",
+        "R27.1",
+        "U17.8"
+      ],
+      "QSFP2_SDA": [
+        "D13.1",
+        "J3.12",
+        "R28.1",
+        "U17.7"
+      ],
+      "VDDQ_EN": [
+        "R33.2",
+        "U18.1",
+        "U19.3",
+        "U20.1",
+        "U9.5"
+      ],
+      "VDDQ_PGOOD": [
+        "R34.2",
+        "U19.1",
+        "U20.2"
+      ],
+      "VCORE_EN": [
+        "R20.1",
+        "U10.27",
+        "U10.7",
+        "U20.4",
+        "U21.1"
+      ],
+      "VCORE_PGOOD": [
+        "R21.1",
+        "U1.N17",
+        "U10.4",
+        "U21.2"
+      ],
+      "PWR_READY": [
+        "R10.1",
+        "U21.4",
+        "U22.1"
+      ],
+      "HOST_PERST_N": [
+        "D9.1",
+        "J1.A11",
+        "J4.10",
+        "R7.1",
+        "U22.2"
+      ],
+      "PCIE_PERST_N": [
+        "R36.1",
+        "U1.L15",
+        "U22.4"
+      ],
+      "3V3_AUX": [
+        "C184.1",
+        "J1.B10",
+        "R15.2",
+        "R16.2",
+        "R17.2",
+        "R18.2",
+        "R19.2",
+        "R35.1",
+        "U18.3"
+      ],
+      "OR_SENSE": [
+        "R29.2",
+        "R30.1",
+        "U18.5"
+      ],
+      "DQ_SENSE": [
+        "R31.2",
+        "R32.1",
+        "U19.5"
+      ]
+    },
+    "thresholds_nominal_V": {
+      "OR": 10.7325,
+      "DQ": 1.0611
+    },
+    "truth_table": {
+      "rows": 32,
+      "unique_rows": 32,
+      "symmetric_difference": 0,
+      "reset_release_cases": 1,
+      "basis": "Assume +3V3 valid and both supervisor delays elapsed. U18 = AUX & OR. U19 = U18 & DQ. U20 = U18 & U19. U21 = U20 & CORE_PGOOD. U22 = U21 & HOST_PERST_N. AUX is the level at MR, not a separate precision voltage measurement. No analog ramp, fault, POR timing or glitch qualification."
+    },
+    "pinout_sources": {
+      "U17": "[NXP PCA9540B, TSSOP8, Fig. 3 and §5.2](https://www.nxp.com/docs/en/data-sheet/PCA9540B.pdf#page=4)",
+      "U18_U19": "[TI TPS3808, DBV pins and adjustable threshold](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=4)",
+      "U20_U22": "[TI SN74LVC1G08, DBV top view](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf#page=3)",
+      "D5_D17": "[TI TPD1E05U06, DYA pin functions and placement](https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf#page=3)"
+    },
+    "tvs_count": 13
+  },
+  "ipc2581c": {
+    "method": "Independent KiCad 10.0.6 pcb export ipc2581 --version C --units mm --precision 6. Parse each XML separately, match (ref, pin, layer) with exact mm coordinates to 6 decimals, CAD net and multiplicity. Convert XML y-up to board y-down. Separately transform package pin offsets using component mirror and rotation. No project postprocessor used. The copper count includes every plated-hole layer, excludes NPTH and stencil-only openings. No schema conformance claim.",
+    "native_reexport": {
+      "revision": "C",
+      "xml_sha256": "637625fba4aa127b5ebf5524fb0f896cd0da0641054a78e59aa5f1831a51e494",
+      "package_definitions": 47,
+      "cad_components": 524,
+      "bom_references": 524,
+      "bom_vs_cad_packageRef_mismatches": 524,
+      "bom_packageRef_unresolved": 524,
+      "cad_packageRef_unresolved": 0,
+      "first_mismatches": [
+        {
+          "ref": "C1",
+          "bom": "rev06_100n_0402_PCIE_AC",
+          "cad": "rev06_100n_0402_PCIE_AC_4"
+        },
+        {
+          "ref": "C10",
+          "bom": "rev06_100n_0402_PCIE_AC",
+          "cad": "rev06_100n_0402_PCIE_AC_4"
+        },
+        {
+          "ref": "C100",
+          "bom": "rev06_100n_0402",
+          "cad": "rev06_100n_0402_7"
+        }
+      ],
+      "component_origin_or_side_errors": [],
+      "package_pin_transform_errors": 0,
+      "package_pin_swaps": 0,
+      "package_transform_examples": [],
+      "PinRef_all": 7955,
+      "PinRef_copper": 3183,
+      "copper_by_layer": {
+        "F.Cu": 1702,
+        "B.Cu": 797,
+        "In1.Cu": 38,
+        "In2.Cu": 38,
+        "In3.Cu": 38,
+        "In4.Cu": 38,
+        "In5.Cu": 38,
+        "In6.Cu": 38,
+        "In7.Cu": 38,
+        "In8.Cu": 38,
+        "In9.Cu": 38,
+        "In10.Cu": 38,
+        "In11.Cu": 38,
+        "In12.Cu": 38,
+        "In13.Cu": 38,
+        "In14.Cu": 38,
+        "In15.Cu": 38,
+        "In16.Cu": 38,
+        "In17.Cu": 38,
+        "In18.Cu": 38
+      },
+      "noncopper_by_layer": {
+        "F.Mask": 1706,
+        "B.Mask": 801,
+        "F.Paste": 1585,
+        "B.Paste": 680
+      },
+      "copper_unique_ref_pin": 2461,
+      "copper_key_delta": 0,
+      "coordinate_or_multiplicity_errors": 0,
+      "net_or_multiplicity_errors": 0,
+      "noncopper_key_delta": 0,
+      "noncopper_position_or_multiplicity_errors": 0,
+      "via_layer_pads": 46980,
+      "via_layer_missing": 0,
+      "via_layer_extra": 0,
+      "pin_contact_digest": "845cfbd1c496559ee1d15caa7bb51600a997f97c71dcd83f1f2d09c1bdd018ef",
+      "cad_package_mapping_digest": "335af61f8aa98ceba4a3bb22d3b6134d49234dcdffe69d63816fc892568e5e5e",
+      "populate_true": 519,
+      "marked_DNP_REDESIGN_in_review_csv_but_populate_true": [
+        "J2",
+        "J3",
+        "J5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "U7"
+      ],
+      "pcb_footprint_name_not_same_as_generated_package_base": 206,
+      "targets_not_populated": []
+    },
+    "release": {
+      "revision": "C",
+      "xml_sha256": "bda236f801cfc3c1d05545706f379b27a9040ea52c2b231b150d40ada06d3fba",
+      "package_definitions": 47,
+      "cad_components": 524,
+      "bom_references": 524,
+      "bom_vs_cad_packageRef_mismatches": 0,
+      "bom_packageRef_unresolved": 0,
+      "cad_packageRef_unresolved": 0,
+      "first_mismatches": [],
+      "component_origin_or_side_errors": [],
+      "package_pin_transform_errors": 0,
+      "package_pin_swaps": 0,
+      "package_transform_examples": [],
+      "PinRef_all": 7955,
+      "PinRef_copper": 3183,
+      "copper_by_layer": {
+        "F.Cu": 1702,
+        "B.Cu": 797,
+        "In1.Cu": 38,
+        "In2.Cu": 38,
+        "In3.Cu": 38,
+        "In4.Cu": 38,
+        "In5.Cu": 38,
+        "In6.Cu": 38,
+        "In7.Cu": 38,
+        "In8.Cu": 38,
+        "In9.Cu": 38,
+        "In10.Cu": 38,
+        "In11.Cu": 38,
+        "In12.Cu": 38,
+        "In13.Cu": 38,
+        "In14.Cu": 38,
+        "In15.Cu": 38,
+        "In16.Cu": 38,
+        "In17.Cu": 38,
+        "In18.Cu": 38
+      },
+      "noncopper_by_layer": {
+        "F.Mask": 1706,
+        "B.Mask": 801,
+        "F.Paste": 1585,
+        "B.Paste": 680
+      },
+      "copper_unique_ref_pin": 2461,
+      "copper_key_delta": 0,
+      "coordinate_or_multiplicity_errors": 0,
+      "net_or_multiplicity_errors": 0,
+      "noncopper_key_delta": 0,
+      "noncopper_position_or_multiplicity_errors": 0,
+      "via_layer_pads": 46980,
+      "via_layer_missing": 0,
+      "via_layer_extra": 0,
+      "pin_contact_digest": "845cfbd1c496559ee1d15caa7bb51600a997f97c71dcd83f1f2d09c1bdd018ef",
+      "cad_package_mapping_digest": "335af61f8aa98ceba4a3bb22d3b6134d49234dcdffe69d63816fc892568e5e5e",
+      "populate_true": 519,
+      "marked_DNP_REDESIGN_in_review_csv_but_populate_true": [
+        "J2",
+        "J3",
+        "J5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "U7"
+      ],
+      "pcb_footprint_name_not_same_as_generated_package_base": 206,
+      "targets_not_populated": []
+    },
+    "numbered_pad_total": 2461,
+    "pth_count": 38,
+    "native_to_release_cad_package_map_equal": true,
+    "independent_bom_normalization": "Resolve by designator using the generated CAD Component.packageRef, preserving CAD package sharing.",
+    "mismatches_after_independent_normalization": 0,
+    "release_package_check_csv": {
+      "rows": 524,
+      "unique_refs": 524,
+      "mismatches": []
+    },
+    "scope_note": "2,423 single-face contacts plus 38 through pads over 20 layers yield 3,183 electrical PinRefs. The other 4,772 are mask and stencil openings. The generated XML has 47 package definitions shared by 69 PCB footprint identifiers. A shared package base name can differ from the library name. Compare RefDes.packageRef against Component.packageRef in the same XML, and the review CSV Footprint against the PCB library identifier separately.",
+    "normalized_and_released_package_parity": "PASS",
+    "unprocessed_native_package_parity": "FAIL",
+    "native_and_released_copper_pin_parity": "PASS"
+  },
+  "cam": {
+    "D356A": {
+      "sha256": "3b5d28f0d9d5a6f6d1e3d4baef71dbe38673c6e2463276559ecb653431f32a0a",
+      "native_export_identical_after_removing_comment_lines": true,
+      "records": 4814,
+      "by_type": {
+        "vias": 2349,
+        "NPTH": 4,
+        "single_face": 2423,
+        "PTH": 38
+      },
+      "aliases": 18,
+      "net_names": 292,
+      "cad_net_name_delta": [],
+      "record_or_duplicate_errors": 0,
+      "error_examples": [],
+      "unaccounted_cad_entries": 0,
+      "max_abs_axis_diameter_or_size_error_mm": 0.00126,
+      "half_quantum_mm": 0.00127,
+      "method": "Parse fixed-width records using the 0.0001 inch grid and the comment alias table. Match ref/pin, net, access layer, shape size, hole and signed XY. Match vias by unique nearest board position and enforce half-quantum tolerance. Verify headers and 999 terminator."
+    },
+    "plots_and_drilling": {
+      "drills_rounded_to_1um": 264,
+      "max_axis_error_mm": 0.0005,
+      "drill_versus_cad_tolerance_mm": 0.0005,
+      "gerbers": 27,
+      "copper_layers": 20,
+      "gbrjob_layer_paths": 27,
+      "excellon_files": 2,
+      "reexport_differences_excluding_timestamps": [],
+      "drill_versus_cad_missing": 0,
+      "drill_versus_cad_extra": 0,
+      "drills_by_plating_and_mm": {
+        "NPTH 3.18": 4,
+        "PTH 0.2": 714,
+        "PTH 0.25": 8,
+        "PTH 0.3": 1627,
+        "PTH 0.56": 10,
+        "PTH 1.05": 20,
+        "PTH 1.55": 8
+      },
+      "method": "KiCad pcb export gerbers --no-protel-ext with 20 Cu, two each Silk/Mask/Paste and Edge.Cuts, plus pcb export drill --excellon-separate-th. Compare full text except timestamps, check gbrjob paths and Excellon coordinate, diameter and plating multisets."
+    },
+    "process_geometry": {
+      "stackup_copper_count": 20,
+      "mm_including_masks": 1.57,
+      "copper_um": {
+        "35": 2,
+        "12": 14,
+        "70": 4
+      },
+      "min_track_width_mm": 0.0784,
+      "min_via_hole_mm": 0.2,
+      "min_annular_width_mm": 0.075,
+      "min_hole_edge_gap_mm": 0.265,
+      "vippo": {
+        "count": 1616,
+        "contacts": 1936,
+        "center_in_pad_and_drill_touch_and_copper_overlap_sets_identical": true,
+        "table_errors": [],
+        "shared_with_backdrill": 56
+      },
+      "backdrill": {
+        "count": 102,
+        "entry": {
+          "B": 90,
+          "F": 12
+        },
+        "via_net_depth_retain_and_entry_errors": [],
+        "min_predicted_axial_gap_to_near_foil_face_at_max_depth_mm": 0.044,
+        "min_tool_edge_to_other_copper_mm": 0.150499,
+        "closest_feature": [
+          "In12.Cu",
+          "zone GND",
+          [
+            43.22,
+            48.7
+          ]
+        ],
+        "min_after_radial_registration_allowance_mm": 0.120499,
+        "nominal_edge_vs_table_mismatches_over_0_00005_mm": 0,
+        "min_max_nominal_edge_gap_mm": [
+          0.150499,
+          0.150499
+        ],
+        "method": "Check every backdrill against via, net, track endpoint, pad side and stack center depth. Calculate clearance to saved copper on each layer reached at max depth, excluding the target via. Subtract specified lateral registration. Assumes nominal stack, cylindrical tool and no process variation beyond the two table tolerances. Does not model drill point geometry or pressed stack."
+      }
+    },
+    "mask_paste": {
+      "gerber_D03_counts": {
+        "F.Paste": 1585,
+        "F.Mask": 1706,
+        "B.Paste": 680,
+        "B.Mask": 801
+      },
+      "pcb_vs_gerber_pad_ref_layer_xy_missing": 0,
+      "pcb_vs_gerber_pad_ref_layer_xy_extra": 0,
+      "DNP_REDESIGN_paste_flashes": {
+        "J2": 38,
+        "J3": 38,
+        "U7": 8,
+        "L1": 2,
+        "L2": 2,
+        "L3": 2,
+        "L4": 2
+      },
+      "review_DNP_total_paste_flashes": 92
+    }
+  },
+  "mechanical": {
+    "kicad_flags": "pcb export {step,glb} --include-pads --fill-all-vias --no-extra-pad-thickness",
+    "modeled_footprints": 519,
+    "omitted_pcb_features": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J1"
+    ],
+    "project_envelope_instances": 70,
+    "project_envelope_models": 18,
+    "standard_models": 449,
+    "step": {
+      "bytes": 24689018,
+      "sha256": "0cc61e1a46b3291802e826073269562b3598ff3ef24d52003a7bfdfc393ae604",
+      "iso10303_21": true,
+      "entity_count": 526593,
+      "duplicate_entity_ids": 0,
+      "unresolved_entity_ids": 0,
+      "manifold_solid_breps": 2665,
+      "assembly_occurrences": 648,
+      "refdes": 519,
+      "model_delta": [],
+      "repeated_refs": 0,
+      "geometry_assembly_digest": "0da0963f3d47e9384610b87778e5ccc4128401ce71206bdc34a0183c6c292268",
+      "canonical_style_digest": "6de316bdf84df7beb5406da5aa33c70d220707330d72ab97430c807cd4ecbae5",
+      "style_roots": 129,
+      "reexport_geometry_and_assembly_match": true,
+      "reexport_style_match": true
+    },
+    "glb": {
+      "bytes": 18095244,
+      "sha256": "977742b531ce2728f90873b39c7186886d1045d8be61eb8e0af461c153e920a3",
+      "glTF_version": "2.0",
+      "nodes": 1282,
+      "meshes": 762,
+      "accessors_checked": 55422,
+      "triangles": 369758,
+      "binary_sha256": "72ad4645b73e38cc55bb7590ffdcbfe023b62703386aaba55de63033eb078464",
+      "reexport_binary_equal": true,
+      "reexport_json_equal_except_timestamp": true,
+      "pcb_body_xyz_mm_excluding_pads": [
+        167.65,
+        68.9,
+        1.48
+      ],
+      "component_instances": 519,
+      "ref_delta": [],
+      "origin_or_side_mismatches": [],
+      "modeled_components_extending_past_courtyard_over_0_01um": [],
+      "bounding_box_candidate_pairs": 0,
+      "triangle_surface_contacts": [],
+      "component_pairs_tested": 134421,
+      "body_note": "The GLB board body alone is 1.480 mm. The 1.570 mm stack includes two 0.035 mm outer foils and two 0.010 mm mask layers. The envelope test does not establish edge connector fit."
+    },
+    "method": "Check STEP syntax delimiters, entity identifiers/references, solids and reference occurrences. Compare geometry through final occurrence, then style graphs independent of numbering. Verify GLB JSON and BIN lengths, indices, finite vertex data, scene traversal and placements. Compare every component pair by transformed 3D bounding boxes then test candidate mesh triangles for surface intersection. Nominal envelopes only, no fit or tolerance certification. The solid export includes pads and filled vias, not the actual drill/backdrill process."
+  },
+  "vector_pdfs": {
+    "fabrication": {
+      "file": "releases/rev06/manufacturing/FAB_DRAWING_rev06.pdf",
+      "sha256": "b34d7ce97515b51a764c08fcc74a4004c59b0cb6b70bb5ff4649ab39b0ffe96b",
+      "pages": 1,
+      "page_checks": [
+        {
+          "page": 1,
+          "format": "A2",
+          "vector_paths": 4359,
+          "raster_images": 0,
+          "text_characters": 4100,
+          "rendered": true,
+          "do_not_build_and_rev06_and_sha_prefix": true,
+          "drill_counts_outline_key_and_20_foils_with_gaps_match": true
+        }
+      ]
+    },
+    "assembly": {
+      "file": "releases/rev06/manufacturing/ASSEMBLY_DRAWING_rev06.pdf",
+      "sha256": "ab8e73cf0d5370acc5edf09ae5ca930021ebd5edd295b12e5bf8a1e14f0e3b65",
+      "pages": 2,
+      "page_checks": [
+        {
+          "page": 1,
+          "format": "A0",
+          "vector_paths": 3261,
+          "raster_images": 0,
+          "text_characters": 2403,
+          "rendered": true,
+          "do_not_build_and_rev06_and_sha_prefix": true,
+          "face": "F.Cu",
+          "expected_refs": 210,
+          "missing_refs": []
+        },
+        {
+          "page": 2,
+          "format": "A0",
+          "vector_paths": 2441,
+          "raster_images": 0,
+          "text_characters": 3027,
+          "rendered": true,
+          "do_not_build_and_rev06_and_sha_prefix": true,
+          "face": "B.Cu",
+          "expected_refs": 314,
+          "missing_refs": []
+        }
+      ]
+    },
+    "schematic": {
+      "file": "releases/rev06/manufacturing/pcie_accel_20l_rev06_schematics.pdf",
+      "sha256": "800569ba6e64446eac3e65fadb7909253572333a27f95270748cc405def20ce3",
+      "pages": 8,
+      "page_checks": [
+        {
+          "page": 1,
+          "format": "A2",
+          "vector_paths": 1954,
+          "raster_images": 0,
+          "text_characters": 1526,
+          "rendered": true,
+          "sheet": "/",
+          "render_match_fresh_export": true,
+          "expected_refs": 0,
+          "missing_refs": []
+        },
+        {
+          "page": 2,
+          "format": "A2",
+          "vector_paths": 11654,
+          "raster_images": 0,
+          "text_characters": 8831,
+          "rendered": true,
+          "sheet": "/ASIC/",
+          "render_match_fresh_export": true,
+          "expected_refs": 60,
+          "missing_refs": []
+        },
+        {
+          "page": 3,
+          "format": "A2",
+          "vector_paths": 13563,
+          "raster_images": 0,
+          "text_characters": 10771,
+          "rendered": true,
+          "sheet": "/DDR5/",
+          "render_match_fresh_export": true,
+          "expected_refs": 48,
+          "missing_refs": []
+        },
+        {
+          "page": 4,
+          "format": "A2",
+          "vector_paths": 6971,
+          "raster_images": 0,
+          "text_characters": 5418,
+          "rendered": true,
+          "sheet": "/PCIe/",
+          "render_match_fresh_export": true,
+          "expected_refs": 40,
+          "missing_refs": []
+        },
+        {
+          "page": 5,
+          "format": "A2",
+          "vector_paths": 4807,
+          "raster_images": 0,
+          "text_characters": 3691,
+          "rendered": true,
+          "sheet": "/Optics/",
+          "render_match_fresh_export": true,
+          "expected_refs": 37,
+          "missing_refs": []
+        },
+        {
+          "page": 6,
+          "format": "A2",
+          "vector_paths": 5425,
+          "raster_images": 0,
+          "text_characters": 4173,
+          "rendered": true,
+          "sheet": "/Power/",
+          "render_match_fresh_export": true,
+          "expected_refs": 51,
+          "missing_refs": []
+        },
+        {
+          "page": 7,
+          "format": "A2",
+          "vector_paths": 4118,
+          "raster_images": 0,
+          "text_characters": 3105,
+          "rendered": true,
+          "sheet": "/Control/",
+          "render_match_fresh_export": true,
+          "expected_refs": 54,
+          "missing_refs": []
+        },
+        {
+          "page": 8,
+          "format": "A2",
+          "vector_paths": 6913,
+          "raster_images": 0,
+          "text_characters": 3900,
+          "rendered": true,
+          "sheet": "/Bypass/",
+          "render_match_fresh_export": true,
+          "expected_refs": 234,
+          "missing_refs": []
+        }
+      ]
+    },
+    "method": "Parse page trees using pypdf and PyMuPDF, count vector drawing paths and raster placements, compare text and ref designators. Visually inspected all 11 Poppler renders at overview scale for blank pages, clipping and gross overlap. Each schematic page also matched the fresh KiCad PDF pixel render at 1020 px long edge. Overview review does not certify every fine annotation."
+  },
+  "integrity": {
+    "scope": "SHA-256 was recomputed from project-root paths. Rev 0.1–0.4 checks use the listed artifact sets and frozen changelog PCB hashes. Rev 0.5 uses its changelog, manifest and ZIP. Local hash agreement does not authenticate the issuer.",
+    "rev06": {
+      "files": 219,
+      "matched": 219,
+      "missing": [],
+      "mismatches": [],
+      "manifest": "releases/rev06/SHA256SUMS",
+      "manifest_sha256": "443c3ff66a1b4f1a5d7c8bcb409ade95857da7629635449029d5ade20cc881cb",
+      "lines": 219,
+      "duplicate_paths": 0,
+      "files_by_subtree": {
+        "audit": 1,
+        "docs": 5,
+        "hardware": 82,
+        "releases": 129,
+        "sim": 2
+      },
+      "unlisted_release_files": [],
+      "copied_hardware_and_release_differences": [],
+      "unlisted_hardware_files": [],
+      "release_zip": {
+        "path": "releases/nova-ax16-20l-rev06-release.zip",
+        "sha256": "eccda236f1b052e1a65023533c6378cdf163ebd1a9a0e2d7b9b48c1edc538f4b",
+        "matches_SHA256SUMS_txt": true,
+        "members": 130,
+        "crc_valid": true,
+        "duplicate_members": 0,
+        "member_set_difference": [],
+        "member_digest_differences": [],
+        "manifest_targets_outside_archive": 90
+      }
+    },
+    "history": {
+      "rev01": {
+        "board": "hardware/pcie_accel_20l.kicad_pcb",
+        "sha256": "bac63a8cb2502cf093310ad6825a22fb73a96d86a88fddc82339bacf557f8c51",
+        "baseline": "docs/REV04_CHANGELOG.md",
+        "matches_frozen_hash": true,
+        "artifact_check": {
+          "files": 111,
+          "matched": 110,
+          "missing": [],
+          "mismatches": [
+            "docs/COST_ANALYSIS.md"
+          ],
+          "manifest": "audit/audit_report.json#/artifacts",
+          "manifest_sha256": "aceb0a299c059378f8bfae420db51c0d676a087a71cd6ee7d6cc1cc0cf1673cf",
+          "snapshot_note": "This general project manifest includes shared, editable documents. Its manufacturing-only subset is reported separately from the board and the mutable documentation.",
+          "manufacturing_files": 37,
+          "manufacturing_mismatches": [],
+          "mismatch_detail": {
+            "docs/COST_ANALYSIS.md": {
+              "expected": "a394f6afdb197b461410bd0cea26f2183945e122949b5e6f7aa73ff58a293531",
+              "observed": "b061e3ecb3311497850dc0d0453dff9f20a760618a094592cd0b5768b17cf245"
+            }
+          }
+        }
+      },
+      "rev02": {
+        "board": "hardware/pcie_accel_20l_rev02.kicad_pcb",
+        "sha256": "ea5fa3875ada509e2d961764384a678da463da57d2777b9e01d242ccae08cc05",
+        "baseline": "docs/REV04_CHANGELOG.md",
+        "matches_frozen_hash": true,
+        "artifact_check": {
+          "files": 33,
+          "matched": 33,
+          "missing": [],
+          "mismatches": [],
+          "manifest": "audit/rev02_comparison.json#/rev02/manufacturing/artifacts",
+          "manifest_sha256": "83b5aab0a9eaa86cedc8a4bbe4d07523735899bbed90c6f6818ccbd21498de69"
+        }
+      },
+      "rev03": {
+        "board": "hardware/pcie_accel_20l_rev03.kicad_pcb",
+        "sha256": "9bde1c55e9c0c0dc95c9a46ff8055284b5591d459b888b8239e6fd4bcd81cb4d",
+        "baseline": "docs/REV04_CHANGELOG.md",
+        "matches_frozen_hash": true,
+        "artifact_check": {
+          "files": 33,
+          "matched": 33,
+          "missing": [],
+          "mismatches": [],
+          "manifest": "audit/rev03_comparison.json#/rev03/manufacturing/artifacts",
+          "manifest_sha256": "6ba22c59bf90307b25a30b4faf2f9947e16da1a0ba91f10a0ae22da800ac880d"
+        }
+      },
+      "rev04": {
+        "board": "hardware/pcie_accel_20l_rev04.kicad_pcb",
+        "sha256": "1a639dd2f1203a9dd2f1c4a145b5563620d499dd9194afae2c5934f115966265",
+        "baseline": "docs/REV04_CHANGELOG.md",
+        "matches_frozen_hash": true,
+        "artifact_check": {
+          "files": 37,
+          "matched": 37,
+          "missing": [],
+          "mismatches": [],
+          "manifest": "audit/rev04_comparison.json#/rev04/manufacturing/artifacts",
+          "manifest_sha256": "cb37cebbd0cf4fe923888feb5b49d90f0040b585942db0016c09f4f4623f8684"
+        }
+      },
+      "rev05": {
+        "board": "hardware/pcie_accel_20l_rev05.kicad_pcb",
+        "sha256": "90b9ac7ad349201c67c77f478d86bf69ef9c7d37b8a5b1f6ec9ff36e76cb0536",
+        "baseline": "docs/REV05_CHANGELOG.md",
+        "matches_frozen_hash": true,
+        "artifact_check": {
+          "files": 192,
+          "matched": 192,
+          "missing": [],
+          "mismatches": [],
+          "manifest": "releases/rev05/SHA256SUMS",
+          "manifest_sha256": "8482bdebb10553457fcf2dab67b8a548df48f838f0db990621a97730b9644d03",
+          "lines": 192,
+          "duplicate_paths": 0,
+          "files_by_subtree": {
+            "audit": 1,
+            "docs": 5,
+            "hardware": 70,
+            "releases": 114,
+            "sim": 2
+          },
+          "unlisted_release_files": [
+            "releases/rev05/manufacturing/FAB_DRAWING_rev05.pdf",
+            "releases/rev05/manufacturing/pcie_accel_20l_rev05.d356",
+            "releases/rev05/manufacturing/ASSEMBLY_DRAWING_rev05.pdf"
+          ]
+        },
+        "release_zip": {
+          "path": "releases/nova-ax16-20l-rev05-release.zip",
+          "matches_SHA256SUMS_txt": true,
+          "sha256": "c920be52c7f77776433448b03545e9f34ec8a1ff807749e89169f41aedd0ec03",
+          "zip_entry_CRC_valid": true,
+          "members": 118,
+          "matching_rev05_release_files": 118
+        }
+      }
+    },
+    "snapshot_at": "2026-12-16T13:56:05+08:00"
+  }
+}

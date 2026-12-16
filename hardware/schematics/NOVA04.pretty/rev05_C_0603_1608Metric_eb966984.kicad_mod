@@ -1,0 +1,5 @@
+(footprint "rev05_C_0603_1608Metric_eb966984" (version 20241229) (generator "pcbnew") (layer "F.Cu") (attr smd)
+		(pad "1" smd rect (at 0 0.825) (size 0.95 0.85) (layers "F.Cu" "F.Mask" "F.Paste"))
+		(pad "2" smd rect (at 0 -0.825) (size 0.95 0.85) (layers "F.Cu" "F.Mask" "F.Paste"))
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 90)))
+		(fp_rect (start -0.55 -1.325) (end 0.55 1.325) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd")))

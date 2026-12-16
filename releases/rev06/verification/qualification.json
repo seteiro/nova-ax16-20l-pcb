@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "design_checks_passed": 29,
+  "history": {
+    "changed": 0,
+    "hashes_verified": 389
+  },
+  "models": {
+    "distinct": 29,
+    "missing": 0,
+    "references": 519
+  },
+  "pcb_sha256": "c4d12155c0fea09c8331923563179463b254e6e4d38de32a03b1f8cdc459c93a",
+  "production_ready": false,
+  "pytest": {
+    "command": "python3 -m pytest -q",
+    "failed": 0,
+    "passed": 28
+  },
+  "repository_privacy": {
+    "clean": false,
+    "disposition": "Frozen and unchanged. Excluded from Rev 0.6 distribution.",
+    "frozen_file": "releases/rev04/manufacturing/schematic_netlist.xml",
+    "pre_existing_file_sha256": "cba7d2545b7bfa244cd075a41f80f830ccdbe652525135932b3ab2935d63283a",
+    "source_field_home_path_hits": 1
+  },
+  "reproducibility": {
+    "hash_list": "rebuild.json",
+    "mismatches": 0,
+    "records": 206
+  },
+  "rev06_privacy": {
+    "credential_pattern_hits": 0,
+    "distribution": "Only files listed in the root-relative Rev 0.6 SHA256SUMS",
+    "email_pattern_hits": 0,
+    "home_and_temporary_path_hits": 0,
+    "method": "Byte scan, plus extracted PDF text and PDF/PNG metadata. Pattern checks cannot establish the absence of every possible confidential string.",
+    "personal_account_hits": 0
+  }
+}

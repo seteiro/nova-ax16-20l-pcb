@@ -1,0 +1,19 @@
+model,width_mm,depth_mm,height_mm,source
+0306,0.8,1.6,0.6,concept envelope
+220nH_60A_8x8,7.75,7.75,4.16,concept envelope
+AMBER_0603,1.6,0.8,0.6,concept envelope
+BLUE_0603,1.6,0.8,0.6,concept envelope
+DDR5_x8_FBGA,8.8,11.4,1.18,concept envelope
+DIGITAL_PWM_4PH_QFN32,7.7,7.7,1.04,concept envelope
+DrMOS_60A_6x6,6.1,6.1,1.04,concept envelope
+GREEN_0603,1.6,0.8,0.6,concept envelope
+I2C_IO16_QFN24,5.9,5.25,1.04,concept envelope
+JTAG_2x5_1P27,3.6,7.1,4.7,concept envelope
+LowJitter_PLL_2OUT_QFN20,4.5,5.4,1.04,concept envelope
+NOVA_AX16_BGA400,16.9,16.9,2.04,concept envelope
+PCIe_AUX_8P_4P2,18,9.6,12,concept envelope
+QSFP28_38_Cage,44,19,9.28,concept envelope
+QSPI_NOR_256M_SO8,4.2,5,1.48,concept envelope
+VDDQ_Buck_12A_LGA,8,6.3,1.04,concept envelope
+WHITE_0603,1.6,0.8,0.6,concept envelope
+XTAL_25MHz_3225,3.2,2.5,1.04,concept envelope

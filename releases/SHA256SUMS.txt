@@ -1,0 +1,2 @@
+c920be52c7f77776433448b03545e9f34ec8a1ff807749e89169f41aedd0ec03  releases/nova-ax16-20l-rev05-release.zip
+f24c71e2f31c05144871692e1c7a539372b3cced3cc7fed1d37d17a581180bec  releases/nova-ax16-20l-rev06-release.zip

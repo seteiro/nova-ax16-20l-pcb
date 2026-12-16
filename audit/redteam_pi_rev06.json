@@ -1,0 +1,2946 @@
+{
+  "title": "NOVA AX16 Rev 0.6 独立电源完整性复审",
+  "revision": "0.6",
+  "date": "2026-12-16",
+  "board": "hardware/rev06/pcie_accel_20l_rev06.kicad_pcb",
+  "board_sha256": "c4d12155c0fea09c8331923563179463b254e6e4d38de32a03b1f8cdc459c93a",
+  "frozen_sha256_match": true,
+  "model_cad_audit_verdict": "PASS",
+  "production_release_verdict": "HOLD",
+  "decision": "冻结版 PCB 的供电连通性及指定温度、负载与带宽内的数值门槛通过。维持暂停制造、装配及上电。模型依赖拟装器件，评审 BOM 未形成可工作的装配方案。",
+  "limits_and_results": {
+    "VDDQ_8A": {
+      "independent": 8.11276401485,
+      "unit": "mV",
+      "condition": "<=",
+      "limit": 8.5,
+      "margin": 0.387235985149,
+      "reference_approx": 8.081,
+      "delta_from_approx": 0.0317640148511,
+      "passed": true
+    },
+    "core_60A": {
+      "independent": 17.6440478107,
+      "unit": "mV",
+      "condition": "<=",
+      "limit": 18,
+      "margin": 0.355952189331,
+      "reference_approx": 17.645,
+      "delta_from_approx": -0.000952189331386,
+      "passed": true
+    },
+    "core_PDN_nominal": {
+      "independent": 2.08296710609,
+      "unit": "mOhm",
+      "condition": "<",
+      "limit": 2.5,
+      "margin": 0.417032893914,
+      "reference_approx": 2.08,
+      "delta_from_approx": 0.00296710608608,
+      "passed": true
+    },
+    "core_PDN_C80_L120": {
+      "independent": 2.30053056923,
+      "unit": "mOhm",
+      "condition": "<",
+      "limit": 2.5,
+      "margin": 0.199469430773,
+      "reference_approx": 2.3,
+      "delta_from_approx": 0.000530569227273,
+      "passed": true
+    },
+    "core_PDN_C80_L120_ESR200": {
+      "independent": 2.4292109674,
+      "unit": "mOhm",
+      "condition": "<",
+      "limit": 2.5,
+      "margin": 0.0707890326003,
+      "reference_approx": 2.429,
+      "delta_from_approx": 0.000210967399672,
+      "passed": true
+    },
+    "mirror_copper": {
+      "independent": 0.348805175495,
+      "unit": "pp",
+      "condition": "<=",
+      "limit": 0.6,
+      "margin": 0.251194824505,
+      "reference_approx": 0.34879,
+      "delta_from_approx": 1.51754949873e-05,
+      "passed": true
+    }
+  },
+  "evidence_basis": {
+    "independence": "自行解析 KiCad S 表达式、实铺多边形、叠层、钻孔与焊盘。按几何相交建图，独立构造非结构化网格、稀疏网络及复数端口方程。未运行或导入项目求解器，也未读取其矩阵、网格或求解向量作为输入。题示目标和设计文档在求解前已知。",
+    "shared_inputs": "依据 docs/REV06_CHANGELOG.md 和前版设计说明确定验收门槛、源边界、材料和频带。参看 sim/eval_rev05_compare.py、sim/eval_rev06_compare.py 中的孔壁、集肤、端口、回路与压力定义以统一模型。只取 audit/redteam_pi.json 中 independent_metrics.AC_PDN.parameters.independent_scenario 作为器件 RLC 假设。Rev 0.6 发布 CSV 在独立求解后逐球、逐频点对照。",
+    "roles": "主板唯一几何输入是冻结的 Rev 0.6 PCB。Rev 0.5 PCB 仅用于识别实物增量。制造清单、VIPPO 表、背钻表和 XML 网表用于交叉核对。坐标单位为 mm，采用板图原始坐标，Y 向下。",
+    "sha256": {
+      "hardware/pcie_accel_20l_rev05.kicad_pcb": "90b9ac7ad349201c67c77f478d86bf69ef9c7d37b8a5b1f6ec9ff36e76cb0536",
+      "releases/rev06/manufacturing/BOM_REVIEW_rev06.csv": "6e74c7651617633a4667abe33f912c6861efd8e650fab6e665deac848f14ff0d",
+      "releases/rev06/manufacturing/VIPPO_TABLE.csv": "25b66446a51e1a07bcf6247abe8789af530005130b59849363170fc091ad36ac",
+      "releases/rev06/manufacturing/BACKDRILL_TABLE.csv": "a4185ee6707773319ef0a3e571ef56b38d1fa042d4804e631a8585a14fd2cb40",
+      "releases/rev06/manufacturing/schematic_netlist.xml": "fa840dc0d7e45e540b01e654a9e65fda7a9d1260d03bfb828d4fd37bed7ba2a3",
+      "audit/redteam_pi.json": "c740cab6433793e1558cff5ba14c882c2bce0ef517072bd448f22be838847116",
+      "releases/rev06/pi/U1_85C.csv": "542e87ca66b3aafdb881328d3ef70da4046e38123582c3207c7f94583176c120",
+      "releases/rev06/pi/VDDQ_85C.csv": "ad365cd8a0986b99f0306b20cf30f6bc1888e9bce5dc7cc6b50170dc54f28da6",
+      "releases/rev06/pi/pdn_85C.csv": "32f3199402884620bdc41014fd70673845895df232653a0b8005f34a190ee941"
+    },
+    "software": {
+      "python": "3.9.6",
+      "numpy": "2.0.2",
+      "scipy": "1.13.1",
+      "shapely": "2.0.7",
+      "GEOS": "3.11.4"
+    },
+    "parameter_scope": "使用指定 RLC 参数表，未将历史求解结果或板上名义电容当作实测有效参数。"
+  },
+  "copper": {
+    "stack": {
+      "layer_count": 20,
+      "ordered_thickness_um": {
+        "F.Cu": 35.0,
+        "In1.Cu": 12.0,
+        "In2.Cu": 12.0,
+        "In3.Cu": 12.0,
+        "In4.Cu": 12.0,
+        "In5.Cu": 12.0,
+        "In6.Cu": 12.0,
+        "In7.Cu": 12.0,
+        "In8.Cu": 70.0,
+        "In9.Cu": 70.0,
+        "In10.Cu": 70.0,
+        "In11.Cu": 70.0,
+        "In12.Cu": 12.0,
+        "In13.Cu": 12.0,
+        "In14.Cu": 12.0,
+        "In15.Cu": 12.0,
+        "In16.Cu": 12.0,
+        "In17.Cu": 12.0,
+        "In18.Cu": 12.0,
+        "B.Cu": 35.0
+      },
+      "dielectric_thickness_um": [65.0, 54.0, 70.0, 54.0, 54.0, 70.0, 54.0, 38.0, 38.0, 38.0, 38.0, 38.0, 54.0, 70.0, 54.0, 54.0, 70.0, 54.0, 65.0],
+      "Dk": 3.34,
+      "Df": 0.0037,
+      "z_center_from_front_copper_mm": {
+        "F.Cu": 0.0175,
+        "In1.Cu": 0.106,
+        "In2.Cu": 0.172,
+        "In3.Cu": 0.254,
+        "In4.Cu": 0.32,
+        "In5.Cu": 0.386,
+        "In6.Cu": 0.468,
+        "In7.Cu": 0.534,
+        "In8.Cu": 0.613,
+        "In9.Cu": 0.721,
+        "In10.Cu": 0.829,
+        "In11.Cu": 0.937,
+        "In12.Cu": 1.016,
+        "In13.Cu": 1.082,
+        "In14.Cu": 1.164,
+        "In15.Cu": 1.23,
+        "In16.Cu": 1.296,
+        "In17.Cu": 1.378,
+        "In18.Cu": 1.444,
+        "B.Cu": 1.5325
+      },
+      "total_without_masks_mm": 1.55,
+      "nominal_total_mm": 1.57
+    },
+    "geometric_graph": {
+      "method": "保留真实焊盘外形、圆端线段、实铺填充和全层贯穿孔，先扣钻孔再分离各铜片并按层求交。单个镀通孔在各层使用同一节点。几何合并不依赖网络名，随后比对每个分量的网络和端点。",
+      "footprints": 524,
+      "copper_objects": 13057,
+      "object_counts": {
+        "pad": 2461,
+        "via": 2349,
+        "track": 8205,
+        "pour": 42
+      },
+      "plated_pad_drills": 38,
+      "NPTH": 4,
+      "via_counts": [
+        {
+          "drill_mm": 0.2,
+          "land_mm": 0.35,
+          "count": 87
+        },
+        {
+          "drill_mm": 0.2,
+          "land_mm": 0.36,
+          "count": 22
+        },
+        {
+          "drill_mm": 0.2,
+          "land_mm": 0.375,
+          "count": 36
+        },
+        {
+          "drill_mm": 0.2,
+          "land_mm": 0.38,
+          "count": 148
+        },
+        {
+          "drill_mm": 0.2,
+          "land_mm": 0.4,
+          "count": 89
+        },
+        {
+          "drill_mm": 0.2,
+          "land_mm": 0.5,
+          "count": 332
+        },
+        {
+          "drill_mm": 0.25,
+          "land_mm": 0.45,
+          "count": 8
+        },
+        {
+          "drill_mm": 0.3,
+          "land_mm": 0.5,
+          "count": 1627
+        }
+      ],
+      "net_count": 292,
+      "components": 292,
+      "touch_edges": 20956,
+      "shorts": [],
+      "split_nets": [],
+      "components_without_pads": 0,
+      "zero_area_tracks_after_drilling": {
+        "JTAG_TMS": 1,
+        "PCIE_RX02_P": 1,
+        "PCIE_RX02_N": 1
+      },
+      "drill_note": "三个完全落入现有孔内的微小线段没有剩余平面铜，移除后对应网络仍各自完整。",
+      "schematic_XML_pins_equal": true,
+      "matched_pins": 2461,
+      "matched_BOM_designators_values_positions_sides": 524,
+      "rail_backdrill_hits": 0,
+      "single_pin_NC_nets": [
+        "J1.A5",
+        "J1.A6",
+        "J1.A7",
+        "J1.A8",
+        "J1.A19",
+        "J1.A32",
+        "J1.A33",
+        "J1.A50",
+        "J1.B9",
+        "J1.B17",
+        "J1.B31",
+        "J1.B48",
+        "J1.B82",
+        "U8.16",
+        "U8.17",
+        "U8.18"
+      ],
+      "multipin_nets": 276,
+      "all_multipin_nets_continuous": true
+    },
+    "rails": {
+      "VCCINT_0V85": {
+        "pads": 245,
+        "through_pads": 0,
+        "vias": 263,
+        "via_types": [
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.36,
+            "count": 11
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.375,
+            "count": 36
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.38,
+            "count": 18
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.4,
+            "count": 44
+          },
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 154
+          }
+        ],
+        "traces": {
+          "F.Cu": 12
+        },
+        "filled_mm2_by_layer": {
+          "F.Cu": 237.55988131,
+          "In8.Cu": 8804.92780052,
+          "In11.Cu": 8804.92780052,
+          "B.Cu": 292.325732118
+        },
+        "component": 67
+      },
+      "VDDQ_DDR5_1V1": {
+        "pads": 292,
+        "through_pads": 0,
+        "vias": 185,
+        "via_types": [
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.38,
+            "count": 9
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.4,
+            "count": 1
+          },
+          {
+            "drill_mm": 0.25,
+            "land_mm": 0.45,
+            "count": 8
+          },
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 167
+          }
+        ],
+        "traces": {
+          "F.Cu": 81,
+          "B.Cu": 1
+        },
+        "filled_mm2_by_layer": {
+          "F.Cu": 25.3178211465,
+          "In9.Cu": 6220.9258474
+        },
+        "component": 78
+      },
+      "GND": {
+        "pads": 957,
+        "through_pads": 29,
+        "vias": 1171,
+        "via_types": [
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.35,
+            "count": 87
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.36,
+            "count": 11
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.38,
+            "count": 49
+          },
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.4,
+            "count": 44
+          },
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 980
+          }
+        ],
+        "traces": {
+          "B.Cu": 68,
+          "F.Cu": 232
+        },
+        "filled_mm2_by_layer": {
+          "F.Cu": 120.068219574,
+          "In1.Cu": 9518.48095553,
+          "In4.Cu": 9518.48095553,
+          "In7.Cu": 9518.48095553,
+          "In12.Cu": 9518.48095553,
+          "In15.Cu": 9518.48095553,
+          "In18.Cu": 9518.48095553
+        },
+        "component": 66
+      },
+      "+12V_SLOT": {
+        "pads": 12,
+        "through_pads": 0,
+        "vias": 2,
+        "via_types": [
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 2
+          }
+        ],
+        "traces": {
+          "B.Cu": 2,
+          "F.Cu": 15
+        },
+        "filled_mm2_by_layer": {
+          "F.Cu": 14.4789219321
+        },
+        "component": 188
+      },
+      "+12V_AUX": {
+        "pads": 10,
+        "through_pads": 3,
+        "vias": 0,
+        "via_types": [],
+        "traces": {
+          "B.Cu": 11
+        },
+        "filled_mm2_by_layer": {
+          "F.Cu": 66.3447185669,
+          "B.Cu": 83.8828963478
+        },
+        "component": 261
+      },
+      "+12V": {
+        "pads": 160,
+        "through_pads": 0,
+        "vias": 120,
+        "via_types": [
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.38,
+            "count": 1
+          },
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 119
+          }
+        ],
+        "traces": {
+          "F.Cu": 23,
+          "B.Cu": 3
+        },
+        "filled_mm2_by_layer": {
+          "F.Cu": 241.988189703,
+          "In9.Cu": 2761.25630584,
+          "B.Cu": 520.192896496
+        },
+        "component": 262
+      },
+      "+3V3": {
+        "pads": 95,
+        "through_pads": 1,
+        "vias": 92,
+        "via_types": [
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.38,
+            "count": 18
+          },
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 74
+          }
+        ],
+        "traces": {
+          "F.Cu": 14,
+          "B.Cu": 5
+        },
+        "filled_mm2_by_layer": {
+          "In10.Cu": 8924.37483688
+        },
+        "component": 193
+      },
+      "3V3_AUX": {
+        "pads": 9,
+        "through_pads": 0,
+        "vias": 9,
+        "via_types": [
+          {
+            "drill_mm": 0.2,
+            "land_mm": 0.38,
+            "count": 2
+          },
+          {
+            "drill_mm": 0.3,
+            "land_mm": 0.5,
+            "count": 7
+          }
+        ],
+        "traces": {
+          "F.Cu": 2,
+          "B.Cu": 16,
+          "In5.Cu": 18
+        },
+        "filled_mm2_by_layer": {},
+        "component": 232
+      }
+    },
+    "mirror_balance": {
+      "method": "以 Edge.Cuts 直线及半圆弧围成的整板轮廓为分母。逐层合并走线、焊盘、实际填充与贯穿铜环，去除重叠和圆形钻孔。所有外轮廓位于板内，贯穿孔外环互不重叠。以两层覆盖率绝对差计算百分点。以背钻前 CAD 为准，未推算局部翘曲、镀层或工艺补偿。",
+      "outline_mm2": 10880.5909146,
+      "arc_segments_per_quadrant": 24,
+      "layers": [
+        {
+          "layer": "F.Cu",
+          "retained_mm2": 1923.37244882,
+          "percent": 17.6770955173
+        },
+        {
+          "layer": "In1.Cu",
+          "retained_mm2": 9585.78251117,
+          "percent": 88.0998337903
+        },
+        {
+          "layer": "In2.Cu",
+          "retained_mm2": 444.972084812,
+          "percent": 4.0895948419
+        },
+        {
+          "layer": "In3.Cu",
+          "retained_mm2": 460.793547041,
+          "percent": 4.23500479576
+        },
+        {
+          "layer": "In4.Cu",
+          "retained_mm2": 9585.78251117,
+          "percent": 88.0998337903
+        },
+        {
+          "layer": "In5.Cu",
+          "retained_mm2": 475.588752098,
+          "percent": 4.37098275113
+        },
+        {
+          "layer": "In6.Cu",
+          "retained_mm2": 494.230987411,
+          "percent": 4.54231752016
+        },
+        {
+          "layer": "In7.Cu",
+          "retained_mm2": 9585.78251117,
+          "percent": 88.0998337903
+        },
+        {
+          "layer": "In8.Cu",
+          "retained_mm2": 9113.57368488,
+          "percent": 83.7599148466
+        },
+        {
+          "layer": "In9.Cu",
+          "retained_mm2": 9275.05473267,
+          "percent": 85.2440350479
+        },
+        {
+          "layer": "In10.Cu",
+          "retained_mm2": 9258.412573,
+          "percent": 85.0910823287
+        },
+        {
+          "layer": "In11.Cu",
+          "retained_mm2": 9113.57368488,
+          "percent": 83.7599148466
+        },
+        {
+          "layer": "In12.Cu",
+          "retained_mm2": 9585.78251117,
+          "percent": 88.0998337903
+        },
+        {
+          "layer": "In13.Cu",
+          "retained_mm2": 506.162831967,
+          "percent": 4.65197925314
+        },
+        {
+          "layer": "In14.Cu",
+          "retained_mm2": 455.683571784,
+          "percent": 4.18804066213
+        },
+        {
+          "layer": "In15.Cu",
+          "retained_mm2": 9585.78251117,
+          "percent": 88.0998337903
+        },
+        {
+          "layer": "In16.Cu",
+          "retained_mm2": 462.483337994,
+          "percent": 4.25053511913
+        },
+        {
+          "layer": "In17.Cu",
+          "retained_mm2": 482.924149047,
+          "percent": 4.4384000174
+        },
+        {
+          "layer": "In18.Cu",
+          "retained_mm2": 9585.78251117,
+          "percent": 88.0998337903
+        },
+        {
+          "layer": "B.Cu",
+          "retained_mm2": 1918.95419555,
+          "percent": 17.6364887772
+        }
+      ],
+      "pairs": [
+        {
+          "top": "F.Cu",
+          "bottom": "B.Cu",
+          "delta_pp": 0.0406067401102
+        },
+        {
+          "top": "In1.Cu",
+          "bottom": "In18.Cu",
+          "delta_pp": 0.0
+        },
+        {
+          "top": "In2.Cu",
+          "bottom": "In17.Cu",
+          "delta_pp": 0.348805175495
+        },
+        {
+          "top": "In3.Cu",
+          "bottom": "In16.Cu",
+          "delta_pp": 0.0155303233655
+        },
+        {
+          "top": "In4.Cu",
+          "bottom": "In15.Cu",
+          "delta_pp": 0.0
+        },
+        {
+          "top": "In5.Cu",
+          "bottom": "In14.Cu",
+          "delta_pp": 0.182942088995
+        },
+        {
+          "top": "In6.Cu",
+          "bottom": "In13.Cu",
+          "delta_pp": 0.109661732982
+        },
+        {
+          "top": "In7.Cu",
+          "bottom": "In12.Cu",
+          "delta_pp": 0.0
+        },
+        {
+          "top": "In8.Cu",
+          "bottom": "In11.Cu",
+          "delta_pp": 0.0
+        },
+        {
+          "top": "In9.Cu",
+          "bottom": "In10.Cu",
+          "delta_pp": 0.152952719202
+        }
+      ],
+      "max_mirror_delta_pp": 0.348805175495,
+      "limiting_pair": ["In2.Cu", "In17.Cu"],
+      "limiting_pair_arc_refinement_pp_by_segments_per_quadrant": {
+        "12": 0.348833562462,
+        "16": 0.348816783229,
+        "48": 0.348798077931,
+        "96": 0.348796274542
+      }
+    }
+  },
+  "input_ORing": {
+    "verdict": "PASS",
+    "electrically_distinct_copper": {
+      "+12V_SLOT": 188,
+      "+12V_AUX": 261,
+      "+12V": 262,
+      "GND": 66
+    },
+    "same_layer_minimum_copper_gap_before_drilling": {
+      "+12V_SLOT / +12V_AUX": {
+        "layer": "F.Cu",
+        "mm": 97.0805909338
+      },
+      "+12V_SLOT / +12V": {
+        "layer": "In9.Cu",
+        "mm": 0.150499324325
+      },
+      "+12V_SLOT / GND": {
+        "layer": "In1.Cu",
+        "mm": 0.100499396405
+      },
+      "+12V_AUX / +12V": {
+        "layer": "In9.Cu",
+        "mm": 0.150499110687
+      },
+      "+12V_AUX / GND": {
+        "layer": "In1.Cu",
+        "mm": 0.100499
+      },
+      "+12V / GND": {
+        "layer": "In1.Cu",
+        "mm": 0.100498656909
+      }
+    },
+    "paths": {
+      "+12V_SLOT": ["C411.2", "C413.2", "J1.A2", "J1.A3", "J1.B1", "J1.B2", "J1.B3", "Q1.1", "Q1.2", "Q1.3", "U15.3", "U15.6"],
+      "+12V_AUX": ["C412.2", "C414.2", "J5.1", "J5.2", "J5.3", "Q2.1", "Q2.2", "Q2.3", "U16.3", "U16.6"],
+      "+12V": [
+        "Q1.5",
+        "Q1.6",
+        "Q1.7",
+        "Q1.8",
+        "Q1.9",
+        "Q2.5",
+        "Q2.6",
+        "Q2.7",
+        "Q2.8",
+        "Q2.9",
+        "R29.1",
+        "U11.14",
+        "U11.6",
+        "U11.7",
+        "U11.VIN",
+        "U12.14",
+        "U12.6",
+        "U12.7",
+        "U12.VIN",
+        "U13.14",
+        "U13.6",
+        "U13.7",
+        "U13.VIN",
+        "U14.14",
+        "U14.6",
+        "U14.7",
+        "U14.VIN",
+        "U15.4",
+        "U16.4",
+        "U9.1",
+        "U9.10",
+        "U9.11",
+        "U9.2"
+      ],
+      "VCAP_SLOT": ["C411.1", "U15.1"],
+      "VCAP_AUX": ["C412.1", "U16.1"],
+      "GATE_SLOT": ["Q1.4", "U15.5"],
+      "GATE_AUX": ["Q2.4", "U16.5"]
+    },
+    "paths_note": "公共 +12V 的端点表略去并联电容。SLOT 经过 J1 的五个触点，AUX 经过 J5 的三个镀通孔焊盘。AUX 两面由连接器通孔连通，独立过孔计数为零。",
+    "parts": {
+      "U15": {
+        "value": "LM74700QDBVRQ1",
+        "pins": {
+          "1": "VCAP_SLOT",
+          "2": "GND",
+          "3": "+12V_SLOT",
+          "4": "+12V",
+          "5": "GATE_SLOT",
+          "6": "+12V_SLOT"
+        }
+      },
+      "U16": {
+        "value": "LM74700QDBVRQ1",
+        "pins": {
+          "1": "VCAP_AUX",
+          "2": "GND",
+          "3": "+12V_AUX",
+          "4": "+12V",
+          "5": "GATE_AUX",
+          "6": "+12V_AUX"
+        }
+      },
+      "Q1": {
+        "value": "CSD17577Q3A",
+        "pins": {
+          "9": "+12V",
+          "1": "+12V_SLOT",
+          "8": "+12V",
+          "2": "+12V_SLOT",
+          "7": "+12V",
+          "3": "+12V_SLOT",
+          "6": "+12V",
+          "4": "GATE_SLOT",
+          "5": "+12V"
+        }
+      },
+      "Q2": {
+        "value": "CSD17577Q3A",
+        "pins": {
+          "9": "+12V",
+          "1": "+12V_AUX",
+          "8": "+12V",
+          "2": "+12V_AUX",
+          "7": "+12V",
+          "3": "+12V_AUX",
+          "6": "+12V",
+          "4": "GATE_AUX",
+          "5": "+12V"
+        }
+      },
+      "C411": {
+        "value": "100n_0603",
+        "pins": {
+          "1": "VCAP_SLOT",
+          "2": "+12V_SLOT"
+        }
+      },
+      "C412": {
+        "value": "100n_0603",
+        "pins": {
+          "1": "VCAP_AUX",
+          "2": "+12V_AUX"
+        }
+      },
+      "C413": {
+        "value": "100n_0603",
+        "pins": {
+          "1": "GND",
+          "2": "+12V_SLOT"
+        }
+      },
+      "C414": {
+        "value": "100n_0603",
+        "pins": {
+          "1": "GND",
+          "2": "+12V_AUX"
+        }
+      }
+    },
+    "copper_shorted": false,
+    "zero_ohm_bypass": false,
+    "observations": "U15/U16 的 EN 和阳极分别跟随本路输入，阴极接公共 +12V。C411/C412 跨 VCAP 与各自输入，C413/C414 跨输入与地。Q1/Q2 的 1–3 脚在各自入口，4 脚只连对应栅极，5–9 脚汇于公共输出。R22/R23 仅作采样桥。没有绕过 ORing 的铜或零欧路径。反灌、均流、插拔和限流需要器件及实测确认。",
+    "pinout_sources": {
+      "U15_U16": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf#page=3",
+      "Q1_Q2": "https://www.ti.com/lit/ds/symlink/csd17577q3a.pdf#page=1"
+    }
+  },
+  "control_power_and_ESD": {
+    "verdict": "PASS",
+    "scope": "只判供电、地和静态接口连通性。IC 电源脚、地脚及 C493–C498 双端各有一个对应网络的盘中孔，与 VIPPO 表一致。U18.3 接独立 3V3_AUX，主供电脚接 +3V3。TVS 无独立电源脚。下面的距离是板面投影焊盘中心直线距离。",
+    "main_3V3_entry": ["J1.A10", "J1.A9", "J1.B8"],
+    "aux_3V3_entry": ["J1.B10"],
+    "ICs": {
+      "U17": {
+        "value": "PCA9540BDP,118",
+        "side": "B.Cu",
+        "pins": {
+          "1": "QSFP_SCL",
+          "2": "QSFP_SDA",
+          "3": "+3V3",
+          "4": "QSFP1_SDA",
+          "5": "QSFP1_SCL",
+          "6": "GND",
+          "7": "QSFP2_SDA",
+          "8": "QSFP2_SCL"
+        },
+        "vdd_via_mm": [23.85, 32.075],
+        "gnd_via_mm": [28.15, 32.075],
+        "bypass_100nF": "C493",
+        "bypass_power_pad_distance_mm": 2.16751585923
+      },
+      "U18": {
+        "value": "TPS3808G01DBVR",
+        "side": "F.Cu",
+        "pins": {
+          "1": "VDDQ_EN",
+          "2": "GND",
+          "3": "3V3_AUX",
+          "4": "OR_DELAY",
+          "5": "OR_SENSE",
+          "6": "+3V3"
+        },
+        "vdd_via_mm": [125.5375, 14.05],
+        "gnd_via_mm": [123.2625, 15.0],
+        "bypass_100nF": "C494",
+        "bypass_power_pad_distance_mm": 1.4125
+      },
+      "U19": {
+        "value": "TPS3808G01DBVR",
+        "side": "F.Cu",
+        "pins": {
+          "1": "VDDQ_PGOOD",
+          "2": "GND",
+          "3": "VDDQ_EN",
+          "4": "DQ_DELAY",
+          "5": "DQ_SENSE",
+          "6": "+3V3"
+        },
+        "vdd_via_mm": [125.4375, 19.05],
+        "gnd_via_mm": [123.1625, 20.0],
+        "bypass_100nF": "C495",
+        "bypass_power_pad_distance_mm": 1.4125
+      },
+      "U20": {
+        "value": "SN74LVC1G08DBVR",
+        "side": "B.Cu",
+        "pins": {
+          "1": "VDDQ_EN",
+          "2": "VDDQ_PGOOD",
+          "3": "GND",
+          "4": "VCORE_EN",
+          "5": "+3V3"
+        },
+        "vdd_via_mm": [115.9375, 26.45],
+        "gnd_via_mm": [113.6625, 24.55],
+        "bypass_100nF": "C496",
+        "bypass_power_pad_distance_mm": 2.23050582828
+      },
+      "U21": {
+        "value": "SN74LVC1G08DBVR",
+        "side": "B.Cu",
+        "pins": {
+          "1": "VCORE_EN",
+          "2": "VCORE_PGOOD",
+          "3": "GND",
+          "4": "PWR_READY",
+          "5": "+3V3"
+        },
+        "vdd_via_mm": [113.8375, 31.15],
+        "gnd_via_mm": [111.5625, 29.25],
+        "bypass_100nF": "C497",
+        "bypass_power_pad_distance_mm": 1.4125
+      },
+      "U22": {
+        "value": "SN74LVC1G08DBVR",
+        "side": "B.Cu",
+        "pins": {
+          "1": "PWR_READY",
+          "2": "HOST_PERST_N",
+          "3": "GND",
+          "4": "PCIE_PERST_N",
+          "5": "+3V3"
+        },
+        "vdd_via_mm": [114.1375, 15.95],
+        "gnd_via_mm": [111.8625, 14.05],
+        "bypass_100nF": "C498",
+        "bypass_power_pad_distance_mm": 1.97677926183
+      }
+    },
+    "passives": {
+      "C493": {
+        "value": "100n_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "GND"
+        }
+      },
+      "C494": {
+        "value": "100n_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "GND"
+        }
+      },
+      "C495": {
+        "value": "100n_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "GND"
+        }
+      },
+      "C496": {
+        "value": "100n_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "GND"
+        }
+      },
+      "C497": {
+        "value": "100n_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "GND"
+        }
+      },
+      "C498": {
+        "value": "100n_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "GND"
+        }
+      },
+      "C499": {
+        "value": "470p_0402",
+        "pins": {
+          "1": "OR_DELAY",
+          "2": "GND"
+        }
+      },
+      "C500": {
+        "value": "470p_0402",
+        "pins": {
+          "1": "DQ_DELAY",
+          "2": "GND"
+        }
+      },
+      "R20": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "VCORE_EN",
+          "2": "GND"
+        }
+      },
+      "R21": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "VCORE_PGOOD",
+          "2": "+3V3"
+        }
+      },
+      "R22": {
+        "value": "0R_0402",
+        "pins": {
+          "1": "VSENSE",
+          "2": "VCCINT_0V85"
+        }
+      },
+      "R23": {
+        "value": "0R_0402",
+        "pins": {
+          "1": "SGND",
+          "2": "GND"
+        }
+      },
+      "R24": {
+        "value": "1K_0402",
+        "pins": {
+          "1": "DDR5_ALERT_N",
+          "2": "VDDQ_DDR5_1V1"
+        }
+      },
+      "R25": {
+        "value": "2K2_0402",
+        "pins": {
+          "1": "QSFP1_SCL",
+          "2": "+3V3"
+        }
+      },
+      "R26": {
+        "value": "2K2_0402",
+        "pins": {
+          "1": "QSFP1_SDA",
+          "2": "+3V3"
+        }
+      },
+      "R27": {
+        "value": "2K2_0402",
+        "pins": {
+          "1": "QSFP2_SCL",
+          "2": "+3V3"
+        }
+      },
+      "R28": {
+        "value": "2K2_0402",
+        "pins": {
+          "1": "QSFP2_SDA",
+          "2": "+3V3"
+        }
+      },
+      "R29": {
+        "value": "255K_0402",
+        "pins": {
+          "1": "+12V",
+          "2": "OR_SENSE"
+        }
+      },
+      "R30": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "OR_SENSE",
+          "2": "GND"
+        }
+      },
+      "R31": {
+        "value": "16K2_0402",
+        "pins": {
+          "1": "VDDQ_DDR5_1V1",
+          "2": "DQ_SENSE"
+        }
+      },
+      "R32": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "DQ_SENSE",
+          "2": "GND"
+        }
+      },
+      "R33": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "VDDQ_EN"
+        }
+      },
+      "R34": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "+3V3",
+          "2": "VDDQ_PGOOD"
+        }
+      },
+      "R35": {
+        "value": "10K_0402",
+        "pins": {
+          "1": "3V3_AUX",
+          "2": "GND"
+        }
+      },
+      "R36": {
+        "value": "47K_0402",
+        "pins": {
+          "1": "PCIE_PERST_N",
+          "2": "GND"
+        }
+      }
+    },
+    "nets": {
+      "OR_SENSE": ["R29.2", "R30.1", "U18.5"],
+      "DQ_SENSE": ["R31.2", "R32.1", "U19.5"],
+      "OR_DELAY": ["C499.1", "U18.4"],
+      "DQ_DELAY": ["C500.1", "U19.4"],
+      "VDDQ_EN": ["R33.2", "U18.1", "U19.3", "U20.1", "U9.5"],
+      "VDDQ_PGOOD": ["R34.2", "U19.1", "U20.2"],
+      "VCORE_EN": ["R20.1", "U10.27", "U10.7", "U20.4", "U21.1"],
+      "VCORE_PGOOD": ["R21.1", "U1.N17", "U10.4", "U21.2"],
+      "PWR_READY": ["R10.1", "U21.4", "U22.1"],
+      "HOST_PERST_N": ["D9.1", "J1.A11", "J4.10", "R7.1", "U22.2"],
+      "PCIE_PERST_N": ["R36.1", "U1.L15", "U22.4"],
+      "QSFP_SCL": ["R14.1", "U1.H1", "U17.1", "U8.21"],
+      "QSFP_SDA": ["R13.1", "U1.K1", "U17.2", "U8.22"],
+      "QSFP1_SCL": ["D10.1", "J2.11", "R25.1", "U17.5"],
+      "QSFP1_SDA": ["D11.1", "J2.12", "R26.1", "U17.4"],
+      "QSFP2_SCL": ["D12.1", "J3.11", "R27.1", "U17.8"],
+      "QSFP2_SDA": ["D13.1", "J3.12", "R28.1", "U17.7"]
+    },
+    "TVS_device": "TPD1E05U06DYAR",
+    "TVS": {
+      "D5": {
+        "signal_pin_1": "JTAG_TMS",
+        "pin_2_GND_via_mm": [120.3, 6.06],
+        "planar_pad_center_distance_mm": {
+          "J4.2": 1.13764010126
+        }
+      },
+      "D6": {
+        "signal_pin_1": "JTAG_TCK",
+        "pin_2_GND_via_mm": [120.3, 8.13],
+        "planar_pad_center_distance_mm": {
+          "J4.4": 1.13764010126
+        }
+      },
+      "D7": {
+        "signal_pin_1": "JTAG_TDO",
+        "pin_2_GND_via_mm": [122.9, 8.9],
+        "planar_pad_center_distance_mm": {
+          "J4.6": 3.66636400266
+        }
+      },
+      "D8": {
+        "signal_pin_1": "JTAG_TDI",
+        "pin_2_GND_via_mm": [122.0, 11.97],
+        "planar_pad_center_distance_mm": {
+          "J4.8": 3.24580113377
+        }
+      },
+      "D9": {
+        "signal_pin_1": "HOST_PERST_N",
+        "pin_2_GND_via_mm": [120.7, 13.24],
+        "planar_pad_center_distance_mm": {
+          "J1.A11": 82.3237912149,
+          "J4.10": 2.24415351525
+        }
+      },
+      "D10": {
+        "signal_pin_1": "QSFP1_SCL",
+        "pin_2_GND_via_mm": [39.7, 21.1],
+        "planar_pad_center_distance_mm": {
+          "J2.11": 2.7
+        }
+      },
+      "D11": {
+        "signal_pin_1": "QSFP1_SDA",
+        "pin_2_GND_via_mm": [39.7, 19.8],
+        "planar_pad_center_distance_mm": {
+          "J2.12": 3.4205262753
+        }
+      },
+      "D12": {
+        "signal_pin_1": "QSFP2_SCL",
+        "pin_2_GND_via_mm": [39.7, 43.9],
+        "planar_pad_center_distance_mm": {
+          "J3.11": 2.7
+        }
+      },
+      "D13": {
+        "signal_pin_1": "QSFP2_SDA",
+        "pin_2_GND_via_mm": [39.7, 42.6],
+        "planar_pad_center_distance_mm": {
+          "J3.12": 3.4205262753
+        }
+      },
+      "D14": {
+        "signal_pin_1": "SMB_SCL",
+        "pin_2_GND_via_mm": [49.75, 58.4],
+        "planar_pad_center_distance_mm": {
+          "J1.B5": 7.16885625466
+        }
+      },
+      "D15": {
+        "signal_pin_1": "SMB_SDA",
+        "pin_2_GND_via_mm": [52.95, 57.1],
+        "planar_pad_center_distance_mm": {
+          "J1.B6": 8.39836293572
+        }
+      },
+      "D16": {
+        "signal_pin_1": "QSFP1_RST_N",
+        "pin_2_GND_via_mm": [33.3, 18.1],
+        "planar_pad_center_distance_mm": {
+          "J2.9": 3.95600808897
+        }
+      },
+      "D17": {
+        "signal_pin_1": "QSFP2_RST_N",
+        "pin_2_GND_via_mm": [34.4, 40.9],
+        "planar_pad_center_distance_mm": {
+          "J3.9": 2.95296461205
+        }
+      }
+    },
+    "pinout_sources": {
+      "U17": "https://www.nxp.com/docs/en/data-sheet/PCA9540B.pdf#page=4",
+      "U18_U19": "https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=4",
+      "U20_U21_U22": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf#page=3",
+      "D5_D17": "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf#page=3"
+    },
+    "ESD_caution": "D9.1 靠近 J4.10，距同网的 J1.A11 达 82.324 mm。TI 建议尽量靠近连接器。若需保护插槽端，必须复核该入口到钳位与地的瞬态回路，并做系统测试。",
+    "U18_MR_aux_via_mm": [123.2625, 15.95]
+  },
+  "rail_endpoints": {
+    "core_layers": ["F.Cu", "In8.Cu", "In11.Cu", "B.Cu"],
+    "VDDQ_layers": ["F.Cu", "In9.Cu", "B.Cu"],
+    "core_67_balls": {
+      "balls": 67,
+      "via_in_pad": 61,
+      "trace_fed": 6
+    },
+    "core_trace_fed": ["U1.Y2", "U1.Y5", "U1.Y8", "U1.Y11", "U1.Y14", "U1.Y17"],
+    "inductor_endpoints": {
+      "L1.2": [
+        {
+          "xy_mm": [136.5, 14.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 15.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 16.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 17.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 17.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 18.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 19.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 14.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 15.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 16.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 17.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 17.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 18.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 19.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 14.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 15.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 16.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 17.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 17.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 18.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 19.7],
+          "drill_mm": 0.3
+        }
+      ],
+      "L2.2": [
+        {
+          "xy_mm": [136.5, 25.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 26.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 27.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 28.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 28.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 29.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 30.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 25.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 26.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 27.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 28.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 28.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 29.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 30.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 25.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 26.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 27.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 28.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 28.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 29.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 30.7],
+          "drill_mm": 0.3
+        }
+      ],
+      "L3.2": [
+        {
+          "xy_mm": [136.5, 36.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 37.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 38.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 39.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 39.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 40.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 41.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 36.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 37.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 38.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 39.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 39.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 40.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 41.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 36.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 37.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 38.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 39.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 39.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 40.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 41.7],
+          "drill_mm": 0.3
+        }
+      ],
+      "L4.2": [
+        {
+          "xy_mm": [136.5, 47.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 48.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 49.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 50.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 50.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 51.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [136.5, 52.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 47.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 48.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 49.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 50.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 50.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 51.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [137.3, 52.7],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 47.3],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 48.2],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 49.1],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 50.0],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 50.9],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 51.8],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [138.1, 52.7],
+          "drill_mm": 0.3
+        }
+      ]
+    },
+    "VDDQ_balls": {
+      "U1": {
+        "balls": 22,
+        "via_in_pad": 22,
+        "trace_fed": 0
+      },
+      "U2": {
+        "balls": 54,
+        "via_in_pad": 34,
+        "trace_fed": 20
+      },
+      "U3": {
+        "balls": 54,
+        "via_in_pad": 34,
+        "trace_fed": 20
+      },
+      "U4": {
+        "balls": 54,
+        "via_in_pad": 34,
+        "trace_fed": 20
+      },
+      "U5": {
+        "balls": 54,
+        "via_in_pad": 34,
+        "trace_fed": 20
+      }
+    },
+    "U9_outputs": {
+      "U9.8": [
+        {
+          "xy_mm": [133.83, 4.6],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [133.83, 4.085],
+          "drill_mm": 0.2
+        },
+        {
+          "xy_mm": [133.83, 5.115],
+          "drill_mm": 0.2
+        }
+      ],
+      "U9.17": [
+        {
+          "xy_mm": [133.83, 9.4],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [133.83, 8.885],
+          "drill_mm": 0.2
+        },
+        {
+          "xy_mm": [133.83, 9.915],
+          "drill_mm": 0.2
+        }
+      ],
+      "U9.9": [
+        {
+          "xy_mm": [134.69, 4.6],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [134.69, 4.085],
+          "drill_mm": 0.2
+        },
+        {
+          "xy_mm": [134.69, 5.115],
+          "drill_mm": 0.2
+        }
+      ],
+      "U9.18": [
+        {
+          "xy_mm": [134.69, 9.4],
+          "drill_mm": 0.3
+        },
+        {
+          "xy_mm": [134.69, 8.885],
+          "drill_mm": 0.2
+        },
+        {
+          "xy_mm": [134.69, 9.915],
+          "drill_mm": 0.2
+        }
+      ]
+    },
+    "U9_output_island_vias": 25,
+    "VDDQ_delta_by_xy_drill_mm": [
+      [[126.85, 20.1], 0.2],
+      [[133.83, 4.085], 0.2],
+      [[133.83, 5.115], 0.2],
+      [[133.83, 8.885], 0.2],
+      [[133.83, 9.915], 0.2],
+      [[134.62, 5.76], 0.25],
+      [[134.62, 6.57], 0.25],
+      [[134.62, 7.38], 0.25],
+      [[134.62, 8.19], 0.25],
+      [[134.69, 4.085], 0.2],
+      [[134.69, 5.115], 0.2],
+      [[134.69, 8.885], 0.2],
+      [[134.69, 9.915], 0.2],
+      [[135.43, 5.76], 0.25],
+      [[135.43, 6.57], 0.25],
+      [[135.43, 7.38], 0.25],
+      [[135.43, 8.19], 0.25]
+    ],
+    "VDDQ_previous_via_count": 168,
+    "VDDQ_change": "Rev 0.5 的 168 孔全部保留。U9 每个输出焊盘保留一个 0.30 mm 孔，并增加两个 0.20 mm 孔。邻近输出另增八个 0.25 mm 孔。新增第十七个 VDDQ 孔在 R31.1，属于监测支路。",
+    "VDDQ_bypass": {
+      "count": 48,
+      "values": {
+        "100n_0402": 31,
+        "1u_0402": 12,
+        "22u_0603": 5
+      },
+      "nominal_uF": 125.1
+    },
+    "other_DC_contacts": {
+      "VCCINT_0V85": ["R22.2"],
+      "VDDQ_DDR5_1V1": ["R24.2", "R31.1"]
+    }
+  },
+  "DC_85C": {
+    "model": {
+      "temperature_C": 85,
+      "conductivity_S_per_m": 46200000.0,
+      "wall_um": 20,
+      "method": "从各正电源层实铺、焊盘、过孔环及圆端走线的并集扣除钻孔。保留反焊盘和分割边界，孔周 32 边形。三角晶格及边界点作 Delaunay 划分，按重心取域内单元，使用 P1 余切权。各层片电导为 σt。主网格孔外增加 65 和 160 µm 两圈采样点。",
+      "reduction": "内层以一孔为参考，逐个独立端口注流求转移电阻后求逆，按电流守恒恢复完整导纳。几何相同的 In8/In11 复用网格，保留两组独立电位。外层按独立铜岛消元，单端无电流支路等效消去。各层仅经真实孔壁分段互连。",
+      "barrel_formula": "R = Δz / (σ π t_wall (d_finished + t_wall))，SI 单位。铜层中心到中心。孔壁环周等势。",
+      "boundary": "同一焊盘内铜面等势，各自独立。只在四个源焊盘施加同一参考电位，各焊盘供电电流由网络解出。各球均分指定总电流。无电容、监测、采样或其他焊盘的外部直流注入。",
+      "power_balance": "耗散按球电流与压降的乘积之和计算，并与逐层和逐段孔壁 I²R 合计核对。孔壁 signed_sum_A 为同一层间所有向上和向下电流的代数和。",
+      "limits": "分层三维正线模型，未计地回路、封装、焊点、器件内部和连接器损耗。未建模 R24、R31 的实际微小负载或 R22 的反馈作用。",
+      "domain_note": "外层网格面积仅统计不能消去的多端铜岛。层内边界在简化时采用 0.1 µm 容差。主网格内层步长 0.175 mm，外层 0.042 mm。中间档 0.255 / 0.052 mm，粗档 0.390 / 0.082 mm。"
+    },
+    "no_unassigned_load_current": true,
+    "external_DC_injection_at_capacitors_A": 0,
+    "non_ball_loads_in_solve_A": 0,
+    "core": {
+      "net": "VCCINT_0V85",
+      "load_A": 60,
+      "balls": 67,
+      "per_ball_A": 0.89552238806,
+      "source_A": {
+        "L1.2": 14.8883897389,
+        "L2.2": 13.1140729666,
+        "L3.2": 14.3407265734,
+        "L4.2": 17.6568107211
+      },
+      "total_source_A": 60.0,
+      "kcl_mismatch_A": 4.391154107e-12,
+      "max_free_node_residual_A": 9.90318937966e-13,
+      "power_closure_error_W": 4.46309655899e-14,
+      "power_W": 0.945960115079,
+      "loss_W_by_sheet": {
+        "F.Cu": 0.00726878776457,
+        "In8.Cu": 0.433120872989,
+        "In11.Cu": 0.413854815655,
+        "B.Cu": 0.00295573329066
+      },
+      "barrels": {
+        "F.Cu to In8.Cu": {
+          "peak_abs_A": 1.81379970778,
+          "at_mm": [77.2, 39.8],
+          "drill_mm": 0.2,
+          "signed_sum_A": -4.28457269663e-12,
+          "loss_W": 0.0791968288715
+        },
+        "In8.Cu to In11.Cu": {
+          "peak_abs_A": 0.599767603027,
+          "at_mm": [89.2, 39.8],
+          "drill_mm": 0.2,
+          "signed_sum_A": -2.41406894474e-12,
+          "loss_W": 0.00923960756498
+        },
+        "In11.Cu to B.Cu": {
+          "peak_abs_A": 0.208611119481,
+          "at_mm": [130.2, 42.5],
+          "drill_mm": 0.3,
+          "signed_sum_A": 1.95746197029e-13,
+          "loss_W": 0.000323468943761
+        }
+      },
+      "worst_ball": "U1.P5",
+      "worst_mV": 17.6440478107,
+      "mean_mV": 15.766001918,
+      "min_mV": 11.1357939,
+      "limit_mV": 18.0,
+      "margin_mV": 0.355952189331,
+      "pass_gate": true,
+      "drop_mV": {
+        "U1.U3": 16.6626403207,
+        "U1.P2": 17.210484918,
+        "U1.R2": 17.1267699823,
+        "U1.T2": 16.9660978939,
+        "U1.U2": 16.7457386408,
+        "U1.V2": 16.5807016829,
+        "U1.W2": 16.5667106458,
+        "U1.Y2": 17.1173279994,
+        "U1.U6": 17.0966147313,
+        "U1.P5": 17.6440478107,
+        "U1.R5": 17.5605298546,
+        "U1.T5": 17.4000448868,
+        "U1.U5": 17.1799828083,
+        "U1.V5": 17.0156849473,
+        "U1.W5": 17.0025034791,
+        "U1.Y5": 17.5531208326,
+        "U1.U9": 16.5335039266,
+        "U1.P8": 16.736625961,
+        "U1.R8": 16.7420746413,
+        "U1.T8": 16.7037447165,
+        "U1.U8": 16.6113909646,
+        "U1.V8": 16.5619456935,
+        "U1.W8": 16.634001982,
+        "U1.Y8": 17.1846193355,
+        "U1.U12": 16.3823329132,
+        "U1.P11": 16.6424037592,
+        "U1.R11": 16.633208247,
+        "U1.T11": 16.5746519968,
+        "U1.U11": 16.4610999987,
+        "U1.V11": 16.3925828828,
+        "U1.W11": 16.4504874301,
+        "U1.Y11": 17.0011047836,
+        "U1.U15": 15.9907950042,
+        "U1.P14": 16.2878239862,
+        "U1.R14": 16.2686488964,
+        "U1.T14": 16.1971053363,
+        "U1.U14": 16.0702952296,
+        "U1.V14": 15.9901202388,
+        "U1.W14": 16.0395040299,
+        "U1.Y14": 16.5901213834,
+        "U1.U18": 15.6862653296,
+        "U1.P17": 16.233264047,
+        "U1.R17": 16.1499457529,
+        "U1.T17": 15.9896604297,
+        "U1.U17": 15.7698919711,
+        "U1.V17": 15.6062887186,
+        "U1.W17": 15.5938484939,
+        "U1.Y17": 16.1444658475,
+        "U1.P20": 11.1357939,
+        "U1.R20": 11.1645905318,
+        "U1.T20": 11.2212043319,
+        "U1.U20": 11.3022385767,
+        "U1.V20": 11.4020891346,
+        "U1.W20": 11.5231752017,
+        "U1.Y20": 11.6813486786,
+        "U1.K4": 14.091311272,
+        "U1.K8": 14.8084331819,
+        "U1.K11": 14.9899451424,
+        "U1.N4": 14.9251204059,
+        "U1.N8": 16.2661030872,
+        "U1.N11": 16.2257551343,
+        "U1.J13": 14.8291381631,
+        "U1.L13": 15.1989141753,
+        "U1.N13": 15.6870834991,
+        "U1.K16": 13.7788471318,
+        "U1.K14": 14.8412516952,
+        "U1.L14": 14.9669598993
+      },
+      "meshes": {
+        "inner": {
+          "h_mm": 0.175,
+          "bore_refinement": true,
+          "nodes": 391709,
+          "triangles": 730013,
+          "area_mm2": 8790.6911285,
+          "CAD_area_mm2": 8790.71027798,
+          "relative_area_error": -2.17837743566e-06
+        },
+        "F.Cu": {
+          "h_mm": 0.042,
+          "nodes": 194746,
+          "triangles": 371730,
+          "area_mm2": 257.113980237,
+          "CAD_area_mm2": 257.1151712,
+          "max_island_area_error_mm2": 0.000182769496732,
+          "single_terminal_eliminations": 97,
+          "meshed_islands": 10
+        },
+        "B.Cu": {
+          "h_mm": 0.042,
+          "nodes": 205074,
+          "triangles": 398617,
+          "area_mm2": 288.33754635,
+          "CAD_area_mm2": 288.338049609,
+          "max_island_area_error_mm2": 0.00050325903112,
+          "single_terminal_eliminations": 138,
+          "meshed_islands": 1
+        }
+      }
+    },
+    "VDDQ": {
+      "net": "VDDQ_DDR5_1V1",
+      "load_A": 8,
+      "balls": 238,
+      "per_ball_A": 0.0336134453782,
+      "source_A": {
+        "U9.8": 0.90145489195,
+        "U9.17": 2.29043096307,
+        "U9.9": 1.59607033888,
+        "U9.18": 3.21204380611
+      },
+      "total_source_A": 8.0,
+      "kcl_mismatch_A": 8.41993141876e-13,
+      "max_free_node_residual_A": 4.12114786741e-13,
+      "power_closure_error_W": 3.75394160201e-15,
+      "power_W": 0.0585239877632,
+      "loss_W_by_sheet": {
+        "F.Cu": 0.000972609140083,
+        "In9.Cu": 0.0536854591713,
+        "B.Cu": 0.0
+      },
+      "barrels": {
+        "F.Cu to In9.Cu": {
+          "peak_abs_A": 0.852968256785,
+          "at_mm": [133.83, 9.4],
+          "drill_mm": 0.3,
+          "signed_sum_A": 5.00044450291e-13,
+          "loss_W": 0.00386591945179
+        },
+        "In9.Cu to B.Cu": {
+          "peak_abs_A": 6.94994868919e-15,
+          "at_mm": [78.2, 10.4],
+          "drill_mm": 0.3,
+          "signed_sum_A": 6.96313497577e-14,
+          "loss_W": 1.13784630707e-30
+        }
+      },
+      "worst_ball": "U2.D7",
+      "worst_mV": 8.11276401485,
+      "mean_mV": 7.3154984704,
+      "min_mV": 5.99369486978,
+      "limit_mV": 8.5,
+      "margin_mV": 0.387235985149,
+      "pass_gate": true,
+      "drop_mV": {
+        "U1.G1": 7.41720818153,
+        "U1.G3": 7.41424542641,
+        "U1.G2": 7.41768104367,
+        "U1.G4": 7.40595083763,
+        "U1.G6": 7.37412410789,
+        "U1.G5": 7.39296984011,
+        "U1.G15": 7.0203924176,
+        "U1.G17": 6.89044109268,
+        "U1.G16": 6.95829955472,
+        "U1.G18": 6.81640119399,
+        "U1.G20": 6.68232991125,
+        "U1.G19": 6.74331168981,
+        "U1.A7": 7.33335878707,
+        "U1.G7": 7.35197360601,
+        "U1.G8": 7.32546497667,
+        "U1.G10": 7.26116136461,
+        "U1.G11": 7.22162055778,
+        "U1.G13": 7.13183971328,
+        "U1.A14": 7.0470461937,
+        "U1.G14": 7.07876718302,
+        "U1.G9": 7.29536787501,
+        "U1.G12": 7.17872095739,
+        "U2.J1": 7.81529636488,
+        "U2.K1": 7.80199124126,
+        "U2.L1": 7.78878302616,
+        "U2.M1": 7.77501480621,
+        "U2.N1": 7.76045174936,
+        "U2.P1": 7.74490328423,
+        "U2.J3": 7.87453705776,
+        "U2.K3": 7.87032297272,
+        "U2.L3": 7.8590778011,
+        "U2.M3": 7.83483894547,
+        "U2.N3": 7.80939393097,
+        "U2.P3": 7.76493243391,
+        "U2.J7": 7.89926297332,
+        "U2.K7": 7.89185860512,
+        "U2.L7": 7.87736067514,
+        "U2.M7": 7.84877001433,
+        "U2.N7": 7.82000898603,
+        "U2.P7": 7.77093945911,
+        "U2.J9": 7.88227263492,
+        "U2.K9": 7.8738507196,
+        "U2.L9": 7.85862900784,
+        "U2.M9": 7.83658450242,
+        "U2.N9": 7.80770336976,
+        "U2.P9": 7.77219493899,
+        "U2.A2": 7.95390216689,
+        "U2.B2": 8.03489673132,
+        "U2.B1": 8.07567775372,
+        "U2.A6": 7.98794904014,
+        "U2.B6": 8.06894360457,
+        "U2.B5": 8.10972462696,
+        "U2.A10": 7.97110155581,
+        "U2.B10": 8.05209612024,
+        "U2.B9": 8.09287714263,
+        "U2.C4": 7.98241269933,
+        "U2.D4": 8.06340726376,
+        "U2.D3": 8.10418828615,
+        "U2.C8": 7.99098842803,
+        "U2.D8": 8.07198299246,
+        "U2.D7": 8.11276401485,
+        "U2.E2": 7.94470397326,
+        "U2.F2": 8.02569853769,
+        "U2.F1": 8.06647956008,
+        "U2.E6": 7.98805443133,
+        "U2.F6": 8.06904899576,
+        "U2.F5": 8.10983001816,
+        "U2.E10": 7.95887977989,
+        "U2.F10": 8.03987434432,
+        "U2.F9": 8.08065536671,
+        "U2.G4": 7.95876077841,
+        "U2.H4": 8.03975534284,
+        "U2.H3": 8.08053636524,
+        "U2.G8": 7.96580499542,
+        "U2.H8": 8.04679955985,
+        "U2.H7": 8.08758058225,
+        "U3.J1": 7.80792869325,
+        "U3.K1": 7.79783136246,
+        "U3.L1": 7.78220976663,
+        "U3.M1": 7.76213600717,
+        "U3.N1": 7.73745223558,
+        "U3.P1": 7.70776295035,
+        "U3.J3": 7.79238246379,
+        "U3.K3": 7.78224453723,
+        "U3.L3": 7.76495630792,
+        "U3.M3": 7.73280057504,
+        "U3.N3": 7.68934246447,
+        "U3.P3": 7.65901107518,
+        "U3.J7": 7.70832810712,
+        "U3.K7": 7.70335857496,
+        "U3.L7": 7.69133140122,
+        "U3.M7": 7.66618699789,
+        "U3.N7": 7.63021837774,
+        "U3.P7": 7.59940843221,
+        "U3.J9": 7.63539028816,
+        "U3.K9": 7.6307450023,
+        "U3.L9": 7.61931740305,
+        "U3.M9": 7.60106939324,
+        "U3.N9": 7.57599367413,
+        "U3.P9": 7.54426626871,
+        "U3.A2": 7.90279708853,
+        "U3.B2": 7.98379165296,
+        "U3.B1": 8.02457267535,
+        "U3.A6": 7.82811531491,
+        "U3.B6": 7.90910987934,
+        "U3.B5": 7.94989090174,
+        "U3.A10": 7.70099785633,
+        "U3.B10": 7.78199242076,
+        "U3.B9": 7.82277344315,
+        "U3.C4": 7.87830271165,
+        "U3.D4": 7.95929727608,
+        "U3.D3": 8.00007829847,
+        "U3.C8": 7.77264406156,
+        "U3.D8": 7.85363862599,
+        "U3.D7": 7.89441964839,
+        "U3.E2": 7.89950735848,
+        "U3.F2": 7.98050192291,
+        "U3.F1": 8.02128294531,
+        "U3.E6": 7.82572260529,
+        "U3.F6": 7.90671716972,
+        "U3.F5": 7.94749819212,
+        "U3.E10": 7.67667370889,
+        "U3.F10": 7.75766827332,
+        "U3.F9": 7.79844929571,
+        "U3.G4": 7.85413931117,
+        "U3.H4": 7.9351338756,
+        "U3.H3": 7.97591489799,
+        "U3.G8": 7.74431754765,
+        "U3.H8": 7.82531211208,
+        "U3.H7": 7.86609313448,
+        "U4.J1": 7.2804679608,
+        "U4.K1": 7.27847938613,
+        "U4.L1": 7.26647136011,
+        "U4.M1": 7.24586328496,
+        "U4.N1": 7.2158081173,
+        "U4.P1": 7.17487158746,
+        "U4.J3": 7.21098354787,
+        "U4.K3": 7.19892975288,
+        "U4.L3": 7.17967806146,
+        "U4.M3": 7.14473018951,
+        "U4.N3": 7.11110479631,
+        "U4.P3": 7.05450576603,
+        "U4.J7": 7.04332739458,
+        "U4.K7": 7.03558589634,
+        "U4.L7": 7.02072642805,
+        "U4.M7": 6.99164908187,
+        "U4.N7": 6.96256331071,
+        "U4.P7": 6.91393483115,
+        "U4.J9": 6.9330668519,
+        "U4.K9": 6.92214744814,
+        "U4.L9": 6.90440658127,
+        "U4.M9": 6.87984642479,
+        "U4.N9": 6.84845945511,
+        "U4.P9": 6.8104370793,
+        "U4.A2": 7.32653922784,
+        "U4.B2": 7.40753379227,
+        "U4.B1": 7.44831481467,
+        "U4.A6": 7.19177487836,
+        "U4.B6": 7.27276944279,
+        "U4.B5": 7.31355046519,
+        "U4.A10": 7.00347630574,
+        "U4.B10": 7.08447087017,
+        "U4.B9": 7.12525189257,
+        "U4.C4": 7.27362650876,
+        "U4.D4": 7.35462107319,
+        "U4.D3": 7.39540209558,
+        "U4.C8": 7.1043683888,
+        "U4.D8": 7.18536295324,
+        "U4.D7": 7.22614397563,
+        "U4.E2": 7.33014046019,
+        "U4.F2": 7.41113502462,
+        "U4.F1": 7.45191604702,
+        "U4.E6": 7.18830291548,
+        "U4.F6": 7.26929747991,
+        "U4.F5": 7.31007850231,
+        "U4.E10": 6.97318206629,
+        "U4.F10": 7.05417663072,
+        "U4.F9": 7.09495765311,
+        "U4.G4": 7.2528316945,
+        "U4.H4": 7.33382625893,
+        "U4.H3": 7.37460728133,
+        "U4.G8": 7.06768942098,
+        "U4.H8": 7.14868398541,
+        "U4.H7": 7.1894650078,
+        "U5.J1": 6.64057963764,
+        "U5.K1": 6.63936877599,
+        "U5.L1": 6.62449512332,
+        "U5.M1": 6.59901709515,
+        "U5.N1": 6.56232843544,
+        "U5.P1": 6.51222524094,
+        "U5.J3": 6.51337801788,
+        "U5.K3": 6.49433673864,
+        "U5.L3": 6.46792819394,
+        "U5.M3": 6.42359030137,
+        "U5.N3": 6.36721690589,
+        "U5.P3": 6.33410428292,
+        "U5.J7": 6.2623171387,
+        "U5.K7": 6.25750542337,
+        "U5.L7": 6.24563948341,
+        "U5.M7": 6.22057523439,
+        "U5.N7": 6.19453046762,
+        "U5.P7": 6.15047282453,
+        "U5.J9": 6.09930914098,
+        "U5.K9": 6.09174353978,
+        "U5.L9": 6.07741921279,
+        "U5.M9": 6.05627232409,
+        "U5.N9": 6.02828940018,
+        "U5.P9": 5.99369486978,
+        "U5.A2": 6.6774806256,
+        "U5.B2": 6.75847519003,
+        "U5.B1": 6.79925621243,
+        "U5.A6": 6.45357332665,
+        "U5.B6": 6.53456789108,
+        "U5.B5": 6.57534891348,
+        "U5.A10": 6.17819946123,
+        "U5.B10": 6.25919402566,
+        "U5.B9": 6.29997504805,
+        "U5.C4": 6.57728080929,
+        "U5.D4": 6.65827537372,
+        "U5.D3": 6.69905639612,
+        "U5.C8": 6.31773075406,
+        "U5.D8": 6.39872531849,
+        "U5.D7": 6.43950634088,
+        "U5.E2": 6.67668067968,
+        "U5.F2": 6.75767524411,
+        "U5.F1": 6.79845626651,
+        "U5.E6": 6.43967845438,
+        "U5.F6": 6.52067301881,
+        "U5.F5": 6.5614540412,
+        "U5.E10": 6.13261403714,
+        "U5.F10": 6.21360860157,
+        "U5.F9": 6.25438962396,
+        "U5.G4": 6.54384814563,
+        "U5.H4": 6.62484271006,
+        "U5.H3": 6.66562373246,
+        "U5.G8": 6.26324613656,
+        "U5.H8": 6.34424070099,
+        "U5.H7": 6.38502172338
+      },
+      "meshes": {
+        "inner": {
+          "h_mm": 0.175,
+          "bore_refinement": true,
+          "nodes": 283597,
+          "triangles": 522576,
+          "area_mm2": 6208.48633736,
+          "CAD_area_mm2": 6208.49469208,
+          "relative_area_error": -1.34569270682e-06
+        },
+        "F.Cu": {
+          "h_mm": 0.042,
+          "nodes": 56071,
+          "triangles": 96082,
+          "area_mm2": 49.8852419828,
+          "CAD_area_mm2": 49.8875673279,
+          "max_island_area_error_mm2": 0.00231231197434,
+          "single_terminal_eliminations": 100,
+          "meshed_islands": 42
+        },
+        "B.Cu": {
+          "h_mm": 0.042,
+          "nodes": 524,
+          "triangles": 788,
+          "area_mm2": 0.37683729044,
+          "CAD_area_mm2": 0.376821514515,
+          "max_island_area_error_mm2": 1.57759256814e-05,
+          "single_terminal_eliminations": 184,
+          "meshed_islands": 1
+        }
+      }
+    },
+    "mesh_checks": {
+      "VCCINT_0V85": {
+        "coarse": {
+          "worst_ball": "U1.P5",
+          "worst_mV": 17.3937557783,
+          "mean_mV": 15.576383146,
+          "kcl_mismatch_A": 2.06767936106e-12,
+          "power_W": 0.934582988757,
+          "meshes": {
+            "inner": {
+              "h_mm": 0.39,
+              "bore_refinement": false,
+              "nodes": 118010,
+              "triangles": 185437,
+              "area_mm2": 8790.70547869,
+              "CAD_area_mm2": 8790.71027798,
+              "relative_area_error": -5.4595030885e-07
+            },
+            "F.Cu": {
+              "h_mm": 0.082,
+              "nodes": 64700,
+              "triangles": 115822,
+              "area_mm2": 257.116725656,
+              "CAD_area_mm2": 257.1151712,
+              "max_island_area_error_mm2": 0.000358895040672,
+              "single_terminal_eliminations": 97,
+              "meshed_islands": 10
+            },
+            "B.Cu": {
+              "h_mm": 0.082,
+              "nodes": 61773,
+              "triangles": 115040,
+              "area_mm2": 288.330429701,
+              "CAD_area_mm2": 288.338049609,
+              "max_island_area_error_mm2": 0.00761990828852,
+              "single_terminal_eliminations": 138,
+              "meshed_islands": 1
+            }
+          }
+        },
+        "intermediate": {
+          "worst_ball": "U1.P5",
+          "worst_mV": 17.5905822793,
+          "mean_mV": 15.7200346809,
+          "kcl_mismatch_A": 4.53326265415e-12,
+          "power_W": 0.943202080855,
+          "meshes": {
+            "inner": {
+              "h_mm": 0.255,
+              "bore_refinement": true,
+              "nodes": 214991,
+              "triangles": 378722,
+              "area_mm2": 8790.70122725,
+              "CAD_area_mm2": 8790.71027798,
+              "relative_area_error": -1.02957925374e-06
+            },
+            "F.Cu": {
+              "h_mm": 0.052,
+              "nodes": 134024,
+              "triangles": 251826,
+              "area_mm2": 257.11107224,
+              "CAD_area_mm2": 257.1151712,
+              "max_island_area_error_mm2": 0.000814882754092,
+              "single_terminal_eliminations": 97,
+              "meshed_islands": 10
+            },
+            "B.Cu": {
+              "h_mm": 0.052,
+              "nodes": 137833,
+              "triangles": 265257,
+              "area_mm2": 288.334116689,
+              "CAD_area_mm2": 288.338049609,
+              "max_island_area_error_mm2": 0.00393292057259,
+              "single_terminal_eliminations": 138,
+              "meshed_islands": 1
+            }
+          }
+        },
+        "change_intermediate_to_final_mV": 0.0534655313389
+      },
+      "VDDQ_DDR5_1V1": {
+        "coarse": {
+          "worst_ball": "U2.D7",
+          "worst_mV": 8.00310483559,
+          "mean_mV": 7.21359906145,
+          "kcl_mismatch_A": 4.22772927777e-13,
+          "power_W": 0.0577087924916,
+          "meshes": {
+            "inner": {
+              "h_mm": 0.39,
+              "bore_refinement": false,
+              "nodes": 90753,
+              "triangles": 138244,
+              "area_mm2": 6208.49485291,
+              "CAD_area_mm2": 6208.49469208,
+              "relative_area_error": 2.59046779583e-08
+            },
+            "F.Cu": {
+              "h_mm": 0.082,
+              "nodes": 31009,
+              "triangles": 47129,
+              "area_mm2": 49.8720372844,
+              "CAD_area_mm2": 49.8875673279,
+              "max_island_area_error_mm2": 0.000388252632761,
+              "single_terminal_eliminations": 100,
+              "meshed_islands": 42
+            },
+            "B.Cu": {
+              "h_mm": 0.082,
+              "nodes": 305,
+              "triangles": 374,
+              "area_mm2": 0.376855526182,
+              "CAD_area_mm2": 0.376821514515,
+              "max_island_area_error_mm2": 3.40116673056e-05,
+              "single_terminal_eliminations": 184,
+              "meshed_islands": 1
+            }
+          }
+        },
+        "intermediate": {
+          "worst_ball": "U2.D7",
+          "worst_mV": 8.07989393933,
+          "mean_mV": 7.28464757761,
+          "kcl_mismatch_A": 2.34479102801e-13,
+          "power_W": 0.0582771806209,
+          "meshes": {
+            "inner": {
+              "h_mm": 0.255,
+              "bore_refinement": true,
+              "nodes": 159194,
+              "triangles": 274598,
+              "area_mm2": 6208.48610696,
+              "CAD_area_mm2": 6208.49469208,
+              "relative_area_error": -1.38280248885e-06
+            },
+            "F.Cu": {
+              "h_mm": 0.052,
+              "nodes": 44543,
+              "triangles": 73445,
+              "area_mm2": 49.8787791285,
+              "CAD_area_mm2": 49.8875673279,
+              "max_island_area_error_mm2": 0.00376035404658,
+              "single_terminal_eliminations": 100,
+              "meshed_islands": 42
+            },
+            "B.Cu": {
+              "h_mm": 0.052,
+              "nodes": 421,
+              "triangles": 587,
+              "area_mm2": 0.376687365064,
+              "CAD_area_mm2": 0.376821514515,
+              "max_island_area_error_mm2": 0.000134149450914,
+              "single_terminal_eliminations": 184,
+              "meshed_islands": 1
+            }
+          }
+        },
+        "change_intermediate_to_final_mV": 0.0328700755201
+      }
+    },
+    "optional_sensitivity": {
+      "VCCINT_0V85": {
+        "baseline_20um_mV": 17.6440478107,
+        "wall_18um_mV": 17.8153589599,
+        "all_pads_equipotential_h052_mV": 17.6437926264,
+        "C_R_pads_finite_sheet_h052_mV": 17.6513403817,
+        "change_mV": 0.00754775534194
+      },
+      "VDDQ_DDR5_1V1": {
+        "baseline_20um_mV": 8.11276401485,
+        "wall_18um_mV": 8.17258943835,
+        "all_pads_equipotential_h052_mV": 8.11277426727,
+        "C_R_pads_finite_sheet_h052_mV": 8.12256709141,
+        "change_mV": 0.00979282413539
+      }
+    },
+    "sensitivity_note": "孔壁改为 18 µm 与外层焊盘有限电阻为两项单独试算。后者保持内层主网格、外层步长 0.052 mm，仅取消 C、R 单个焊盘内的等势约束。两项试算分别仍通过，不代表制造容差边界。",
+    "published_csv_comparison": {
+      "VCCINT_0V85": {
+        "ball_set_equal": true,
+        "matched": 67,
+        "published_max_mV": 17.645162403,
+        "published_worst": "U1.P5",
+        "difference_of_maxima_mV": -0.00111459233139,
+        "rms_error_mV": 0.033534501172,
+        "max_abs_error_mV": 0.0529682488111,
+        "at": "U1.K16"
+      },
+      "VDDQ_DDR5_1V1": {
+        "ball_set_equal": true,
+        "matched": 238,
+        "published_max_mV": 8.080865576,
+        "published_worst": "U2.D7",
+        "difference_of_maxima_mV": 0.0318984388511,
+        "rms_error_mV": 0.0362429415141,
+        "max_abs_error_mV": 0.0436763852478,
+        "at": "U1.G20"
+      }
+    },
+    "interpretation": "主结果取最细网格。VDDQ 最差值较发布数据高 0.03190 mV，接近后两档网格差 0.03287 mV。核心最差值差 −0.00111 mV。两轨最差球一致，均保留离散化误差，未作数值回调。"
+  },
+  "core_decoupling": {
+    "verdict": "PASS",
+    "all": {
+      "count": 173,
+      "values": {
+        "10n_0201": 2,
+        "1u_0402": 11,
+        "47n_0201": 2,
+        "1u_0306": 25,
+        "220n_0402": 4,
+        "100n_0201": 13,
+        "100n_0402": 2,
+        "47u_0805": 40,
+        "10u_0805": 40,
+        "470n_0306": 18,
+        "4.7u_0402": 6,
+        "2.2u_0402": 6,
+        "220u_polyB": 4
+      },
+      "nameplate_uF": 3248.354,
+      "effective_model_uF": 2420.798,
+      "unique_power_vias_used": 133,
+      "unique_GND_vias_used": 133,
+      "same_via_as_U1_power_ball": 16
+    },
+    "added": {
+      "count": 18,
+      "values": {
+        "1u_0306": 12,
+        "470n_0306": 6
+      },
+      "nameplate_uF": 14.82,
+      "effective_model_uF": 11.28,
+      "unique_power_vias_used": 18,
+      "unique_GND_vias_used": 18,
+      "same_via_as_U1_power_ball": 0
+    },
+    "added_refs": [
+      "C475",
+      "C476",
+      "C477",
+      "C478",
+      "C479",
+      "C480",
+      "C481",
+      "C482",
+      "C483",
+      "C484",
+      "C485",
+      "C486",
+      "C487",
+      "C488",
+      "C489",
+      "C490",
+      "C491",
+      "C492"
+    ],
+    "previous_count": 155,
+    "existing_value_change": {
+      "C114": {
+        "old": "470n_0306",
+        "new": "1u_0402"
+      }
+    },
+    "evidence": "所有 173 个位号均来自实板的两个编号焊盘，跨核心轨与地。每个供电和地端均通过几何接触图连到对应网络，盘中孔与 VIPPO 表相符，BOM 有候选料号且电容均未标为 DNP。模型每个位号只装入一个串联 RLC 支路。C475–C492 均在背面，焊盘 0.48 × 1.55 mm，双端各新增一个 0.20 mm 孔，间距 0.80 mm。",
+    "duplicate_or_missing_branches": 0,
+    "unconnected_cap_terminals": 0,
+    "DNP_counted_as_core_caps": 0,
+    "sharing": "173 颗中的 40 组正反面电容共用供电孔坐标，地孔也有 40 组共用。正反面接不同的就近平面对。C110 双孔端只取一对。16 颗背面电容与 U1 供电球共用孔。模型没有将同一电容按孔数翻倍，真实公共阻抗与互感仍须提取。",
+    "candidate_by_value": {
+      "10n_0201": "GRM033R61C103MA12D",
+      "1u_0402": "CL05A105KA5NQNC",
+      "47n_0201": "GRM033R61C473ME84D",
+      "1u_0306": "MSRLJ165SB5105MTNA01",
+      "220n_0402": "CL05A224KP5NNNC",
+      "100n_0201": "CL03A104KQ3NNNC",
+      "100n_0402": "CL05B104KO5NNNC",
+      "47u_0805": "CL21A476MQYNNNE",
+      "10u_0805": "CL21A106KAYNNNE",
+      "470n_0306": "MSRLE165SB7474MTNA01",
+      "4.7u_0402": "CL05A475MP5NRNC",
+      "2.2u_0402": "CL05A225MQ5NNNC",
+      "220u_polyB": "2R5TPE220MUB"
+    },
+    "added_candidate_checks": [
+      {
+        "mpn": "MSRLJ165SB5105MTNA01",
+        "rated_uF": 1,
+        "package": "0306",
+        "dielectric": "X5R",
+        "upper_operating_C": 85,
+        "status": "Non-preferred",
+        "source": "https://ds.yuden.co.jp/TYCOMPAS/ap/detail?pn=MSRLJ165SB5105MTNA01&u=M"
+      },
+      {
+        "mpn": "MSRLE165SB7474MTNA01",
+        "rated_uF": 0.47,
+        "package": "0306",
+        "dielectric": "X7R",
+        "upper_operating_C": 125,
+        "status": "Non-preferred",
+        "source": "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MSRLE165SB7474MTNA01&u=M"
+      }
+    ],
+    "scope": "核对 CAD 位号、额定值、焊盘和供电回路。未经样板贴装、偏压、温度及高频实测。",
+    "branch_columns": [
+      "ref",
+      "value",
+      "layer",
+      "center_mm",
+      "power_via_mm",
+      "ground_via_mm",
+      "power_drill_mm",
+      "ground_drill_mm",
+      "pitch_mm",
+      "R_mount_mOhm",
+      "L_mount_nH",
+      "AC_port_index"
+    ],
+    "branch_rows": [
+      ["C107", "10n_0201", "B.Cu", [78.8, 33.0], [78.8, 32.6], [78.8, 33.4], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C108", "1u_0402", "B.Cu", [82.0, 33.0], [82.0, 32.6], [82.0, 33.4], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C109", "47n_0201", "B.Cu", [84.4, 33.0], [84.4, 32.6], [84.4, 33.4], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C110", "1u_0306", "B.Cu", [91.2, 36.14], [91.6, 35.8], [90.8, 35.8], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C111", "1u_0402", "B.Cu", [94.55, 28.9], [94.15, 28.9], [94.95, 28.9], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 0],
+      ["C112", "220n_0402", "B.Cu", [91.2, 37.535], [91.6, 37.4], [90.8, 37.4], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C113", "1u_0402", "B.Cu", [91.2, 38.4], [91.6, 38.2], [90.8, 38.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C114", "1u_0402", "B.Cu", [91.2, 39.8], [91.6, 39.8], [90.8, 39.8], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C115", "1u_0402", "B.Cu", [73.4, 26.35], [73.0, 26.35], [73.8, 26.35], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 1],
+      ["C116", "220n_0402", "B.Cu", [91.2, 40.665], [91.6, 40.6], [90.8, 40.6], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C117", "100n_0201", "B.Cu", [78.4, 38.2], [78.0, 38.2], [78.8, 38.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C118", "47n_0201", "B.Cu", [80.8, 38.2], [80.4, 38.2], [81.2, 38.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C119", "10n_0201", "B.Cu", [83.2, 38.2], [82.8, 38.2], [83.6, 38.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C120", "1u_0402", "B.Cu", [85.6, 38.2], [85.2, 38.2], [86.0, 38.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C121", "100n_0201", "B.Cu", [88.0, 38.2], [87.6, 38.2], [88.4, 38.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C122", "100n_0402", "B.Cu", [86.0, 32.25], [86.0, 31.8], [86.0, 32.6], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C123", "100n_0402", "B.Cu", [86.0, 33.9], [86.0, 33.4], [86.0, 34.2], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C220", "47u_0805", "F.Cu", [130.825, 13.5], [130.2, 13.5], [132.1, 13.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 5],
+      ["C221", "47u_0805", "F.Cu", [130.825, 15.25], [130.2, 15.25], [132.1, 15.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 6],
+      ["C222", "47u_0805", "F.Cu", [130.825, 17.0], [130.2, 17.0], [132.1, 17.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 7],
+      ["C223", "47u_0805", "F.Cu", [130.825, 18.75], [130.2, 18.75], [132.1, 18.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 8],
+      ["C224", "47u_0805", "F.Cu", [130.825, 20.5], [130.2, 20.5], [132.1, 20.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 9],
+      ["C225", "47u_0805", "F.Cu", [134.075, 13.5], [133.45, 13.5], [135.35, 13.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 10],
+      ["C226", "47u_0805", "F.Cu", [134.075, 15.25], [133.45, 15.25], [135.35, 15.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 11],
+      ["C227", "47u_0805", "F.Cu", [134.075, 17.0], [133.45, 17.0], [135.35, 17.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 12],
+      ["C228", "47u_0805", "F.Cu", [134.075, 18.75], [133.45, 18.75], [135.35, 18.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 13],
+      ["C229", "47u_0805", "F.Cu", [134.075, 20.5], [133.45, 20.5], [135.35, 20.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 14],
+      ["C245", "10u_0805", "B.Cu", [131.15, 13.5], [130.2, 13.5], [132.1, 13.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 5],
+      ["C246", "10u_0805", "B.Cu", [131.15, 15.25], [130.2, 15.25], [132.1, 15.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 6],
+      ["C247", "10u_0805", "B.Cu", [131.15, 17.0], [130.2, 17.0], [132.1, 17.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 7],
+      ["C248", "10u_0805", "B.Cu", [131.15, 18.75], [130.2, 18.75], [132.1, 18.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 8],
+      ["C249", "10u_0805", "B.Cu", [131.15, 20.5], [130.2, 20.5], [132.1, 20.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 9],
+      ["C250", "10u_0805", "B.Cu", [134.4, 13.5], [133.45, 13.5], [135.35, 13.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 10],
+      ["C251", "10u_0805", "B.Cu", [134.4, 15.25], [133.45, 15.25], [135.35, 15.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 11],
+      ["C252", "10u_0805", "B.Cu", [134.4, 17.0], [133.45, 17.0], [135.35, 17.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 12],
+      ["C253", "10u_0805", "B.Cu", [134.4, 18.75], [133.45, 18.75], [135.35, 18.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 13],
+      ["C254", "10u_0805", "B.Cu", [134.4, 20.5], [133.45, 20.5], [135.35, 20.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 14],
+      ["C272", "47u_0805", "F.Cu", [130.825, 24.5], [130.2, 24.5], [132.1, 24.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 15],
+      ["C273", "47u_0805", "F.Cu", [130.825, 26.25], [130.2, 26.25], [132.1, 26.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 16],
+      ["C274", "47u_0805", "F.Cu", [130.825, 28.0], [130.2, 28.0], [132.1, 28.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 17],
+      ["C275", "47u_0805", "F.Cu", [130.825, 29.75], [130.2, 29.75], [132.1, 29.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 18],
+      ["C276", "47u_0805", "F.Cu", [130.825, 31.5], [130.2, 31.5], [132.1, 31.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 19],
+      ["C277", "47u_0805", "F.Cu", [134.075, 24.5], [133.45, 24.5], [135.35, 24.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 20],
+      ["C278", "47u_0805", "F.Cu", [134.075, 26.25], [133.45, 26.25], [135.35, 26.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 21],
+      ["C279", "47u_0805", "F.Cu", [134.075, 28.0], [133.45, 28.0], [135.35, 28.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 22],
+      ["C280", "47u_0805", "F.Cu", [134.075, 29.75], [133.45, 29.75], [135.35, 29.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 23],
+      ["C281", "47u_0805", "F.Cu", [134.075, 31.5], [133.45, 31.5], [135.35, 31.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 24],
+      ["C297", "10u_0805", "B.Cu", [131.15, 24.5], [130.2, 24.5], [132.1, 24.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 15],
+      ["C298", "10u_0805", "B.Cu", [131.15, 26.25], [130.2, 26.25], [132.1, 26.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 16],
+      ["C299", "10u_0805", "B.Cu", [131.15, 28.0], [130.2, 28.0], [132.1, 28.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 17],
+      ["C300", "10u_0805", "B.Cu", [131.15, 29.75], [130.2, 29.75], [132.1, 29.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 18],
+      ["C301", "10u_0805", "B.Cu", [131.15, 31.5], [130.2, 31.5], [132.1, 31.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 19],
+      ["C302", "10u_0805", "B.Cu", [134.4, 24.5], [133.45, 24.5], [135.35, 24.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 20],
+      ["C303", "10u_0805", "B.Cu", [134.4, 26.25], [133.45, 26.25], [135.35, 26.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 21],
+      ["C304", "10u_0805", "B.Cu", [134.4, 28.0], [133.45, 28.0], [135.35, 28.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 22],
+      ["C305", "10u_0805", "B.Cu", [134.4, 29.75], [133.45, 29.75], [135.35, 29.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 23],
+      ["C306", "10u_0805", "B.Cu", [134.4, 31.5], [133.45, 31.5], [135.35, 31.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 24],
+      ["C324", "47u_0805", "F.Cu", [130.825, 35.5], [130.2, 35.5], [132.1, 35.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 25],
+      ["C325", "47u_0805", "F.Cu", [130.825, 37.25], [130.2, 37.25], [132.1, 37.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 26],
+      ["C326", "47u_0805", "F.Cu", [130.825, 39.0], [130.2, 39.0], [132.1, 39.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 27],
+      ["C327", "47u_0805", "F.Cu", [130.825, 40.75], [130.2, 40.75], [132.1, 40.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 28],
+      ["C328", "47u_0805", "F.Cu", [130.825, 42.5], [130.2, 42.5], [132.1, 42.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 29],
+      ["C329", "47u_0805", "F.Cu", [134.075, 35.5], [133.45, 35.5], [135.35, 35.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 30],
+      ["C330", "47u_0805", "F.Cu", [134.075, 37.25], [133.45, 37.25], [135.35, 37.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 31],
+      ["C331", "47u_0805", "F.Cu", [134.075, 39.0], [133.45, 39.0], [135.35, 39.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 32],
+      ["C332", "47u_0805", "F.Cu", [134.075, 40.75], [133.45, 40.75], [135.35, 40.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 33],
+      ["C333", "47u_0805", "F.Cu", [134.075, 42.5], [133.45, 42.5], [135.35, 42.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 34],
+      ["C349", "10u_0805", "B.Cu", [131.15, 35.5], [130.2, 35.5], [132.1, 35.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 25],
+      ["C350", "10u_0805", "B.Cu", [131.15, 37.25], [130.2, 37.25], [132.1, 37.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 26],
+      ["C351", "10u_0805", "B.Cu", [131.15, 39.0], [130.2, 39.0], [132.1, 39.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 27],
+      ["C352", "10u_0805", "B.Cu", [131.15, 40.75], [130.2, 40.75], [132.1, 40.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 28],
+      ["C353", "10u_0805", "B.Cu", [131.15, 42.5], [130.2, 42.5], [132.1, 42.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 29],
+      ["C354", "10u_0805", "B.Cu", [134.4, 35.5], [133.45, 35.5], [135.35, 35.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 30],
+      ["C355", "10u_0805", "B.Cu", [134.4, 37.25], [133.45, 37.25], [135.35, 37.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 31],
+      ["C356", "10u_0805", "B.Cu", [134.4, 39.0], [133.45, 39.0], [135.35, 39.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 32],
+      ["C357", "10u_0805", "B.Cu", [134.4, 40.75], [133.45, 40.75], [135.35, 40.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 33],
+      ["C358", "10u_0805", "B.Cu", [134.4, 42.5], [133.45, 42.5], [135.35, 42.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 34],
+      ["C376", "47u_0805", "F.Cu", [130.825, 46.5], [130.2, 46.5], [132.1, 46.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 35],
+      ["C377", "47u_0805", "F.Cu", [130.825, 48.25], [130.2, 48.25], [132.1, 48.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 36],
+      ["C378", "47u_0805", "F.Cu", [130.825, 50.0], [130.2, 50.0], [132.1, 50.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 37],
+      ["C379", "47u_0805", "F.Cu", [130.825, 51.75], [130.2, 51.75], [132.1, 51.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 38],
+      ["C380", "47u_0805", "F.Cu", [130.825, 53.5], [130.2, 53.5], [132.1, 53.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 39],
+      ["C381", "47u_0805", "F.Cu", [134.075, 46.5], [133.45, 46.5], [135.35, 46.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 40],
+      ["C382", "47u_0805", "F.Cu", [134.075, 48.25], [133.45, 48.25], [135.35, 48.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 41],
+      ["C383", "47u_0805", "F.Cu", [134.075, 50.0], [133.45, 50.0], [135.35, 50.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 42],
+      ["C384", "47u_0805", "F.Cu", [134.075, 51.75], [133.45, 51.75], [135.35, 51.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 43],
+      ["C385", "47u_0805", "F.Cu", [134.075, 53.5], [133.45, 53.5], [135.35, 53.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 44],
+      ["C401", "10u_0805", "B.Cu", [131.15, 46.5], [130.2, 46.5], [132.1, 46.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 35],
+      ["C402", "10u_0805", "B.Cu", [131.15, 48.25], [130.2, 48.25], [132.1, 48.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 36],
+      ["C403", "10u_0805", "B.Cu", [131.15, 50.0], [130.2, 50.0], [132.1, 50.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 37],
+      ["C404", "10u_0805", "B.Cu", [131.15, 51.75], [130.2, 51.75], [132.1, 51.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 38],
+      ["C405", "10u_0805", "B.Cu", [131.15, 53.5], [130.2, 53.5], [132.1, 53.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 39],
+      ["C406", "10u_0805", "B.Cu", [134.4, 46.5], [133.45, 46.5], [135.35, 46.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 40],
+      ["C407", "10u_0805", "B.Cu", [134.4, 48.25], [133.45, 48.25], [135.35, 48.25], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 41],
+      ["C408", "10u_0805", "B.Cu", [134.4, 50.0], [133.45, 50.0], [135.35, 50.0], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 42],
+      ["C409", "10u_0805", "B.Cu", [134.4, 51.75], [133.45, 51.75], [135.35, 51.75], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 43],
+      ["C410", "10u_0805", "B.Cu", [134.4, 53.5], [133.45, 53.5], [135.35, 53.5], 0.3, 0.3, 1.9, 1.19710698538, 0.563268497704, 44],
+      ["C417", "1u_0402", "B.Cu", [89.935, 37.8], [90.0, 38.2], [90.0, 37.4], 0.3, 0.3, 0.8, 1.19710698538, 0.364025769549, 2],
+      ["C418", "1u_0306", "B.Cu", [94.55, 21.6], [94.15, 21.6], [94.95, 21.6], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 45],
+      ["C419", "1u_0306", "B.Cu", [94.55, 23.55], [94.15, 23.55], [94.95, 23.55], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 46],
+      ["C420", "1u_0306", "B.Cu", [94.55, 25.5], [94.15, 25.5], [94.95, 25.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 47],
+      ["C421", "1u_0306", "B.Cu", [94.55, 27.45], [94.15, 27.45], [94.95, 27.45], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 48],
+      ["C422", "1u_0306", "B.Cu", [94.55, 38.4], [94.15, 38.4], [94.95, 38.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 49],
+      ["C423", "1u_0306", "B.Cu", [94.55, 40.4], [94.15, 40.4], [94.95, 40.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 50],
+      ["C424", "470n_0306", "B.Cu", [96.2, 21.6], [95.8, 21.6], [96.6, 21.6], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 51],
+      ["C425", "470n_0306", "B.Cu", [96.2, 23.55], [95.8, 23.55], [96.6, 23.55], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 52],
+      ["C426", "470n_0306", "B.Cu", [96.2, 25.5], [95.8, 25.5], [96.6, 25.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 53],
+      ["C427", "470n_0306", "B.Cu", [96.2, 27.45], [95.8, 27.45], [96.6, 27.45], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 54],
+      ["C428", "470n_0306", "B.Cu", [96.2, 38.4], [95.8, 38.4], [96.6, 38.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 55],
+      ["C429", "470n_0306", "B.Cu", [96.2, 40.4], [95.8, 40.4], [96.6, 40.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 56],
+      ["C430", "4.7u_0402", "B.Cu", [68.3, 23.4], [67.9, 23.4], [68.7, 23.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 57],
+      ["C431", "2.2u_0402", "B.Cu", [68.3, 24.35], [67.9, 24.35], [68.7, 24.35], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 58],
+      ["C432", "4.7u_0402", "B.Cu", [70.0, 23.4], [69.6, 23.4], [70.4, 23.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 59],
+      ["C433", "2.2u_0402", "B.Cu", [70.0, 24.35], [69.6, 24.35], [70.4, 24.35], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 60],
+      ["C434", "4.7u_0402", "B.Cu", [71.7, 23.4], [71.3, 23.4], [72.1, 23.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 61],
+      ["C435", "2.2u_0402", "B.Cu", [71.7, 24.35], [71.3, 24.35], [72.1, 24.35], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 62],
+      ["C436", "4.7u_0402", "B.Cu", [73.4, 23.4], [73.0, 23.4], [73.8, 23.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 63],
+      ["C437", "2.2u_0402", "B.Cu", [73.4, 24.35], [73.0, 24.35], [73.8, 24.35], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 64],
+      ["C438", "4.7u_0402", "B.Cu", [71.7, 25.3], [71.3, 25.3], [72.1, 25.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 65],
+      ["C439", "2.2u_0402", "B.Cu", [71.7, 40.75], [71.3, 40.75], [72.1, 40.75], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 66],
+      ["C440", "4.7u_0402", "B.Cu", [73.4, 25.3], [73.0, 25.3], [73.8, 25.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 67],
+      ["C441", "2.2u_0402", "B.Cu", [73.4, 40.75], [73.0, 40.75], [73.8, 40.75], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 68],
+      ["C442", "1u_0402", "B.Cu", [97.835, 21.6], [97.3, 21.6], [98.1, 21.6], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 69],
+      ["C443", "220n_0402", "B.Cu", [97.835, 22.5], [97.3, 22.5], [98.1, 22.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 70],
+      ["C444", "1u_0402", "B.Cu", [97.835, 23.4], [97.3, 23.4], [98.1, 23.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 71],
+      ["C445", "1u_0402", "B.Cu", [97.835, 24.3], [97.3, 24.3], [98.1, 24.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 72],
+      ["C446", "220n_0402", "B.Cu", [97.835, 25.2], [97.3, 25.2], [98.1, 25.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 73],
+      ["C447", "1u_0402", "B.Cu", [97.835, 26.1], [97.3, 26.1], [98.1, 26.1], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 74],
+      ["C448", "220u_polyB", "B.Cu", [126.0, 16.0], [124.46, 16.0], [127.54, 16.0], 0.3, 0.3, 3.08, 1.19710698538, 0.671574448395, 75],
+      ["C449", "220u_polyB", "B.Cu", [126.0, 22.0], [124.46, 22.0], [127.54, 22.0], 0.3, 0.3, 3.08, 1.19710698538, 0.671574448395, 76],
+      ["C450", "220u_polyB", "B.Cu", [126.0, 37.0], [124.46, 37.0], [127.54, 37.0], 0.3, 0.3, 3.08, 1.19710698538, 0.671574448395, 77],
+      ["C451", "220u_polyB", "B.Cu", [126.0, 42.0], [124.46, 42.0], [127.54, 42.0], 0.3, 0.3, 3.08, 1.19710698538, 0.671574448395, 78],
+      ["C452", "100n_0201", "B.Cu", [78.4, 41.4], [78.08, 41.4], [78.72, 41.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 79],
+      ["C453", "100n_0201", "B.Cu", [80.8, 41.4], [80.48, 41.4], [81.12, 41.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 80],
+      ["C454", "100n_0201", "B.Cu", [83.2, 41.4], [82.88, 41.4], [83.52, 41.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 81],
+      ["C455", "100n_0201", "B.Cu", [85.6, 41.4], [85.28, 41.4], [85.92, 41.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 82],
+      ["C456", "100n_0201", "B.Cu", [88.0, 41.4], [87.68, 41.4], [88.32, 41.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 83],
+      ["C457", "100n_0201", "B.Cu", [78.5, 21.15], [78.18, 21.15], [78.82, 21.15], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 84],
+      ["C458", "100n_0201", "B.Cu", [84.0, 21.15], [83.68, 21.15], [84.32, 21.15], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 85],
+      ["C459", "100n_0201", "B.Cu", [89.6, 21.15], [89.28, 21.15], [89.92, 21.15], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 86],
+      ["C460", "100n_0201", "B.Cu", [78.5, 23.4], [78.18, 23.4], [78.82, 23.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 87],
+      ["C461", "100n_0201", "B.Cu", [84.0, 23.4], [83.68, 23.4], [84.32, 23.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 88],
+      ["C462", "100n_0201", "B.Cu", [89.6, 23.4], [89.28, 23.4], [89.92, 23.4], 0.2, 0.2, 0.64, 1.74124652419, 0.407200612741, 89],
+      ["C463", "1u_0306", "B.Cu", [83.2, 43.3], [82.8, 43.3], [83.6, 43.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 90],
+      ["C464", "1u_0306", "B.Cu", [80.8, 43.3], [80.4, 43.3], [81.2, 43.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 91],
+      ["C465", "1u_0306", "B.Cu", [78.4, 43.3], [78.0, 43.3], [78.8, 43.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 92],
+      ["C466", "1u_0306", "B.Cu", [88.0, 43.3], [87.6, 43.3], [88.4, 43.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 93],
+      ["C467", "1u_0306", "B.Cu", [74.0, 36.3], [73.6, 36.3], [74.4, 36.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 94],
+      ["C468", "1u_0306", "B.Cu", [92.7, 33.1], [92.3, 33.1], [93.1, 33.1], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 95],
+      ["C469", "470n_0306", "B.Cu", [85.6, 43.3], [85.2, 43.3], [86.0, 43.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 96],
+      ["C470", "470n_0306", "B.Cu", [83.2, 45.245], [82.8, 45.2], [83.6, 45.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 97],
+      ["C471", "470n_0306", "B.Cu", [85.6, 45.245], [85.2, 45.2], [86.0, 45.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 98],
+      ["C472", "470n_0306", "B.Cu", [80.8, 45.245], [80.4, 45.2], [81.2, 45.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 99],
+      ["C473", "470n_0306", "B.Cu", [75.8, 41.2], [75.4, 41.2], [76.2, 41.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 100],
+      ["C474", "470n_0306", "B.Cu", [92.845, 41.5], [92.3, 41.5], [93.1, 41.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 101],
+      ["C475", "1u_0306", "B.Cu", [93.6, 36.3], [93.2, 36.3], [94.0, 36.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 102],
+      ["C476", "1u_0306", "B.Cu", [73.3, 33.4], [72.9, 33.4], [73.7, 33.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 103],
+      ["C477", "470n_0306", "B.Cu", [74.3, 29.4], [73.9, 29.4], [74.7, 29.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 104],
+      ["C478", "1u_0306", "B.Cu", [73.6, 38.8], [73.2, 38.8], [74.0, 38.8], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 105],
+      ["C479", "1u_0306", "B.Cu", [96.2, 33.6], [95.8, 33.6], [96.6, 33.6], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 106],
+      ["C480", "470n_0306", "B.Cu", [83.3, 47.3], [82.9, 47.3], [83.7, 47.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 107],
+      ["C481", "1u_0306", "B.Cu", [91.9, 23.0], [91.5, 23.0], [92.3, 23.0], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 108],
+      ["C482", "1u_0306", "B.Cu", [70.9, 37.5], [70.5, 37.5], [71.3, 37.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 109],
+      ["C483", "470n_0306", "B.Cu", [86.8, 47.3], [86.4, 47.3], [87.2, 47.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 110],
+      ["C484", "1u_0306", "B.Cu", [80.9, 47.3], [80.5, 47.3], [81.3, 47.3], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 111],
+      ["C485", "1u_0306", "B.Cu", [97.9, 34.8], [97.5, 34.8], [98.3, 34.8], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 112],
+      ["C486", "470n_0306", "B.Cu", [66.3, 25.4], [65.9, 25.4], [66.7, 25.4], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 113],
+      ["C487", "1u_0306", "B.Cu", [88.5, 47.5], [88.1, 47.5], [88.9, 47.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 114],
+      ["C488", "1u_0306", "B.Cu", [78.6, 47.5], [78.2, 47.5], [79.0, 47.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 115],
+      ["C489", "470n_0306", "B.Cu", [90.2, 47.5], [89.8, 47.5], [90.6, 47.5], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 116],
+      ["C490", "1u_0306", "B.Cu", [98.6, 31.2], [98.2, 31.2], [99.0, 31.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 117],
+      ["C491", "1u_0306", "B.Cu", [76.1, 21.2], [75.7, 21.2], [76.5, 21.2], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 118],
+      ["C492", "470n_0306", "B.Cu", [71.4, 42.6], [71.0, 42.6], [71.8, 42.6], 0.2, 0.2, 0.8, 1.74124652419, 0.458908404122, 119]
+    ],
+    "rows_note": "以下按 branch_columns 顺序记录。孔位坐标取建模时选用的实际一对电源孔、地孔。"
+  },
+  "core_PDN_85C": {
+    "model": {
+      "temperature_C": 85,
+      "conductivity_S_per_m": 46200000.0,
+      "wall_um": 20,
+      "band_Hz": [10000.0, 30000000.0],
+      "log_points": 12001,
+      "source_R_mOhm": 0.35,
+      "source_L_nH": 0.85,
+      "source_post_count": 84,
+      "U1_direct_posts": 61,
+      "post_count": 263,
+      "reduced_nodes": 120,
+      "source_index": 4,
+      "load_index": 2,
+      "pairs": [
+        ["In8.Cu", "In7.Cu"],
+        ["In11.Cu", "In12.Cu"]
+      ],
+      "separation_um": 38.0,
+      "overlap_per_pair_mm2": 8715.69410086,
+      "plane_capacitance_total_nF": 13.5657426795,
+      "Dk": 3.34,
+      "Df": 0.0037,
+      "formulation": "两组 70/12 µm 电源地对并联。对核心平面几何导纳作端口合并，将 84 个电感输出孔并为源端，61 个球下孔并为负载端，再合并同一焊盘内的多孔。源与负载保持独立。对每个频点施加 1 A，求复节点电压。DC 的 67 球分别注流与此 AC 端口假设不同。",
+      "sheet_impedance": "γ = sqrt(jωμ₀σ). Zsq = [γ/σ × (coth(γ t_power) + coth(γ t_ground)) + jωμ₀h]/2. Y = K/Zsq + diag(Yshunt). μ₀ = 4π × 10⁻⁷ H/m.",
+      "plane_dielectric": "两对实际覆铜交集相同，交叠内没有钻孔穿过。按 0.205 mm 方格采样，用最近核心孔分配总平面电容，导纳 jωC(1−jDf)。",
+      "mounting": "选择每个焊盘内最近的电源与地孔对。F 面至 In8/In7，B 面至 In11/In12。用直流孔壁公式计算双臂电阻。孔对电感 L[nH] = 0.2(hp+hg) acosh(pitch/√(dp dg))，尺寸均为 mm。",
+      "stress": "C80 仅缩小器件有效电容。L120 同时放大器件 ESL 和安装孔对电感。ESR200 仅加倍器件 ESR。源阻抗、孔壁电阻和平面参数保持不变。热态对应铜电导率，RLC 为指定假设。",
+      "device_parameters_columns": ["effective_uF", "device_ESR_mOhm", "device_ESL_nH"],
+      "device_parameters": {
+        "10n_0201": [0.009, 40, 0.4],
+        "47n_0201": [0.04, 30, 0.4],
+        "100n_0201": [0.08, 25, 0.4],
+        "100n_0402": [0.09, 22, 0.55],
+        "220n_0402": [0.16, 20, 0.55],
+        "470n_0306": [0.38, 16, 0.2],
+        "1u_0306": [0.75, 12, 0.2],
+        "1u_0402": [0.65, 15, 0.55],
+        "2.2u_0402": [1.55, 12, 0.55],
+        "4.7u_0402": [2.8, 9, 0.55],
+        "10u_0805": [7, 5, 0.8],
+        "47u_0805": [30, 4, 0.8],
+        "220u_polyB": [220, 15, 1.5]
+      }
+    },
+    "cases": {
+      "nominal": {
+        "C_scale": 1.0,
+        "L_scale": 1.0,
+        "device_ESR_scale": 1.0,
+        "points": 12001,
+        "peak_Hz": 122393.803901,
+        "peak_mOhm": 2.08296710609,
+        "at_10kHz_mOhm": 1.728403291,
+        "at_30MHz_mOhm": 2.05631540576,
+        "limit_mOhm": 2.5,
+        "margin_mOhm": 0.417032893914,
+        "pass_gate": true,
+        "local_maxima": [
+          {
+            "Hz": 122393.803901,
+            "mOhm": 2.08296710609
+          },
+          {
+            "Hz": 1040662.36291,
+            "mOhm": 1.33618712032
+          },
+          {
+            "Hz": 3261212.86553,
+            "mOhm": 1.13630165874
+          },
+          {
+            "Hz": 16744451.4021,
+            "mOhm": 1.51717735214
+          }
+        ],
+        "maximum_current_residual_A_per_A": 3.82336279569e-14,
+        "minimum_real_Z_mOhm": 0.603115300371,
+        "at_upper_edge": false
+      },
+      "C80_L120": {
+        "C_scale": 0.8,
+        "L_scale": 1.2,
+        "device_ESR_scale": 1.0,
+        "points": 12001,
+        "peak_Hz": 28516714.4434,
+        "peak_mOhm": 2.30053056923,
+        "at_10kHz_mOhm": 1.72977863671,
+        "at_30MHz_mOhm": 2.28601223045,
+        "limit_mOhm": 2.5,
+        "margin_mOhm": 0.199469430773,
+        "pass_gate": true,
+        "local_maxima": [
+          {
+            "Hz": 139959.12334,
+            "mOhm": 2.21824429518
+          },
+          {
+            "Hz": 1167987.90644,
+            "mOhm": 1.43220519961
+          },
+          {
+            "Hz": 3516592.44528,
+            "mOhm": 1.27860506696
+          },
+          {
+            "Hz": 17082983.6989,
+            "mOhm": 1.77499768188
+          },
+          {
+            "Hz": 28516714.4434,
+            "mOhm": 2.30053056923
+          }
+        ],
+        "maximum_current_residual_A_per_A": 3.50055128848e-14,
+        "minimum_real_Z_mOhm": 0.613931446119,
+        "at_upper_edge": false
+      },
+      "C80_L120_ESR200": {
+        "C_scale": 0.8,
+        "L_scale": 1.2,
+        "device_ESR_scale": 2.0,
+        "points": 12001,
+        "peak_Hz": 30000000.0,
+        "peak_mOhm": 2.4292109674,
+        "at_10kHz_mOhm": 1.72722601645,
+        "at_30MHz_mOhm": 2.4292109674,
+        "limit_mOhm": 2.5,
+        "margin_mOhm": 0.0707890326003,
+        "pass_gate": true,
+        "local_maxima": [
+          {
+            "Hz": 141272.572984,
+            "mOhm": 2.29541815818
+          },
+          {
+            "Hz": 1005176.49035,
+            "mOhm": 1.39408192986
+          },
+          {
+            "Hz": 3265567.51511,
+            "mOhm": 1.2678703027
+          }
+        ],
+        "maximum_current_residual_A_per_A": 3.88891141226e-14,
+        "minimum_real_Z_mOhm": 0.822195693825,
+        "at_upper_edge": true
+      }
+    },
+    "published_csv_comparison": {
+      "nominal": {
+        "points": 12001,
+        "published_peak_mOhm": 2.0798906965,
+        "published_peak_Hz": 122393.803901,
+        "difference_of_maxima_mOhm": 0.00307640958608,
+        "rms_error_mOhm": 0.00258932682369,
+        "max_abs_error_mOhm": 0.00375974559967
+      },
+      "C80_L120": {
+        "points": 12001,
+        "published_peak_mOhm": 2.3002833651,
+        "published_peak_Hz": 28516714.4434,
+        "difference_of_maxima_mOhm": 0.000247204127273,
+        "rms_error_mOhm": 0.00265747059769,
+        "max_abs_error_mOhm": 0.00376555611191
+      },
+      "C80_L120_ESR200": {
+        "points": 12001,
+        "published_peak_mOhm": 2.4288824369,
+        "published_peak_Hz": 30000000.0,
+        "difference_of_maxima_mOhm": 0.000328530499671,
+        "rms_error_mOhm": 0.00266909195494,
+        "max_abs_error_mOhm": 0.00375894654685
+      }
+    },
+    "mesh_checks": {
+      "nominal": {
+        "coarse": {
+          "peak_Hz": 122884.750812,
+          "peak_mOhm": 2.07198690662,
+          "points": 1201
+        },
+        "intermediate": {
+          "peak_Hz": 122393.803901,
+          "peak_mOhm": 2.0798138305,
+          "points": 12001
+        },
+        "change_intermediate_to_final_mOhm": 0.00315327558936
+      },
+      "C80_L120": {
+        "coarse": {
+          "peak_Hz": 28631100.8945,
+          "peak_mOhm": 2.27633392692,
+          "points": 1201
+        },
+        "intermediate": {
+          "peak_Hz": 28516714.4434,
+          "peak_mOhm": 2.29609526458,
+          "points": 12001
+        },
+        "change_intermediate_to_final_mOhm": 0.00443530464258
+      },
+      "C80_L120_ESR200": {
+        "coarse": {
+          "peak_Hz": 30000000.0,
+          "peak_mOhm": 2.40491895266,
+          "points": 1201
+        },
+        "intermediate": {
+          "peak_Hz": 30000000.0,
+          "peak_mOhm": 2.4246789984,
+          "points": 12001
+        },
+        "change_intermediate_to_final_mOhm": 0.00453196900144
+      }
+    },
+    "red_team_tests_outside_acceptance": {
+      "remove_C475_to_C492_only": {
+        "setup": "保持 Rev 0.6 铜和 C114，移除新增的 18 条电容支路，重算联合压力。",
+        "peak_Hz": 30000000.0,
+        "peak_mOhm": 2.75471287034,
+        "points": 12001,
+        "rise_mOhm": 0.325501902937,
+        "below_2p50_mOhm": false
+      },
+      "extend_combined_stress_above_30MHz": {
+        "setup": "延长原模型扫频，仅判断上边界趋势。超出限定频带后的结果需要更完整模型或实测验证。",
+        "start_Hz": 30000000.0,
+        "stop_Hz": 40000000.0,
+        "step_Hz": 5000.0,
+        "first_sample_ge_2p50_Hz": 31040000.0,
+        "Z_at_32MHz_mOhm": 2.57253284958,
+        "Z_at_40MHz_mOhm": 3.31687826512
+      },
+      "candidate_polymer": {
+        "refs": ["C448", "C449", "C450", "C451"],
+        "mpn": "2R5TPE220MUB",
+        "source": "https://industrial.panasonic.com/ww/products/pt/poscap/models/2R5TPE220MUB",
+        "published_ESR_at_100kHz_mOhm": 30,
+        "specified_model_ESR_mOhm": 15,
+        "only_polymer_ESR_30_mOhm": {
+          "peak_Hz": 123955.235417,
+          "peak_mOhm": 2.20719110524,
+          "points": 12001
+        },
+        "C80_L120_all_device_ESR_doubled_from_polymer30_base": {
+          "peak_Hz": 30000000.0,
+          "peak_mOhm": 2.42923414633,
+          "points": 12001
+        },
+        "note": "将四颗聚合物的 ESR 假定为常数 30 mΩ 后再试算全器件翻倍，聚合物成为 60 mΩ。单频目录值不能替代全频热态模型。"
+      }
+    }
+  },
+  "production_release": {
+    "verdict": "HOLD",
+    "fabrication_authorized": false,
+    "assembly_authorized": false,
+    "power_up_authorized": false,
+    "BOM_status_counts": {
+      "CANDIDATE_REVIEW": 498,
+      "PCB_FEATURE": 5,
+      "DNP_REDESIGN": 8,
+      "CONCEPT_PLACEHOLDER": 13
+    },
+    "DNP_REDESIGN": ["J2", "J3", "J5", "L1", "L2", "L3", "L4", "U7"],
+    "CONCEPT_PLACEHOLDER": ["U1", "U2", "U3", "U4", "U5", "U6", "U8", "U9", "U10", "U11", "U12", "U13", "U14"],
+    "blocking_findings": [
+      "L1–L4 与 J5 均在暂不装配清单。当前清单无法按模型建立四相核心输出与双入口供电。U1–U5 及 U9–U14 等仍是概念器件，须签核球位、负载分配、稳压器、软启动与反馈。",
+      "核心正线仅余约 0.356 mV。复核实际铜厚、孔壁、VIPPO、温升与不均匀电流，加入地回流、封装、焊点和电源容差，实测最差球附近电压。",
+      "联合压力峰值位于频带上沿，余量约 0.071 mΩ，扩展模型在 31.040 MHz 首次采样到超限。核实去耦替代料、偏压、温度、器件 ESR 和装配寄生。新增两种候选器件为厂商非优选，1 µF 料的温度上限即为 85 °C。需以实测 VRM、封装、互感、回流及芯片模型扩频验证和负载阶跃验证。",
+      "铜隔离无法证明反向关断、均流、限流及掉电安全。实测两路先后上电、拔除、压差和回灌，验证主 3.3 V/辅助电源缺失时的逻辑与复位、Mux 失电状态和 ESD 钳位回路。"
+    ]
+  }
+}

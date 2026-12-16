@@ -1,0 +1,401 @@
+Ball,Net,Bank,Signal_Group,Direction,Diff_Pair,Layer_Fanout,Notes
+A1,DDR5_DQ1,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A2,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+A3,DDR5_DQ0,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A4,DDR5_DQ9,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A5,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+A6,DDR5_DQ8,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A7,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+A8,DDR5_CA0,DDR5 x32,DDR5_CA,output,-,In3.Cu,F.Cu via-in-pad / concept pinout
+A9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+A10,DDR5_CA1,DDR5 x32,DDR5_CA,output,-,In3.Cu,F.Cu via-in-pad / concept pinout
+A11,DDR5_CA2,DDR5 x32,DDR5_CA,output,-,In3.Cu,F.Cu via-in-pad / concept pinout
+A12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+A13,DDR5_CA3,DDR5 x32,DDR5_CA,output,-,In3.Cu,F.Cu via-in-pad / concept pinout
+A14,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+A15,DDR5_DQ17,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A16,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+A17,DDR5_DQ16,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A18,DDR5_DQ25,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+A19,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+A20,DDR5_DQ24,DDR5 x32,DDR5_DQ,bidirectional,-,F.Cu,Surface escape / concept pinout
+B1,DDR5_DQ3,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B2,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+B3,DDR5_DQ2,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B4,DDR5_DQ11,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B5,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+B6,DDR5_DQ10,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B7,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+B8,DDR5_CA4,DDR5 x32,DDR5_CA,output,-,In13.Cu,F.Cu via-in-pad / concept pinout
+B9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+B10,DDR5_CA5,DDR5 x32,DDR5_CA,output,-,In13.Cu,F.Cu via-in-pad / concept pinout
+B11,DDR5_CA6,DDR5 x32,DDR5_CA,output,-,In13.Cu,F.Cu via-in-pad / concept pinout
+B12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+B13,DDR5_CA7,DDR5 x32,DDR5_CA,output,-,In13.Cu,F.Cu via-in-pad / concept pinout
+B14,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+B15,DDR5_DQ19,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B16,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+B17,DDR5_DQ18,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B18,DDR5_DQ27,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+B19,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+B20,DDR5_DQ26,DDR5 x32,DDR5_DQ,bidirectional,-,In2.Cu,F.Cu via-in-pad / concept pinout
+C1,DDR5_DQ5,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C2,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+C3,DDR5_DQ4,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C4,DDR5_DQ13,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C5,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+C6,DDR5_DQ12,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C7,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+C8,DDR5_CA8,DDR5 x32,DDR5_CA,output,-,In6.Cu,F.Cu via-in-pad / concept pinout
+C9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+C10,DDR5_CA9,DDR5 x32,DDR5_CA,output,-,In6.Cu,F.Cu via-in-pad / concept pinout
+C11,DDR5_CA10,DDR5 x32,DDR5_CA,output,-,In6.Cu,F.Cu via-in-pad / concept pinout
+C12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+C13,DDR5_CA11,DDR5 x32,DDR5_CA,output,-,In6.Cu,F.Cu via-in-pad / concept pinout
+C14,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+C15,DDR5_DQ21,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C16,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+C17,DDR5_DQ20,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C18,DDR5_DQ29,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+C19,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+C20,DDR5_DQ28,DDR5 x32,DDR5_DQ,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+D1,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D2,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+D3,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D4,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D5,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+D6,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D7,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D8,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+D10,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D11,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+D13,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D14,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D15,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D16,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+D17,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D18,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+D19,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+D20,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+E1,DDR5_DQ7,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E2,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+E3,DDR5_DQ6,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E4,DDR5_DQ15,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E5,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+E6,DDR5_DQ14,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E7,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+E8,DDR5_CA12,DDR5 x32,DDR5_CA,output,-,In17.Cu,F.Cu via-in-pad / concept pinout
+E9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+E10,DDR5_CA13,DDR5 x32,DDR5_CA,output,-,In17.Cu,F.Cu via-in-pad / concept pinout
+E11,DDR5_CS_N,DDR5 x32,DDR5 control,output,-,In17.Cu,F.Cu via-in-pad / concept pinout
+E12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+E13,DDR5_RESET_N,DDR5 x32,DDR5 control,output,-,In17.Cu,F.Cu via-in-pad / concept pinout
+E14,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+E15,DDR5_DQ23,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E16,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+E17,DDR5_DQ22,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E18,DDR5_DQ31,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+E19,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+E20,DDR5_DQ30,DDR5 x32,DDR5_DQ,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+F1,DDR5_DQS0_N,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS0,In16.Cu,F.Cu via-in-pad / concept pinout / N
+F2,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+F3,DDR5_DQS0_P,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS0,In16.Cu,F.Cu via-in-pad / concept pinout / P
+F4,DDR5_DQS1_N,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS1,In16.Cu,F.Cu via-in-pad / concept pinout / N
+F5,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+F6,DDR5_DQS1_P,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS1,In16.Cu,F.Cu via-in-pad / concept pinout / P
+F7,GND,2 x QSFP28,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+F8,DDR5_CK_P,DDR5 x32,DDR5_CK,output,DDR5_CK,B.Cu,F.Cu via-in-pad / concept pinout / P
+F9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+F10,DDR5_CK_N,DDR5 x32,DDR5_CK,output,DDR5_CK,B.Cu,F.Cu via-in-pad / concept pinout / N
+F11,DDR5_ALERT_N,DDR5 x32,DDR5 control,input,-,B.Cu,F.Cu via-in-pad / concept pinout
+F12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+F13,DDR5_ODT,DDR5 x32,DDR5 control,output,-,B.Cu,F.Cu via-in-pad / concept pinout
+F14,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+F15,DDR5_DQS2_N,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS2,In16.Cu,F.Cu via-in-pad / concept pinout / N
+F16,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+F17,DDR5_DQS2_P,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS2,In16.Cu,F.Cu via-in-pad / concept pinout / P
+F18,DDR5_DQS3_N,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS3,In16.Cu,F.Cu via-in-pad / concept pinout / N
+F19,GND,2 x QSFP28,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+F20,DDR5_DQS3_P,DDR5 x32,DDR5_DQS,bidirectional,DDR5_DQS3,In16.Cu,F.Cu via-in-pad / concept pinout / P
+G1,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G2,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G3,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G4,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G5,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G6,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G7,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G8,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G9,VDDQ_DDR5_1V1,Clocks and control,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G10,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G11,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G12,VDDQ_DDR5_1V1,Clocks and control,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G13,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G14,VDDQ_DDR5_1V1,Clocks and control,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G15,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G16,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G17,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G18,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G19,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+G20,VDDQ_DDR5_1V1,2 x QSFP28,DDR5 supply,power_in,-,In9.Cu,F.Cu via-in-pad / concept pinout
+H1,QSFP_SCL,2 x QSFP28,QSFP management,bidirectional,-,In17.Cu,F.Cu via-in-pad / concept pinout / Rev 0.6 U17.1 upstream SCL
+H2,QSFP1_TX3_N,2 x QSFP28,QSFP1_TX,output,QSFP1_TX3,In5.Cu,F.Cu via-in-pad / concept pinout / N
+H3,QSFP1_TX2_N,2 x QSFP28,QSFP1_TX,output,QSFP1_TX2,In3.Cu,F.Cu via-in-pad / concept pinout / N
+H4,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H5,QSFP1_TX4_N,2 x QSFP28,QSFP1_TX,output,QSFP1_TX4,In14.Cu,F.Cu via-in-pad / concept pinout / N
+H6,QSFP1_RX3_P,2 x QSFP28,QSFP1_RX,input,QSFP1_RX3,In6.Cu,F.Cu via-in-pad / concept pinout / P
+H7,QSFP1_RX1_P,2 x QSFP28,QSFP1_RX,input,QSFP1_RX1,In2.Cu,F.Cu via-in-pad / concept pinout / P
+H8,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H9,QSFP1_RX4_P,2 x QSFP28,QSFP1_RX,input,QSFP1_RX4,In17.Cu,F.Cu via-in-pad / concept pinout / P
+H10,QSFP1_RX2_P,2 x QSFP28,QSFP1_RX,input,QSFP1_RX2,In16.Cu,F.Cu via-in-pad / concept pinout / P
+H11,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H12,QSFP1_TX1_N,2 x QSFP28,QSFP1_TX,output,QSFP1_TX1,In13.Cu,F.Cu via-in-pad / concept pinout / N
+H13,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H14,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H15,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H16,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+H17,QSPI_CS_N,Clocks and control,QSPI,output,-,In16.Cu,F.Cu via-in-pad / concept pinout
+H18,QSPI_CLK,Clocks and control,QSPI,output,-,In5.Cu,F.Cu via-in-pad / concept pinout
+H19,QSPI_DQ3,Clocks and control,QSPI,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+H20,REF156M25_P,Clocks and control,Reference clock,input,REF156M25,In2.Cu,F.Cu via-in-pad / concept pinout / P
+J1,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J2,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J3,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J4,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J5,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J6,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J7,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J8,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J10,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J11,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J13,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+J14,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J15,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J16,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J17,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J18,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J19,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+J20,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+K1,QSFP_SDA,2 x QSFP28,QSFP management,bidirectional,-,B.Cu,F.Cu via-in-pad / concept pinout / Rev 0.6 U17.2 upstream SDA
+K2,QSFP1_TX3_P,2 x QSFP28,QSFP1_TX,output,QSFP1_TX3,In5.Cu,F.Cu via-in-pad / concept pinout / P
+K3,QSFP1_TX2_P,2 x QSFP28,QSFP1_TX,output,QSFP1_TX2,In3.Cu,F.Cu via-in-pad / concept pinout / P
+K4,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+K5,QSFP1_TX4_P,2 x QSFP28,QSFP1_TX,output,QSFP1_TX4,In14.Cu,F.Cu via-in-pad / concept pinout / P
+K6,QSFP1_RX3_N,2 x QSFP28,QSFP1_RX,input,QSFP1_RX3,In6.Cu,F.Cu via-in-pad / concept pinout / N
+K7,QSFP1_RX1_N,2 x QSFP28,QSFP1_RX,input,QSFP1_RX1,In2.Cu,F.Cu via-in-pad / concept pinout / N
+K8,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+K9,QSFP1_RX4_N,2 x QSFP28,QSFP1_RX,input,QSFP1_RX4,In17.Cu,F.Cu via-in-pad / concept pinout / N
+K10,QSFP1_RX2_N,2 x QSFP28,QSFP1_RX,input,QSFP1_RX2,In16.Cu,F.Cu via-in-pad / concept pinout / N
+K11,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+K12,QSFP1_TX1_P,2 x QSFP28,QSFP1_TX,output,QSFP1_TX1,In13.Cu,F.Cu via-in-pad / concept pinout / P
+K13,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+K14,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+K15,LED_NET,Clocks and control,Status LED,output,-,In17.Cu,F.Cu via-in-pad / concept pinout
+K16,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+K17,QSPI_DQ0,Clocks and control,QSPI,bidirectional,-,In16.Cu,F.Cu via-in-pad / concept pinout
+K18,QSPI_DQ1,Clocks and control,QSPI,bidirectional,-,In5.Cu,F.Cu via-in-pad / concept pinout
+K19,QSPI_DQ2,Clocks and control,QSPI,bidirectional,-,In14.Cu,F.Cu via-in-pad / concept pinout
+K20,REF156M25_N,Clocks and control,Reference clock,input,REF156M25,In2.Cu,F.Cu via-in-pad / concept pinout / N
+L1,QSFP_INTR,2 x QSFP28,QSFP management,input,-,B.Cu,F.Cu via-in-pad / concept pinout
+L2,QSFP2_TX3_N,2 x QSFP28,QSFP2_TX,output,QSFP2_TX3,In13.Cu,F.Cu via-in-pad / concept pinout / N
+L3,QSFP2_TX2_N,2 x QSFP28,QSFP2_TX,output,QSFP2_TX2,In2.Cu,F.Cu via-in-pad / concept pinout / N
+L4,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+L5,QSFP2_TX4_N,2 x QSFP28,QSFP2_TX,output,QSFP2_TX4,In6.Cu,F.Cu via-in-pad / concept pinout / N
+L6,QSFP2_RX3_P,2 x QSFP28,QSFP2_RX,input,QSFP2_RX3,In14.Cu,F.Cu via-in-pad / concept pinout / P
+L7,QSFP2_RX1_P,2 x QSFP28,QSFP2_RX,input,QSFP2_RX1,In3.Cu,F.Cu via-in-pad / concept pinout / P
+L8,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+L9,QSFP2_RX4_P,2 x QSFP28,QSFP2_RX,input,QSFP2_RX4,In17.Cu,F.Cu via-in-pad / concept pinout / P
+L10,QSFP2_RX2_P,2 x QSFP28,QSFP2_RX,input,QSFP2_RX2,In5.Cu,F.Cu via-in-pad / concept pinout / P
+L11,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+L12,QSFP2_TX1_N,2 x QSFP28,QSFP2_TX,output,QSFP2_TX1,In16.Cu,F.Cu via-in-pad / concept pinout / N
+L13,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+L14,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+L15,PCIE_PERST_N,PCIe Gen5 x16,PCIe sideband,input,-,In17.Cu,F.Cu via-in-pad / concept pinout / Rev 0.6 local reset from U22.4
+L16,SMB_SCL,Clocks and control,SMBus,bidirectional,-,In6.Cu,F.Cu via-in-pad / concept pinout
+L17,LED_RUN,Clocks and control,Status LED,output,-,In5.Cu,F.Cu via-in-pad / concept pinout
+L18,JTAG_TDI,Clocks and control,JTAG,input,-,In14.Cu,F.Cu via-in-pad / concept pinout
+L19,JTAG_TMS,Clocks and control,JTAG,input,-,In13.Cu,F.Cu via-in-pad / concept pinout
+L20,REF125M_P,Clocks and control,Reference clock,input,REF125M,In3.Cu,F.Cu via-in-pad / concept pinout / P
+M1,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M2,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M3,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M4,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M5,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M6,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M7,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M8,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M9,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M10,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M11,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M12,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M13,GND,Clocks and control,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+M14,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M15,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M16,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M17,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M18,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M19,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+M20,GND,Clocks and control,Ground,power_in,-,F.Cu,Surface escape / concept pinout
+N1,PCIE_PWRBRK_N,PCIe Gen5 x16,PCIe sideband,input,-,In13.Cu,F.Cu via-in-pad / concept pinout
+N2,QSFP2_TX3_P,2 x QSFP28,QSFP2_TX,output,QSFP2_TX3,In13.Cu,F.Cu via-in-pad / concept pinout / P
+N3,QSFP2_TX2_P,2 x QSFP28,QSFP2_TX,output,QSFP2_TX2,In2.Cu,F.Cu via-in-pad / concept pinout / P
+N4,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+N5,QSFP2_TX4_P,2 x QSFP28,QSFP2_TX,output,QSFP2_TX4,In6.Cu,F.Cu via-in-pad / concept pinout / P
+N6,QSFP2_RX3_N,2 x QSFP28,QSFP2_RX,input,QSFP2_RX3,In14.Cu,F.Cu via-in-pad / concept pinout / N
+N7,QSFP2_RX1_N,2 x QSFP28,QSFP2_RX,input,QSFP2_RX1,In3.Cu,F.Cu via-in-pad / concept pinout / N
+N8,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+N9,QSFP2_RX4_N,2 x QSFP28,QSFP2_RX,input,QSFP2_RX4,In17.Cu,F.Cu via-in-pad / concept pinout / N
+N10,QSFP2_RX2_N,2 x QSFP28,QSFP2_RX,input,QSFP2_RX2,In5.Cu,F.Cu via-in-pad / concept pinout / N
+N11,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+N12,QSFP2_TX1_P,2 x QSFP28,QSFP2_TX,output,QSFP2_TX1,In16.Cu,F.Cu via-in-pad / concept pinout / P
+N13,VCCINT_0V85,Clocks and control,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+N14,PCIE_CLKREQ_N,PCIe Gen5 x16,PCIe sideband,bidirectional,-,In16.Cu,F.Cu via-in-pad / concept pinout
+N15,PCIE_WAKE_N,PCIe Gen5 x16,PCIe sideband,bidirectional,-,In17.Cu,F.Cu via-in-pad / concept pinout
+N16,SMB_SDA,Clocks and control,SMBus,bidirectional,-,In6.Cu,F.Cu via-in-pad / concept pinout
+N17,VCORE_PGOOD,Clocks and control,Regulator status,input,-,In5.Cu,F.Cu via-in-pad / concept pinout / Rev 0.6 U10.4 open-drain to U21.2
+N18,JTAG_TDO,Clocks and control,JTAG,output,-,In14.Cu,F.Cu via-in-pad / concept pinout
+N19,JTAG_TCK,Clocks and control,JTAG,input,-,In13.Cu,F.Cu via-in-pad / concept pinout
+N20,REF125M_N,Clocks and control,Reference clock,input,REF125M,In3.Cu,F.Cu via-in-pad / concept pinout / N
+P1,PCIE_RX02_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX02,In13.Cu,F.Cu via-in-pad / concept pinout / P
+P2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+P3,PCIE_RX02_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX02,In13.Cu,F.Cu via-in-pad / concept pinout / N
+P4,PCIE_RX05_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX05,In13.Cu,F.Cu via-in-pad / concept pinout / P
+P5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+P6,PCIE_RX05_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX05,In13.Cu,F.Cu via-in-pad / concept pinout / N
+P7,PCIE_RX08_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX08,In13.Cu,F.Cu via-in-pad / concept pinout / P
+P8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+P9,PCIE_RX08_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX08,In13.Cu,F.Cu via-in-pad / concept pinout / N
+P10,PCIE_RX11_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX11,In13.Cu,F.Cu via-in-pad / concept pinout / P
+P11,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+P12,PCIE_RX11_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX11,In13.Cu,F.Cu via-in-pad / concept pinout / N
+P13,PCIE_RX14_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX14,In13.Cu,F.Cu via-in-pad / concept pinout / P
+P14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+P15,PCIE_RX14_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX14,In13.Cu,F.Cu via-in-pad / concept pinout / N
+P16,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+P17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+P18,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+P19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+P20,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R1,PCIE_TX01_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX01,In3.Cu,F.Cu via-in-pad / concept pinout / P
+R2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R3,PCIE_TX01_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX01,In3.Cu,F.Cu via-in-pad / concept pinout / N
+R4,PCIE_TX04_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX04,In3.Cu,F.Cu via-in-pad / concept pinout / P
+R5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R6,PCIE_TX04_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX04,In3.Cu,F.Cu via-in-pad / concept pinout / N
+R7,PCIE_TX07_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX07,In3.Cu,F.Cu via-in-pad / concept pinout / P
+R8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R9,PCIE_TX07_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX07,In3.Cu,F.Cu via-in-pad / concept pinout / N
+R10,PCIE_TX10_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX10,In3.Cu,F.Cu via-in-pad / concept pinout / P
+R11,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R12,PCIE_TX10_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX10,In3.Cu,F.Cu via-in-pad / concept pinout / N
+R13,PCIE_TX13_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX13,In3.Cu,F.Cu via-in-pad / concept pinout / P
+R14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R15,PCIE_TX13_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX13,In3.Cu,F.Cu via-in-pad / concept pinout / N
+R16,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+R17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+R18,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+R19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+R20,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T1,PCIE_RX01_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX01,In16.Cu,F.Cu via-in-pad / concept pinout / P
+T2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T3,PCIE_RX01_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX01,In16.Cu,F.Cu via-in-pad / concept pinout / N
+T4,PCIE_RX04_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX04,In16.Cu,F.Cu via-in-pad / concept pinout / P
+T5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T6,PCIE_RX04_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX04,In16.Cu,F.Cu via-in-pad / concept pinout / N
+T7,PCIE_RX07_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX07,In16.Cu,F.Cu via-in-pad / concept pinout / P
+T8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T9,PCIE_RX07_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX07,In16.Cu,F.Cu via-in-pad / concept pinout / N
+T10,PCIE_RX10_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX10,In16.Cu,F.Cu via-in-pad / concept pinout / P
+T11,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T12,PCIE_RX10_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX10,In16.Cu,F.Cu via-in-pad / concept pinout / N
+T13,PCIE_RX13_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX13,In16.Cu,F.Cu via-in-pad / concept pinout / P
+T14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T15,PCIE_RX13_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX13,In16.Cu,F.Cu via-in-pad / concept pinout / N
+T16,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+T17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+T18,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+T19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+T20,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U1,GND,PCIe Gen5 x16,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U3,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U4,GND,PCIe Gen5 x16,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U6,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U7,GND,PCIe Gen5 x16,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U9,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U10,GND,PCIe Gen5 x16,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U11,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U12,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U13,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U15,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U16,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U18,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+U19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+U20,VCCINT_0V85,2 x QSFP28,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V1,PCIE_TX00_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX00,In5.Cu,F.Cu via-in-pad / concept pinout / P
+V2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V3,PCIE_TX00_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX00,In5.Cu,F.Cu via-in-pad / concept pinout / N
+V4,PCIE_TX03_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX03,In5.Cu,F.Cu via-in-pad / concept pinout / P
+V5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V6,PCIE_TX03_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX03,In5.Cu,F.Cu via-in-pad / concept pinout / N
+V7,PCIE_TX06_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX06,In5.Cu,F.Cu via-in-pad / concept pinout / P
+V8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V9,PCIE_TX06_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX06,In5.Cu,F.Cu via-in-pad / concept pinout / N
+V10,PCIE_TX09_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX09,In6.Cu,F.Cu via-in-pad / concept pinout / P
+V11,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V12,PCIE_TX09_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX09,In6.Cu,F.Cu via-in-pad / concept pinout / N
+V13,PCIE_TX12_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX12,In6.Cu,F.Cu via-in-pad / concept pinout / P
+V14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V15,PCIE_TX12_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX12,In6.Cu,F.Cu via-in-pad / concept pinout / N
+V16,PCIE_TX15_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX15,In6.Cu,F.Cu via-in-pad / concept pinout / P
+V17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+V18,PCIE_TX15_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX15,In6.Cu,F.Cu via-in-pad / concept pinout / N
+V19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+V20,VCCINT_0V85,2 x QSFP28,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W1,PCIE_REFCLK_100M_P,PCIe Gen5 x16,Reference clock,input,PCIE_REFCLK_100M,B.Cu,F.Cu via-in-pad / concept pinout / P
+W2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W3,PCIE_REFCLK_100M_N,PCIe Gen5 x16,Reference clock,input,PCIE_REFCLK_100M,B.Cu,F.Cu via-in-pad / concept pinout / N
+W4,PCIE_TX02_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX02,B.Cu,F.Cu via-in-pad / concept pinout / P
+W5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W6,PCIE_TX02_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX02,B.Cu,F.Cu via-in-pad / concept pinout / N
+W7,PCIE_TX05_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX05,B.Cu,F.Cu via-in-pad / concept pinout / P
+W8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W9,PCIE_TX05_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX05,B.Cu,F.Cu via-in-pad / concept pinout / N
+W10,PCIE_TX08_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX08,B.Cu,F.Cu via-in-pad / concept pinout / P
+W11,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W12,PCIE_TX08_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX08,B.Cu,F.Cu via-in-pad / concept pinout / N
+W13,PCIE_TX11_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX11,B.Cu,F.Cu via-in-pad / concept pinout / P
+W14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W15,PCIE_TX11_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX11,B.Cu,F.Cu via-in-pad / concept pinout / N
+W16,PCIE_TX14_P,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX14,B.Cu,F.Cu via-in-pad / concept pinout / P
+W17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+W18,PCIE_TX14_N,PCIe Gen5 x16,PCIE_TX,output,PCIE_TX14,B.Cu,F.Cu via-in-pad / concept pinout / N
+W19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+W20,VCCINT_0V85,2 x QSFP28,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout
+Y1,PCIE_RX00_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX00,F.Cu,Surface escape / concept pinout / P
+Y2,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,F.Cu,Surface escape / concept pinout
+Y3,PCIE_RX00_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX00,F.Cu,Surface escape / concept pinout / N
+Y4,PCIE_RX03_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX03,F.Cu,Surface escape / concept pinout / P
+Y5,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,F.Cu,Surface escape / concept pinout
+Y6,PCIE_RX03_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX03,F.Cu,Surface escape / concept pinout / N
+Y7,PCIE_RX06_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX06,F.Cu,Surface escape / concept pinout / P
+Y8,VCCINT_0V85,PCIe Gen5 x16,Core supply,power_in,-,F.Cu,Surface escape / concept pinout
+Y9,PCIE_RX06_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX06,F.Cu,Surface escape / concept pinout / N
+Y10,PCIE_RX09_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX09,F.Cu,Surface escape / concept pinout / P
+Y11,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,F.Cu,Surface escape / concept pinout
+Y12,PCIE_RX09_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX09,F.Cu,Surface escape / concept pinout / N
+Y13,PCIE_RX12_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX12,F.Cu,Surface escape / concept pinout / P
+Y14,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,F.Cu,Surface escape / concept pinout
+Y15,PCIE_RX12_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX12,F.Cu,Surface escape / concept pinout / N
+Y16,PCIE_RX15_P,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX15,F.Cu,Surface escape / concept pinout / P
+Y17,VCCINT_0V85,DDR5 x32,Core supply,power_in,-,F.Cu,Surface escape / concept pinout
+Y18,PCIE_RX15_N,PCIe Gen5 x16,PCIE_RX,input,PCIE_RX15,F.Cu,Surface escape / concept pinout / N
+Y19,GND,DDR5 x32,Ground,power_in,-,In1.Cu|In4.Cu|In7.Cu|In12.Cu|In15.Cu|In18.Cu,F.Cu via-in-pad / concept pinout
+Y20,VCCINT_0V85,2 x QSFP28,Core supply,power_in,-,In8.Cu|In11.Cu,F.Cu via-in-pad / concept pinout

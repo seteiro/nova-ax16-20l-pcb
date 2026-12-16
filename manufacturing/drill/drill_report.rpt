@@ -1,0 +1,44 @@
+Drill report for pcie_accel_20l.kicad_pcb
+Created on 2026-12-14T17:41:52
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  In3.Cu                    in3
+    L5 :  In4.Cu                    in4
+    L6 :  In5.Cu                    in5
+    L7 :  In6.Cu                    in6
+    L8 :  In7.Cu                    in7
+    L9 :  In8.Cu                    in8
+    L10:  In9.Cu                    in9
+    L11:  In10.Cu                   in10
+    L12:  In11.Cu                   in11
+    L13:  In12.Cu                   in12
+    L14:  In13.Cu                   in13
+    L15:  In14.Cu                   in14
+    L16:  In15.Cu                   in15
+    L17:  In16.Cu                   in16
+    L18:  In17.Cu                   in17
+    L19:  In18.Cu                   in18
+    L20:  B.Cu                      back
+
+
+Drill file 'pcie_accel_20l-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (1990 holes))
+    T2  0.560mm  0.0220"  (10 holes))
+    T3  1.000mm  0.0394"  (20 holes))
+    T4  1.550mm  0.0610"  (8 holes))
+
+    Total plated holes count 2028
+
+
+Drill file 'pcie_accel_20l-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  3.180mm  0.1252"  (4 holes))
+
+    Total unplated holes count 4

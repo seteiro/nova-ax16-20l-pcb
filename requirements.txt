@@ -1,0 +1,8 @@
+# Versions used for the published Rev 0.1 studies (Python 3.9)
+matplotlib==3.9.4
+numpy==2.0.2
+pillow==11.3.0
+pytest==8.4.2
+scikit-rf==1.9.0
+scipy==1.13.1
+shapely==2.0.7

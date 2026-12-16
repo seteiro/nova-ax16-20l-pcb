@@ -1,0 +1,1249 @@
+{
+  "board": "pcie_accel_20l_rev06.kicad_pcb",
+  "board_sha256": "c4d12155c0fea09c8331923563179463b254e6e4d38de32a03b1f8cdc459c93a",
+  "bom": "bom/bom_global_mpn.csv",
+  "bom_sha256": "393d8870d7cd4a436957d8833a2aab63410c4e58b7caa2ffc4575f5aabe83cb6",
+  "catalog_review_date": "2026-12-16",
+  "release": "FAB_HOLD",
+  "catalog_basis": "2026-12-15 base tiers plus eight new MPNs reviewed on 2026-12-16. Reference pricing even where stock was zero. Confirm inventory separately.",
+  "production_ready": false,
+  "placements": 524,
+  "csv_rows": 74,
+  "status_placements": {
+    "CANDIDATE_REVIEW": 498,
+    "CONCEPT_PLACEHOLDER": 13,
+    "DNP_REDESIGN": 8,
+    "PCB_FEATURE": 5
+  },
+  "generic_placements": 506,
+  "generic_csv_rows": 65,
+  "scope": "Each PCB reference occurs once. Generic coverage includes redesign candidates and unknowns, excludes integral PCB features and fictional pin maps. Percent by placement, not SKU. No discrete LDO or EEPROM added by assumption.",
+  "generic_mpn_coverage": {
+    "placements": 506,
+    "percent": 100.0,
+    "csv_rows": 65,
+    "unique_mpns": 44,
+    "missing_designators": []
+  },
+  "second_source_coverage": {
+    "placements": 506,
+    "percent": 100.0,
+    "csv_rows": 65,
+    "unique_mpns": 44,
+    "missing_designators": []
+  },
+  "distributors": {
+    "DigiKey": {
+      "placements": 506,
+      "percent": 100.0,
+      "csv_rows": 65,
+      "unique_mpns": 44,
+      "missing_designators": [],
+      "unique_pns": 44
+    },
+    "Mouser": {
+      "placements": 506,
+      "percent": 100.0,
+      "csv_rows": 65,
+      "unique_mpns": 44,
+      "missing_designators": [],
+      "unique_pns": 44
+    },
+    "LCSC": {
+      "placements": 506,
+      "percent": 100.0,
+      "csv_rows": 65,
+      "unique_mpns": 44,
+      "missing_designators": [],
+      "unique_pns": 44
+    }
+  },
+  "all_three": {
+    "placements": 506,
+    "percent": 100.0,
+    "csv_rows": 65,
+    "unique_mpns": 44,
+    "missing_designators": []
+  },
+  "qualified_substitutes": 0,
+  "review_rules": [
+    "No approved substitutes. Requalify pinout, fit, voltage, bias, thermal limits and stock.",
+    "Codes can include listed packaging aliases. Blank means no verified primary match.",
+    "All-three coverage concerns primary CSV rows, not additional host sockets in combined_footprints.",
+    "DNP_REDESIGN rows are functional comparisons only. Do not place them on the current PCB.",
+    "In a distributor import map Quantity, Designator, Manufacturer, MPN and the chosen SKU. Vendor-specific or KitSpace exports may require column mapping. Keep CAD variants apart.",
+    "All eight DNI placements still carry IPC populate=true. Seven have a total of 92 front paste openings. Reconcile schematic, IPC, stencil and assembly variant before release.",
+    "C448-C451: PCB model ESR 15 mOhm differs from candidate 30 and alternate 35 mOhm. Hold for PDN review before ordering."
+  ],
+  "combined_footprints": {
+    "qsfp_host": {
+      "paired_with": [
+        "J2",
+        "J3"
+      ],
+      "quantity": 2,
+      "status": "DNP_REDESIGN",
+      "reason": "The PCB merges cage and socket in one footprint. CSV codes denote the cage. Add one 38-contact receptacle per port after matching drawings.",
+      "Manufacturer": "Pulse Electronics",
+      "MPN": "QSF28-C100S-3L",
+      "DigiKey_PN": "553-QSF28-C100S-3LCT-ND",
+      "Mouser_PN": "673-QSF28-C100S-3L",
+      "LCSC_PN": null,
+      "source": "https://www.digikey.com/en/products/detail/pulse-electronics/QSF28-C100S-3L/29796953",
+      "Alternate_Manufacturer": "CND-tek",
+      "Alternate_MPN": "QSFP28 38PIN 49091-01M311",
+      "alternate_lcsc": "C50159077",
+      "alternate_cage_lcsc": "C50159078",
+      "amphenol_drawing": "https://www.amphenol-cs.com/product/u95t1111001.html"
+    }
+  },
+  "reference_cost": {
+    "boards": 1,
+    "budget_cny_per_usd": 7.2,
+    "basis": "Static catalog observations, not quotations. Aggregate identical primary MPNs. Domestic LCSC and overseas DigiKey except Mouser Y1. Use the first captured quantity break as a floor, then the applicable USD tier. Round C3702980 up to multiples of five. Ignore other order multiples, availability, tax, freight, assembly, tooling, PCB, optics and attrition.",
+    "scope": "CANDIDATE_REVIEW only. No budget for PCB features, concepts, unmapped or DNP redesign references. These subtotals cannot price a working accelerator.",
+    "comparable_small_lot": {
+      "mpns": 38,
+      "placements": 469,
+      "domestic": {
+        "USD": 43.8438,
+        "CNY": 315.68
+      },
+      "overseas": {
+        "USD": 67.2224,
+        "CNY": 484.0
+      }
+    },
+    "reel_only_omitted_from_small_lot": [
+      "2R5TPE220MUB",
+      "MSRLJ165SB5105MTNA01"
+    ],
+    "cut_tape_scenario": {
+      "basis": "Domestic originals vs overseas cut-tape substitutions. Pending engineering review.",
+      "comparison": {
+        "mpns": 40,
+        "placements": 498,
+        "domestic": {
+          "USD": 50.7525,
+          "CNY": 365.42
+        },
+        "overseas": {
+          "USD": 76.5224,
+          "CNY": 550.96
+        }
+      },
+      "overseas_substitutions": {
+        "2R5TPE220MUB": {
+          "replacement_mpn": "T520B227M2R5ATE035",
+          "DigiKey_PN": "399-3469-1-ND",
+          "source": "https://www.digikey.com/en/products/detail/kemet/T520B227M2R5ATE035/754720",
+          "review": "35 vs 30 mOhm. Recheck ESR and height.",
+          "qty_at_least": 1,
+          "modeled_qty": 4,
+          "unit_usd": "1.15",
+          "extended_usd": "4.60"
+        },
+        "MSRLJ165SB5105MTNA01": {
+          "replacement_mpn": "MSRLJ165SC7105MTNA01",
+          "DigiKey_PN": "587-MSRLJ165SC7105MTNA01CT-ND",
+          "source": "https://www.digikey.com/en/products/detail/taiyo-yuden/MSRLJ165SC7105MTNA01/16668767",
+          "review": "Same maker, X7S vs X5R. Recheck ESL, DC bias and lead time.",
+          "qty_at_least": 10,
+          "modeled_qty": 25,
+          "unit_usd": "0.188",
+          "extended_usd": "4.700"
+        }
+      }
+    },
+    "including_reel_purchase_floors": {
+      "mpns": 40,
+      "placements": 498,
+      "domestic": {
+        "USD": 50.7525,
+        "CNY": 365.42
+      },
+      "overseas": {
+        "USD": 3923.2624,
+        "CNY": 28247.49
+      }
+    },
+    "by_mpn": {
+      "2R5TPE220MUB": {
+        "required": 4,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 4,
+          "unit_usd": "0.7378",
+          "extended_usd": "2.9512"
+        },
+        "overseas": {
+          "qty_at_least": 2000,
+          "modeled_qty": 2000,
+          "unit_usd": "0.57304",
+          "extended_usd": "1146.08000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "ABM8AIG-25.000MHZ-8-T": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "1.2597",
+          "extended_usd": "1.2597"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.87",
+          "extended_usd": "0.87"
+        },
+        "overseas_source": "Mouser"
+      },
+      "CL03A104KQ3NNNC": {
+        "required": 13,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0037",
+          "extended_usd": "0.3700"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 13,
+          "unit_usd": "0.01900",
+          "extended_usd": "0.24700"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL05A105KA5NQNC": {
+        "required": 38,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0047",
+          "extended_usd": "0.4700"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 38,
+          "unit_usd": "0.10900",
+          "extended_usd": "4.14200"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL05A224KP5NNNC": {
+        "required": 4,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 50,
+          "unit_usd": "0.0123",
+          "extended_usd": "0.6150"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 4,
+          "unit_usd": "0.11000",
+          "extended_usd": "0.44000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL05A225MQ5NNNC": {
+        "required": 6,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 50,
+          "unit_usd": "0.0123",
+          "extended_usd": "0.6150"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 6,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.60000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL05A475MP5NRNC": {
+        "required": 6,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 50,
+          "unit_usd": "0.0064",
+          "extended_usd": "0.3200"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 6,
+          "unit_usd": "0.11000",
+          "extended_usd": "0.66000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL05B104KO5NNNC": {
+        "required": 89,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0021",
+          "extended_usd": "0.2100"
+        },
+        "overseas": {
+          "qty_at_least": 50,
+          "modeled_qty": 89,
+          "unit_usd": "0.01360",
+          "extended_usd": "1.21040"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL05C100JB5NNNC": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 50,
+          "unit_usd": "0.0050",
+          "extended_usd": "0.2500"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.20000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL10A106KP8NNNC": {
+        "required": 6,
+        "domestic": {
+          "qty_at_least": 20,
+          "modeled_qty": 20,
+          "unit_usd": "0.0100",
+          "extended_usd": "0.2000"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 6,
+          "unit_usd": "0.21000",
+          "extended_usd": "1.26000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL10B104KB8NNNC": {
+        "required": 6,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0056",
+          "extended_usd": "0.5600"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 6,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.60000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL21A106KAYNNNE": {
+        "required": 40,
+        "domestic": {
+          "qty_at_least": 20,
+          "modeled_qty": 40,
+          "unit_usd": "0.0223",
+          "extended_usd": "0.8920"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 40,
+          "unit_usd": "0.12200",
+          "extended_usd": "4.88000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL21A476MQYNNNE": {
+        "required": 40,
+        "domestic": {
+          "qty_at_least": 10,
+          "modeled_qty": 40,
+          "unit_usd": "0.0379",
+          "extended_usd": "1.5160"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 40,
+          "unit_usd": "0.21600",
+          "extended_usd": "8.64000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CL21B105KBFNNNE": {
+        "required": 60,
+        "domestic": {
+          "qty_at_least": 10,
+          "modeled_qty": 60,
+          "unit_usd": "0.0234",
+          "extended_usd": "1.4040"
+        },
+        "overseas": {
+          "qty_at_least": 50,
+          "modeled_qty": 60,
+          "unit_usd": "0.05320",
+          "extended_usd": "3.19200"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "CSD17577Q3A": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "0.5626",
+          "extended_usd": "1.1252"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "1.02000",
+          "extended_usd": "2.04000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "FTSH-105-01-L-D-K": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "1.8417",
+          "extended_usd": "1.8417"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "2.34000",
+          "extended_usd": "2.34000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "GRM033R61C103MA12D": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0026",
+          "extended_usd": "0.2600"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.20000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "GRM033R61C473ME84D": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0089",
+          "extended_usd": "0.8900"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "0.11000",
+          "extended_usd": "0.22000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "GRM1555C1H471JA01D": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 50,
+          "unit_usd": "0.0097",
+          "extended_usd": "0.4850"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.20000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "GRM188R61C226ME01D": {
+        "required": 10,
+        "domestic": {
+          "qty_at_least": 5,
+          "modeled_qty": 10,
+          "unit_usd": "0.3966",
+          "extended_usd": "3.9660"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 10,
+          "unit_usd": "0.28900",
+          "extended_usd": "2.89000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "GRM21BR61E226ME44L": {
+        "required": 60,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 60,
+          "unit_usd": "0.1326",
+          "extended_usd": "7.9560"
+        },
+        "overseas": {
+          "qty_at_least": 50,
+          "modeled_qty": 60,
+          "unit_usd": "0.15820",
+          "extended_usd": "9.49200"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "HSMA-C191": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.5936",
+          "extended_usd": "0.5936"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.51000",
+          "extended_usd": "0.51000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "LM74700QDBVRQ1": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "2.1784",
+          "extended_usd": "4.3568"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "2.40000",
+          "extended_usd": "4.80000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "LTST-C190KGKT": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 50,
+          "modeled_qty": 50,
+          "unit_usd": "0.0179",
+          "extended_usd": "0.8950"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.15000",
+          "extended_usd": "0.15000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "LTST-C190TBKT": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 20,
+          "modeled_qty": 20,
+          "unit_usd": "0.0278",
+          "extended_usd": "0.5560"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.26000",
+          "extended_usd": "0.26000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "LTW-C191TS5": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 20,
+          "modeled_qty": 20,
+          "unit_usd": "0.0327",
+          "extended_usd": "0.6540"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.50000",
+          "extended_usd": "0.50000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "MSRLE165SB7474MTNA01": {
+        "required": 18,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 18,
+          "unit_usd": "0.0584",
+          "extended_usd": "1.0512"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 18,
+          "unit_usd": "0.16500",
+          "extended_usd": "2.97000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "MSRLJ165SB5105MTNA01": {
+        "required": 25,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 25,
+          "unit_usd": "0.1583",
+          "extended_usd": "3.9575"
+        },
+        "overseas": {
+          "qty_at_least": 44000,
+          "modeled_qty": 44000,
+          "unit_usd": "0.06159",
+          "extended_usd": "2709.96000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "PCA9540BDP,118": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "1.6374",
+          "extended_usd": "1.6374"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "2.58000",
+          "extended_usd": "2.58000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-0710KL": {
+        "required": 19,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0011",
+          "extended_usd": "0.1100"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 19,
+          "unit_usd": "0.02100",
+          "extended_usd": "0.39900"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-0716K2L": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0010",
+          "extended_usd": "0.1000"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.10000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-071KL": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0011",
+          "extended_usd": "0.1100"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.10000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-07255KL": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0017",
+          "extended_usd": "0.1700"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.10000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-072K2L": {
+        "required": 7,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0014",
+          "extended_usd": "0.1400"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 7,
+          "unit_usd": "0.11000",
+          "extended_usd": "0.77000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-0747KL": {
+        "required": 1,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0028",
+          "extended_usd": "0.2800"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 1,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.10000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402FR-07680RL": {
+        "required": 4,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0026",
+          "extended_usd": "0.2600"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 4,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.40000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "RC0402JR-070RL": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 100,
+          "modeled_qty": 100,
+          "unit_usd": "0.0024",
+          "extended_usd": "0.2400"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "0.10000",
+          "extended_usd": "0.20000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "SN74LVC1G08DBVR": {
+        "required": 3,
+        "domestic": {
+          "qty_at_least": 10,
+          "modeled_qty": 10,
+          "unit_usd": "0.0491",
+          "extended_usd": "0.4910"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 3,
+          "unit_usd": "0.12000",
+          "extended_usd": "0.36000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "TPD1E05U06DYAR": {
+        "required": 13,
+        "domestic": {
+          "qty_at_least": 5,
+          "modeled_qty": 15,
+          "unit_usd": "0.2294",
+          "extended_usd": "3.4410"
+        },
+        "overseas": {
+          "qty_at_least": 10,
+          "modeled_qty": 13,
+          "unit_usd": "0.36000",
+          "extended_usd": "4.68000"
+        },
+        "overseas_source": "DigiKey"
+      },
+      "TPS3808G01DBVR": {
+        "required": 2,
+        "domestic": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "1.7761",
+          "extended_usd": "3.5522"
+        },
+        "overseas": {
+          "qty_at_least": 1,
+          "modeled_qty": 2,
+          "unit_usd": "1.96000",
+          "extended_usd": "3.92000"
+        },
+        "overseas_source": "DigiKey"
+      }
+    }
+  },
+  "catalog_links": {
+    "0455860005": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/molex/0455860005/9352784",
+      "Octopart_search": "https://octopart.com/search?q=0455860005",
+      "Mouser": "https://www.mouser.com/en/ProductDetail/Molex/45586-0005",
+      "LCSC": "https://www.lcsc.com/product-detail/C17693884.html",
+      "alternate_mpn": "HC-5557-2*4AW",
+      "alternate_source": "https://www.lcsc.com/product-detail/C2845789.html"
+    },
+    "2R5TPE220MUB": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/panasonic-industry/2R5TPE220MUB/14645846",
+      "Octopart_search": "https://octopart.com/search?q=2R5TPE220MUB",
+      "Mouser": "https://www.mouser.com/c/?q=667-2R5TPE220MUB",
+      "LCSC": "https://www.lcsc.com/product-detail/C2972126.html",
+      "alternate_mpn": "T520B227M2R5ATE035",
+      "alternate_source": "https://www.digikey.com/en/products/detail/kemet/T520B227M2R5ATE035/754720"
+    },
+    "ABM8AIG-25.000MHZ-8-T": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/abracon-llc/ABM8AIG-25-000MHZ-8-T/9818400",
+      "Octopart_search": "https://octopart.com/search?q=ABM8AIG-25.000MHZ-8-T",
+      "Mouser": "https://www.mouser.com/en/ProductDetail/ABRACON/ABM8AIG-25.000MHZ-8-T",
+      "LCSC": "https://www.lcsc.com/product-detail/C5565088.html",
+      "alternate_mpn": "XL2EL89CKI-111YLC-25M",
+      "alternate_source": "https://www.lcsc.com/product-detail/C53454381.html"
+    },
+    "CL03A104KQ3NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL03A104KQ3NNNC/3886671",
+      "Octopart_search": "https://octopart.com/search?q=CL03A104KQ3NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL03A104KQ3NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C160831.html",
+      "alternate_mpn": "GRM033R60J104KE19D",
+      "alternate_source": "https://www.lcsc.com/product-detail/C76928.html"
+    },
+    "CL05A105KA5NQNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL05A105KA5NQNC/3887103",
+      "Octopart_search": "https://octopart.com/search?q=CL05A105KA5NQNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL05A105KA5NQNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C52923.html",
+      "alternate_mpn": "GRM155R61E105KA12D",
+      "alternate_source": "https://www.lcsc.com/product-detail/C77009.html"
+    },
+    "CL05A224KP5NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL05A224KP5NNNC/3886707",
+      "Octopart_search": "https://octopart.com/search?q=CL05A224KP5NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL05A224KP5NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C160829.html",
+      "alternate_mpn": "GRM155R61A224KE19D",
+      "alternate_source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM155R61A224KE19D/675946"
+    },
+    "CL05A225MQ5NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL05A225MQ5NNNC/3887127",
+      "Octopart_search": "https://octopart.com/search?q=CL05A225MQ5NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL05A225MQ5NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C107371.html",
+      "alternate_mpn": "C1005X5R1A225M050BC",
+      "alternate_source": "https://www.digikey.com/en/products/result?keywords=445-7393-1-ND"
+    },
+    "CL05A475MP5NRNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL05A475MP5NRNC/3889568",
+      "Octopart_search": "https://octopart.com/search?q=CL05A475MP5NRNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL05A475MP5NRNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C23733.html",
+      "alternate_mpn": "GRM155R60J475ME87D",
+      "alternate_source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM155R60J475ME87D/2175194"
+    },
+    "CL05B104KO5NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL05B104KO5NNNC/3889087",
+      "Octopart_search": "https://octopart.com/search?q=CL05B104KO5NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL05B104KO5NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C1525.html",
+      "alternate_mpn": "GRM155R71C104KA88D",
+      "alternate_source": "https://www.lcsc.com/product-detail/C71629.html"
+    },
+    "CL05C100JB5NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL05C100JB5NNNC/3889225",
+      "Octopart_search": "https://octopart.com/search?q=CL05C100JB5NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL05C100JB5NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C32949.html",
+      "alternate_mpn": "GRM1555C1H100JA01D",
+      "alternate_source": "https://www.lcsc.com/product-detail/C76946.html"
+    },
+    "CL10A106KP8NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A106KP8NNNC/3886850",
+      "Octopart_search": "https://octopart.com/search?q=CL10A106KP8NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL10A106KP8NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C19702.html",
+      "alternate_mpn": "GRM188R61A106KE69D",
+      "alternate_source": "https://www.lcsc.com/product-detail/C77044.html"
+    },
+    "CL10B104KB8NNNC": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNC/3886658",
+      "Octopart_search": "https://octopart.com/search?q=CL10B104KB8NNNC",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL10B104KB8NNNC",
+      "LCSC": "https://www.lcsc.com/product-detail/C1591.html",
+      "alternate_mpn": "GRM188R71H104KA93D",
+      "alternate_source": "https://www.lcsc.com/product-detail/C77055.html"
+    },
+    "CL21A106KAYNNNE": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A106KAYNNNE/3888549",
+      "Octopart_search": "https://octopart.com/search?q=CL21A106KAYNNNE",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL21A106KAYNNNE",
+      "LCSC": "https://www.lcsc.com/product-detail/C15850.html",
+      "alternate_mpn": "GRM21BR61E106KA73L",
+      "alternate_source": "https://www.lcsc.com/product-detail/C84416.html"
+    },
+    "CL21A476MQYNNNE": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A476MQYNNNE/3887510",
+      "Octopart_search": "https://octopart.com/search?q=CL21A476MQYNNNE",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL21A476MQYNNNE",
+      "LCSC": "https://www.lcsc.com/product-detail/C16780.html",
+      "alternate_mpn": "GRM21BR60J476ME15L",
+      "alternate_source": "https://www.lcsc.com/product-detail/C77072.html"
+    },
+    "CL21B105KBFNNNE": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B105KBFNNNE/3886687",
+      "Octopart_search": "https://octopart.com/search?q=CL21B105KBFNNNE",
+      "Mouser": "https://www.mouser.com/c/?q=187-CL21B105KBFNNNE",
+      "LCSC": "https://www.lcsc.com/product-detail/C28323.html",
+      "alternate_mpn": "GRM21BR71H105KA12L",
+      "alternate_source": "https://www.lcsc.com/product-detail/C77083.html"
+    },
+    "CSD17577Q3A": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/texas-instruments/CSD17577Q3A/4965736",
+      "Octopart_search": "https://octopart.com/search?q=CSD17577Q3A",
+      "Mouser": "https://www.mouser.com/c/?q=595-CSD17577Q3A",
+      "LCSC": "https://www.lcsc.com/product-detail/C201632.html",
+      "alternate_mpn": "AON7534",
+      "alternate_source": "https://www.lcsc.com/product-detail/C115844.html"
+    },
+    "FTSH-105-01-L-D-K": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/samtec-inc/FTSH-105-01-L-D-K/2649979",
+      "Octopart_search": "https://octopart.com/search?q=FTSH-105-01-L-D-K",
+      "Mouser": "https://www.mouser.com/c/?q=200-FTSH10501LDK",
+      "LCSC": "https://www.lcsc.com/product-detail/C19191796.html",
+      "alternate_mpn": "PZ127-2-05-Z",
+      "alternate_source": "https://www.lcsc.com/product-detail/C5372809.html"
+    },
+    "GRM033R61C103MA12D": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/murata-electronics/GRM033R61C103MA12D/16706610",
+      "Octopart_search": "https://octopart.com/search?q=GRM033R61C103MA12D",
+      "Mouser": "https://www.mouser.com/c/?q=81-GRM033R61C103MA2D",
+      "LCSC": "https://www.lcsc.com/product-detail/C2183908.html",
+      "alternate_mpn": "C0603X5R1C103K030BA",
+      "alternate_source": "https://www.digikey.com/en/products/detail/tdk/C0603X5R1C103K030BA/4712642"
+    },
+    "GRM033R61C473ME84D": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/murata-electronics/GRM033R61C473ME84D/4904723",
+      "Octopart_search": "https://octopart.com/search?q=GRM033R61C473ME84D",
+      "Mouser": "https://www.mouser.com/c/?q=81-GRM33R61C473ME84D",
+      "LCSC": "https://www.lcsc.com/product-detail/C426042.html",
+      "alternate_mpn": "MLASE063SB5473KFNA01",
+      "alternate_source": "https://www.lcsc.com/product-detail/C7301867.html"
+    },
+    "GRM1555C1H471JA01D": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H471JA01D/587210",
+      "Octopart_search": "https://octopart.com/search?q=GRM1555C1H471JA01D",
+      "Mouser": "https://www.mouser.com/c/?q=81-GRM1555C1H471JA01",
+      "LCSC": "https://www.lcsc.com/product-detail/C76971.html",
+      "alternate_mpn": "CL05C471JB5NNNC",
+      "alternate_source": "https://www.lcsc.com/product-detail/C307449.html"
+    },
+    "GRM188R61C226ME01D": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61C226ME01D/26264814",
+      "Octopart_search": "https://octopart.com/search?q=GRM188R61C226ME01D",
+      "Mouser": "https://www.mouser.com/c/?q=81-GRM188R61C226ME1D",
+      "LCSC": "https://www.lcsc.com/product-detail/C5116073.html",
+      "alternate_mpn": "EDK107BBJ226MA-T",
+      "alternate_source": "https://www.lcsc.com/product-detail/C2880349.html"
+    },
+    "GRM21BR61E226ME44L": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR61E226ME44L/4905535",
+      "Octopart_search": "https://octopart.com/search?q=GRM21BR61E226ME44L",
+      "Mouser": "https://www.mouser.com/c/?q=81-GRM21BR61E226ME4L",
+      "LCSC": "https://www.lcsc.com/product-detail/C86816.html",
+      "alternate_mpn": "CL21A226MAQNNNE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C45783.html"
+    },
+    "HSMA-C191": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/broadcom-limited/HSMA-C191/2744913",
+      "Octopart_search": "https://octopart.com/search?q=HSMA-C191",
+      "Mouser": "https://www.mouser.com/c/?q=630-HSMA-C191",
+      "LCSC": "https://www.lcsc.com/product-detail/C6631511.html",
+      "alternate_mpn": "LTST-C190KYKT",
+      "alternate_source": "https://www.digikey.com/en/products/detail/liteon/LTST-C190KYKT/386820"
+    },
+    "IHLP6767GZERR22M01": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/vishay-dale/IHLP6767GZERR22M01/2025085",
+      "Octopart_search": "https://octopart.com/search?q=IHLP6767GZERR22M01",
+      "Mouser": "https://www.mouser.com/en/ProductDetail/Vishay-Dale/IHLP6767GZERR22M01",
+      "LCSC": "https://www.lcsc.com/product-detail/C499575.html",
+      "alternate_mpn": "7443082022",
+      "alternate_source": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/7443082022/8134362"
+    },
+    "LM74700QDBVRQ1": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/texas-instruments/LM74700QDBVRQ1/10434692",
+      "Octopart_search": "https://octopart.com/search?q=LM74700QDBVRQ1",
+      "Mouser": "https://www.mouser.com/c/?q=595-LM74700QDBVRQ1",
+      "LCSC": "https://www.lcsc.com/product-detail/C2941042.html",
+      "alternate_mpn": "AP74700QW6-7",
+      "alternate_source": "https://www.lcsc.com/product-detail/C5381661.html"
+    },
+    "LTST-C190KGKT": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/liteon/LTST-C190KGKT/386815",
+      "Octopart_search": "https://octopart.com/search?q=LTST-C190KGKT",
+      "Mouser": "https://www.mouser.com/c/?q=859-LTST-C190KGKT",
+      "LCSC": "https://www.lcsc.com/product-detail/C125094.html",
+      "alternate_mpn": "19-217/GHC-YR1S2/3T",
+      "alternate_source": "https://www.lcsc.com/product-detail/C72043.html"
+    },
+    "LTST-C190TBKT": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/lite-on-inc/LTST-C190TBKT/388529",
+      "Octopart_search": "https://octopart.com/search?q=LTST-C190TBKT",
+      "Mouser": "https://www.mouser.com/c/?q=859-LTST-C190TBKT",
+      "LCSC": "https://www.lcsc.com/product-detail/C125096.html",
+      "alternate_mpn": "19-217/BHC-ZL1M2RY/3T",
+      "alternate_source": "https://www.lcsc.com/product-detail/C72041.html"
+    },
+    "LTW-C191TS5": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/liteon/LTW-C191TS5/726332",
+      "Octopart_search": "https://octopart.com/search?q=LTW-C191TS5",
+      "Mouser": "https://www.mouser.com/c/?q=859-LTW-C191TS5",
+      "LCSC": "https://www.lcsc.com/product-detail/C125123.html",
+      "alternate_mpn": "KT-0603W",
+      "alternate_source": "https://www.lcsc.com/product-detail/C2290.html"
+    },
+    "MSRLE165SB7474MTNA01": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/taiyo-yuden/MSRLE165SB7474MTNA01/22252246",
+      "Octopart_search": "https://octopart.com/search?q=MSRLE165SB7474MTNA01",
+      "Mouser": "https://www.mouser.com/c/?q=963-MSRLE165SB7474MT",
+      "LCSC": "https://www.lcsc.com/product-detail/C5784745.html",
+      "alternate_mpn": "C0816X5R0J474M050AC",
+      "alternate_source": "https://www.mouser.com/datasheet/2/400/lcc_commercial_lwreverse_en-520028.pdf#page=7"
+    },
+    "MSRLJ165SB5105MTNA01": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/taiyo-yuden/MSRLJ165SB5105MTNA01/16668257",
+      "Octopart_search": "https://octopart.com/search?q=MSRLJ165SB5105MTNA01",
+      "Mouser": "https://www.mouser.com/c/?q=963-MSRLJ165SB5105MT",
+      "LCSC": "https://www.lcsc.com/product-detail/C6600619.html",
+      "alternate_mpn": "CL01Y105MR5NLNC",
+      "alternate_source": "https://www.lcsc.com/product-detail/C16193039.html"
+    },
+    "MX25L25673GM2I-08G": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/macronix/MX25L25673GM2I-08G/7914983",
+      "Octopart_search": "https://octopart.com/search?q=MX25L25673GM2I-08G",
+      "Mouser": "https://www.mouser.com/en/ProductDetail/Macronix/MX25L25673GM2I-08G-TB?qs=mELouGlnn3eIwLWwuBK%252B5Q%3D%3D",
+      "LCSC": "https://www.lcsc.com/product-detail/C2938771.html",
+      "alternate_mpn": "BY25FQ256ESSIG",
+      "alternate_source": "https://www.lcsc.com/product-detail/C46638715.html"
+    },
+    "PCA9540BDP,118": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/nxp-usa-inc/PCA9540BDP-118/789977",
+      "Octopart_search": "https://octopart.com/search?q=PCA9540BDP%2C118",
+      "Mouser": "https://www.mouser.com/c/?q=771-PCA9540BDP-T",
+      "LCSC": "https://www.lcsc.com/product-detail/C2652901.html",
+      "alternate_mpn": "TCA9543APWR",
+      "alternate_source": "https://www.digikey.com/en/products/detail/texas-instruments/TCA9543APWR/4811480"
+    },
+    "RC0402FR-0710KL": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-0710KL",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-0710KL",
+      "LCSC": "https://www.lcsc.com/product-detail/C60490.html",
+      "alternate_mpn": "0402WGF1002TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C25744.html"
+    },
+    "RC0402FR-0716K2L": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0716K2L/726545",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-0716K2L",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-0716K2L",
+      "LCSC": "https://www.lcsc.com/product-detail/C138050.html",
+      "alternate_mpn": "0402WGF1622TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C27176.html"
+    },
+    "RC0402FR-071KL": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-071KL/726513",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-071KL",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-071KL",
+      "LCSC": "https://www.lcsc.com/product-detail/C106235.html",
+      "alternate_mpn": "0402WGF1001TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C11702.html"
+    },
+    "RC0402FR-07255KL": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-07255KL/5280934",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-07255KL",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-07255KL",
+      "LCSC": "https://www.lcsc.com/product-detail/C327361.html",
+      "alternate_mpn": "0402WGF2553TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C270623.html"
+    },
+    "RC0402FR-072K2L": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-072K2L/729500",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-072K2L",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-072K2L",
+      "LCSC": "https://www.lcsc.com/product-detail/C114762.html",
+      "alternate_mpn": "0402WGF2201TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C25879.html"
+    },
+    "RC0402FR-0747KL": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0747KL/729563",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-0747KL",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-0747KL",
+      "LCSC": "https://www.lcsc.com/product-detail/C93943.html",
+      "alternate_mpn": "0402WGF4702TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C25792.html"
+    },
+    "RC0402FR-07680RL": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-07680RL/729601",
+      "Octopart_search": "https://octopart.com/search?q=RC0402FR-07680RL",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402FR-07680RL",
+      "LCSC": "https://www.lcsc.com/product-detail/C137948.html",
+      "alternate_mpn": "0402WGF6800TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C25130.html"
+    },
+    "RC0402JR-070RL": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/yageo/RC0402JR-070RL/726406",
+      "Octopart_search": "https://octopart.com/search?q=RC0402JR-070RL",
+      "Mouser": "https://www.mouser.com/c/?q=603-RC0402JR-070RL",
+      "LCSC": "https://www.lcsc.com/product-detail/C60485.html",
+      "alternate_mpn": "0402WGF0000TCE",
+      "alternate_source": "https://www.lcsc.com/product-detail/C17168.html"
+    },
+    "SN74LVC1G08DBVR": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G08DBVR/1243366",
+      "Octopart_search": "https://octopart.com/search?q=SN74LVC1G08DBVR",
+      "Mouser": "https://www.mouser.com/c/?q=595-SN74LVC1G08DBVR",
+      "LCSC": "https://www.lcsc.com/product-detail/C7666.html",
+      "alternate_mpn": "74LVC1G08W5-7",
+      "alternate_source": "https://www.lcsc.com/product-detail/C176929.html"
+    },
+    "TPD1E05U06DYAR": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/texas-instruments/TPD1E05U06DYAR/16341513",
+      "Octopart_search": "https://octopart.com/search?q=TPD1E05U06DYAR",
+      "Mouser": "https://www.mouser.com/c/?q=595-TPD1E05U06DYAR",
+      "LCSC": "https://www.lcsc.com/product-detail/C3702980.html",
+      "alternate_mpn": "PESD5V0U1UB,115",
+      "alternate_source": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/PESD5V0U1UB-115/1992976"
+    },
+    "TPS3808G01DBVR": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G01DBVR/666712",
+      "Octopart_search": "https://octopart.com/search?q=TPS3808G01DBVR",
+      "Mouser": "https://www.mouser.com/c/?q=595-TPS3808G01DBVR",
+      "LCSC": "https://www.lcsc.com/product-detail/C19653.html",
+      "alternate_mpn": "MAX16052AUT+T",
+      "alternate_source": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX16052AUT-T/1938118"
+    },
+    "U95T1111001": {
+      "DigiKey": "https://www.digikey.com/en/products/detail/amphenol-cs-commercial-products/U95T1111001/5721564",
+      "Octopart_search": "https://octopart.com/search?q=U95T1111001",
+      "Mouser": "https://www.mouser.com/en/ProductDetail/Amphenol-Commercial-Products/U95-T111-1001",
+      "LCSC": "https://www.lcsc.com/product-detail/C5309834.html",
+      "alternate_mpn": "QSFP28 49003-00N011",
+      "alternate_source": "https://www.lcsc.com/product-detail/C50159078.html"
+    }
+  },
+  "reconciliation": {
+    "matched_references": 524,
+    "matched_U1_balls": 400,
+    "dni_vs_ipc_populate_true": [
+      "J2",
+      "J3",
+      "J5",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "U7"
+    ],
+    "pinout_sha256": "8a8757852e415b5ce58449a84948b51172449ec84c2a74356ff0ced782f3f946"
+  },
+  "revision": "0.6",
+  "assembly_review": {
+    "sha256": {
+      "bom/bom_jlcpcb_rev06.csv": "7dbb38d962f4b2482a3a249b531eea62544aee4761e8e5e155c64a409f8d0e61",
+      "bom/cpl_jlcpcb_rev06.csv": "caba3c68b16b84d18329a2ea60cc004d4e747935cf5cbdde722b589f3f51fd6c",
+      "docs/ibom_rev06.html": "c270e375cc75792d2b91d331bd9c106875aedae7e2e56c0033fd9900f5bffb62"
+    },
+    "candidate_lcsc_count": 498,
+    "candidate_consumption": {
+      "USD": 42.0419,
+      "CNY": 302.7
+    },
+    "layer_counts": {
+      "Top": 210,
+      "Bottom": 314
+    },
+    "rotations_corrected": [
+      "C1",
+      "C10",
+      "C100",
+      "C101",
+      "C102",
+      "C103",
+      "C104",
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "C109",
+      "C11",
+      "C12",
+      "C122",
+      "C123",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C2",
+      "C20",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "C26",
+      "C27",
+      "C28",
+      "C29",
+      "C3",
+      "C30",
+      "C31",
+      "C32",
+      "C4",
+      "C413",
+      "C414",
+      "C417",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "basis": "Full inventory for reconciliation only. X and negated Y in mm from KiCad origin. CCW angles in top view with symmetric R/C pad-axis corrections. Unit cost times usage excludes excess quantities purchased at price floors."
+  }
+}

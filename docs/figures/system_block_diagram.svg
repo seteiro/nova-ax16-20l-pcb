@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1320" viewBox="0 0 1440 1320" role="img" aria-labelledby="title desc">
+  <title id="title">NOVA AX16 • Rev 0.6 system architecture</title>
+  <desc id="desc">Two LM74700 paths combine slot and auxiliary 12 V feeds for the core and DDR5 converters. The PCIe slot independently supplies 3.3 V AUX. The concept U1 connects to the Gen5 x16 host, four x8 DDR5 devices, two 100G QSFP28 cages, a PLL, flash, two management buses and JTAG. U17 selects one of two optical buses at 0x50. U18 and U19 sense the input and memory rails. U20 through U22 gate local reset. Thirteen shunt TVS devices protect exposed control lines.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#213854" stroke-opacity=".37"/>
+    </pattern>
+    <linearGradient id="die" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#17404a"/><stop offset="1" stop-color="#0b252e"/>
+    </linearGradient>
+    <pattern id="balls" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.8" fill="#61c6bc" opacity=".53"/>
+    </pattern>
+    <pattern id="fingers" width="10" height="28" y="608" patternUnits="userSpaceOnUse">
+      <rect width="6" height="28" rx="2" fill="#ffc069"/>
+    </pattern>
+    <marker id="power" orient="auto" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse">
+      <path d="M0 0 12 6 0 12Z" fill="#ffc069"/>
+    </marker>
+    <marker id="signal" orient="auto-start-reverse" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse">
+      <path d="M0 0 16 8 0 16 4 8Z" fill="#5cf2d6"/>
+    </marker>
+    <marker id="control" orient="auto-start-reverse" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse">
+      <path d="M0 0 12 6 0 12Z" fill="#8cbaff"/>
+    </marker>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#eff6ff;font-size:24px;font-weight:650;letter-spacing:-.4px}
+      .title{font-size:34px;font-weight:750;letter-spacing:-1px}
+      .sub{font-size:19px;font-weight:450;fill:#b4c7db;letter-spacing:0}
+      .mono,.section,.line-label{font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;font-weight:550;font-size:17px;letter-spacing:.5px}
+      .section{font-size:19px;letter-spacing:1.5px}
+      .gold{fill:#ffc069}.aqua{fill:#5cf2d6}.blue{fill:#8cbaff}
+      .box{fill:#0e1b2c;stroke:#344b64;stroke-width:1.5}
+      .rule{stroke:#273950;stroke-width:1.5}
+      .p,.s,.c{stroke-width:2.6;fill:none;stroke-linejoin:round}
+      .p{stroke:#ffc069;marker-end:url(#power)}
+      .s{stroke:#5cf2d6;marker-start:url(#signal);marker-end:url(#signal);stroke-width:4}
+      .c{stroke:#8cbaff;marker-start:url(#control);marker-end:url(#control)}
+      .line-label{fill:#9af8e5;letter-spacing:0}
+    </style>
+  </defs>
+
+  <rect width="1440" height="1320" fill="#09111c"/>
+  <rect width="1440" height="1320" fill="url(#grid)"/>
+  <path d="M50 65 65 34M64 65 79 34M78 65 93 34" stroke="#5cf2d6" stroke-width="8"/>
+  <text x="112" y="62" class="title">NOVA <tspan class="aqua">AX16</tspan></text>
+  <path d="M321 32V67" stroke="#425976" stroke-width="2"/>
+  <text x="346" y="60" style="font-size:29px;font-weight:500">System architecture</text>
+  <text x="1200" y="56" class="mono" text-anchor="end">20 LAYERS  /  REV 0.6</text>
+  <rect x="1230" y="29" width="162" height="41" rx="6" fill="#2b231b" stroke="#745433"/>
+  <text x="1311" y="56" text-anchor="middle" class="mono gold">FAB HOLD</text>
+
+  <g id="power-tree">
+    <text class="section gold" x="48" y="117">01  /  POWER DISTRIBUTION</text>
+    <path class="rule" d="M400 110H1392"/>
+    <g class="box">
+      <rect x="48" y="140" width="288" height="70" rx="8"/>
+      <rect x="48" y="222" width="288" height="70" rx="8"/>
+      <rect x="48" y="304" width="288" height="70" rx="8"/>
+      <rect x="396" y="140" width="302" height="152" rx="8"/>
+      <rect x="790" y="140" width="280" height="70" rx="8"/>
+      <rect x="790" y="222" width="280" height="70" rx="8"/>
+      <rect x="1128" y="140" width="264" height="70" rx="8"/>
+      <rect x="1128" y="222" width="264" height="70" rx="8"/>
+      <rect x="1128" y="304" width="264" height="70" rx="8"/>
+    </g>
+    <text x="68" y="170">+12V PCIe Edge</text>
+    <text x="68" y="195" class="sub">J1  ·  +12V_SLOT</text>
+    <text x="68" y="252">+12V 8-Pin AUX</text>
+    <text x="68" y="277" class="sub">J5  ·  +12V_AUX</text>
+    <text x="68" y="334">PCIe standby</text>
+    <text x="68" y="359" class="sub">J1  ·  Pin B10</text>
+    <path class="p" d="M337 175H392"/><path class="p" d="M337 257H392"/>
+    <text x="547" y="176" text-anchor="middle">2 × LM74700 ORing</text>
+    <path class="rule" d="M418 192H676"/>
+    <g fill="none" stroke="#ffc069" stroke-width="2.2">
+      <path d="M420 218h16l16 9v-18l-16 9M436 209v18M452 218h12M420 257h16l16 9v-18l-16 9M436 248v18M452 257h12" transform="translate(884 0) scale(-1 1)"/>
+    </g>
+    <text x="484" y="225" class="sub">U15 + Q1  ·  Slot</text>
+    <text x="484" y="264" class="sub">U16 + Q2  ·  AUX</text>
+    <path d="M699 216H744" stroke="#ffc069" stroke-width="2.6"/>
+    <circle cx="744" cy="216" r="5" fill="#ffc069"/>
+    <path class="p" d="M744 216V175H786"/><path class="p" d="M744 216V257H786"/>
+    <text x="744" y="155" text-anchor="middle" class="mono gold">+12V</text>
+    <text x="810" y="170">4-phase VRM</text>
+    <text x="810" y="195" class="sub">U10  ·  U11–14  ·  L1–4</text>
+    <text x="810" y="252">VDDQ buck</text>
+    <text x="810" y="277" class="sub">U9  ·  Memory rail</text>
+    <path class="p" d="M1071 175H1124"/><path class="p" d="M1071 257H1124"/><path class="p" d="M337 339H1124"/>
+    <rect x="453" y="317" width="555" height="44" fill="#09111c"/>
+    <text x="730" y="346" text-anchor="middle" class="sub">Independent slot feed  ·  Bypasses the +12V bus</text>
+    <text x="1148" y="170">+0.85V_CORE</text>
+    <text x="1373" y="170" text-anchor="end" class="gold">60 A</text>
+    <text x="1148" y="195" class="sub">U1  ·  Core</text>
+    <text x="1148" y="252">+1.1V_VDDQ</text>
+    <text x="1373" y="252" text-anchor="end" class="gold">8 A</text>
+    <text x="1148" y="277" class="sub">U1  ·  U2–5</text>
+    <text x="1148" y="334">+3.3V_AUX</text>
+    <text x="1148" y="359" class="sub">R15–19  ·  U18 MR#</text>
+  </g>
+
+  <g id="data-paths">
+    <text class="section aqua" x="48" y="425">02  /  HIGH-SPEED DATA</text>
+    <path class="rule" d="M360 418H1392"/>
+    <rect class="box" x="48" y="477" width="330" height="168" rx="9"/>
+    <text x="72" y="512" class="mono aqua">J1  /  HOST</text>
+    <text x="72" y="553" style="font-size:30px">PCIe Gen5 ×16</text>
+    <text x="72" y="584" class="sub">32 GT/s per lane</text>
+    <path d="M72 608H130V636H72ZM148 608H355V636H148Z" fill="url(#fingers)"/>
+    <path class="s" d="M384 561H525"/>
+    <text class="line-label" x="454" y="539" text-anchor="middle">16 TX</text>
+    <text class="line-label" x="454" y="597" text-anchor="middle">16 RX</text>
+
+    <rect x="532" y="454" width="376" height="214" rx="12" fill="url(#die)" stroke="#5cf2d6" stroke-width="2"/>
+    <path fill="url(#balls)" fill-rule="evenodd" d="M546 469H894V653H546ZM574 497H866V625H574Z"/>
+    <rect x="574" y="497" width="292" height="128" rx="5" fill="#0d2530" stroke="#337572"/>
+    <circle cx="588" cy="511" r="4" fill="#ffc069"/>
+    <g text-anchor="middle">
+      <text class="mono aqua" x="720" y="529">U1  /  CONCEPT ASIC</text>
+      <text class="title" x="720" y="574">NOVA-AX16</text>
+      <text x="720" y="606" class="sub">BGA-400</text>
+    </g>
+    <rect class="box" x="1062" y="454" width="330" height="98" rx="9"/>
+    <rect class="box" x="1062" y="570" width="330" height="98" rx="9"/>
+    <path class="s" d="M914 503H1056"/><path class="s" d="M914 619H1056"/>
+    <text class="line-label" x="985" y="486" text-anchor="middle">32 DQ</text>
+    <text class="line-label" x="985" y="602" text-anchor="middle">8 TX + 8 RX</text>
+    <text class="mono aqua" x="1084" y="489">U2–5  /  MEMORY</text>
+    <text x="1084" y="529" style="font-size:28px">4 × DDR5 ×8</text>
+    <g fill="#203c4b" stroke="#69baa9" stroke-width="1.5">
+      <rect x="1292" y="478" width="28" height="21" rx="3"/><rect x="1329" y="478" width="28" height="21" rx="3"/>
+      <rect x="1292" y="508" width="28" height="21" rx="3"/><rect x="1329" y="508" width="28" height="21" rx="3"/>
+    </g>
+    <text class="mono aqua" x="1084" y="605">J2 + J3  /  OPTICS</text>
+    <text x="1084" y="645" style="font-size:28px">2 × 100G QSFP28</text>
+    <path d="M1310 587h26v16h-26zM1344 587h26v16h-26z" fill="#203c4b" stroke="#69baa9" stroke-width="1.8"/>
+  </g>
+
+  <g id="clock-and-control">
+    <text class="section blue" x="48" y="723">03  /  CLOCK &amp; MANAGEMENT</text>
+    <path class="rule" d="M400 716H538M902 716H1392"/>
+    <path class="c" style="marker-start:none" d="M219 789V753H591V672"/>
+    <path class="c" d="M551 789V768H677V672"/><path class="c" d="M938 789V768H763V672"/><path class="c" d="M1283 789V753H849V672"/>
+    <g class="box">
+      <rect x="48" y="793" width="341" height="151" rx="8"/>
+      <rect x="413" y="793" width="276" height="151" rx="8"/>
+      <rect x="713" y="793" width="437" height="151" rx="8"/>
+      <rect x="1174" y="793" width="218" height="151" rx="8"/>
+    </g>
+    <text x="68" y="826" class="mono blue">Y1 → U6  /  REFERENCE</text>
+    <text x="68" y="864">Low-Jitter PLL</text>
+    <text x="68" y="895" class="sub">Input  ·  25 MHz XTAL</text>
+    <text x="68" y="922" class="sub">Out  ·  125 / 156.25 MHz</text>
+    <text x="433" y="826" class="mono blue">U7  /  BOOT</text>
+    <text x="433" y="864">QSPI NOR</text>
+    <text x="433" y="895" class="sub">256 Mb  ·  DQ0–3</text>
+    <text x="433" y="922" class="sub">Single chip select</text>
+    <text x="733" y="826" class="mono blue">U8 + U17  /  MODULE CONTROL</text>
+    <text x="733" y="864">PCA9540B  ·  0x70</text>
+    <text x="733" y="895" class="sub">0x04 → J2  ·  0x05 → J3  ·  both 0x50</text>
+    <text x="733" y="922" class="sub">0x00 → off  ·  U8 stays upstream</text>
+    <text x="1194" y="826" class="mono blue">J4  /  DEBUG</text>
+    <text x="1194" y="864">JTAG</text>
+    <text x="1194" y="895" class="sub">Single TAP</text>
+    <text x="1194" y="922" class="sub">2 × 5 header</text>
+  </g>
+  <g id="interlock">
+    <text class="section gold" x="48" y="994">04  /  POWER INTERLOCK</text>
+    <path class="rule" d="M354 987H902"/>
+    <text class="mono" text-anchor="end" x="1392" y="994">+3V3 MAIN  ·  VALID LOGIC ASSUMED</text>
+    <g class="box">
+      <rect x="48" y="1018" width="242" height="139" rx="8"/>
+      <rect x="323" y="1018" width="242" height="139" rx="8"/>
+      <rect x="598" y="1018" width="242" height="139" rx="8"/>
+      <rect x="873" y="1018" width="242" height="139" rx="8"/>
+      <rect x="1148" y="1018" width="244" height="139" rx="8"/>
+    </g>
+    <g class="p"><path d="M291 1088H319"/><path d="M566 1088H594"/><path d="M841 1088H869"/><path d="M1116 1088H1144"/></g>
+    <g text-anchor="middle">
+      <text class="mono gold" x="169" y="1048">U18  /  TPS3808</text>
+      <text class="sub" x="169" y="1078">AUX logic + ORed 12 V</text>
+      <text class="sub" x="169" y="1102">10.733 V nominal</text>
+      <text class="mono" x="169" y="1136">VDDQ_EN → U9</text>
+      <text class="mono gold" x="444" y="1048">U19  /  TPS3808</text>
+      <text class="sub" x="444" y="1078">VDDQ_EN + VDDQ</text>
+      <text class="sub" x="444" y="1102">1.061 V nominal</text>
+      <text class="mono" x="444" y="1136">VDDQ_PGOOD</text>
+      <text class="mono gold" x="719" y="1048">U20  /  AND 1</text>
+      <text class="sub" x="719" y="1078">VDDQ_EN</text>
+      <text class="sub" x="719" y="1102">+ VDDQ_PGOOD</text>
+      <text class="mono" x="719" y="1136">VCORE_EN → U10</text>
+      <text class="mono gold" x="994" y="1048">U21  /  AND 2</text>
+      <text class="sub" x="994" y="1078">VCORE_EN</text>
+      <text class="sub" x="994" y="1102">+ VCORE_PGOOD</text>
+      <text class="mono" x="994" y="1136">PWR_READY</text>
+      <text class="mono gold" x="1270" y="1048">U22  /  AND 3</text>
+      <text class="sub" x="1270" y="1078">PWR_READY</text>
+      <text class="sub" x="1270" y="1102">+ HOST_PERST_N</text>
+      <text class="mono" x="1270" y="1136">PCIE_PERST_N → U1</text>
+    </g>
+    <text class="mono" x="48" y="1190">U20–22  /  SN74LVC1G08</text>
+    <text class="sub" x="325" y="1190">All five conditions must hold for reset release at U1.L15. Clock and delay checks remain open.</text>
+  </g>
+  <g id="esd">
+    <rect x="48" y="1210" width="1344" height="58" rx="8" fill="#10263d" stroke="#37547c"/>
+    <text class="mono blue" x="68" y="1245">D5–D17  /  13 × TVS</text>
+    <text class="sub" x="302" y="1245">4 JTAG  ·  1 host reset  ·  4 module I²C  ·  2 slot SMBus  ·  2 module resets</text>
+    <text class="mono blue" x="1371" y="1245" text-anchor="end">TPD1E05U06DYAR</text>
+  </g>
+  <text x="48" y="1302" class="sub">Design targets and modeled loads. J1, U1 and U10 share a separate SMBus. Verify all pin maps and timing on hardware.</text>
+  <text x="1392" y="1302" text-anchor="end" class="mono aqua">NOVA  /  AX16</text>
+</svg>

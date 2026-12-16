@@ -1,0 +1,3505 @@
+{
+  "ac_pdn": {
+    "after": {
+      "antiresonance_max": {
+        "frequency_Hz": 849180174.9586787,
+        "impedance_mohm": 1740.8468697222825
+      },
+      "band_max": {
+        "frequency_Hz": 849180174.9586787,
+        "impedance_mohm": 1740.8468697222825
+      },
+      "local_0402_mix": {
+        "100n_0402": 8,
+        "1u_0402": 5,
+        "220n_0402": 4
+      },
+      "log_band_fraction_above_target": 0.49261691276957437,
+      "peaks": [
+        {
+          "frequency_Hz": 132839.00955961997,
+          "impedance_mohm": 2.731809691218983
+        },
+        {
+          "frequency_Hz": 5005968.241952055,
+          "impedance_mohm": 4.280040933826159
+        },
+        {
+          "frequency_Hz": 10922658.017855786,
+          "impedance_mohm": 6.371067569772537
+        },
+        {
+          "frequency_Hz": 362391860.75524837,
+          "impedance_mohm": 1234.320575931837
+        },
+        {
+          "frequency_Hz": 849180174.9586787,
+          "impedance_mohm": 1740.8468697222825
+        }
+      ],
+      "valleys": [
+        {
+          "frequency_Hz": 466401.809412422,
+          "impedance_mohm": 1.3630870631371772
+        },
+        {
+          "frequency_Hz": 6890538.235478866,
+          "impedance_mohm": 2.351448379281558
+        },
+        {
+          "frequency_Hz": 15618093.2420737,
+          "impedance_mohm": 1.9066701414027627
+        },
+        {
+          "frequency_Hz": 466098247.37653255,
+          "impedance_mohm": 7.851128888034638
+        },
+        {
+          "frequency_Hz": 912796421.176743,
+          "impedance_mohm": 38.88593557147067
+        }
+      ]
+    },
+    "assumed_delta_mV": 25.5,
+    "assumed_step_A": 10.0,
+    "before": {
+      "antiresonance_max": {
+        "frequency_Hz": 849033752.855121,
+        "impedance_mohm": 1743.316675482594
+      },
+      "band_max": {
+        "frequency_Hz": 849033752.855121,
+        "impedance_mohm": 1743.316675482594
+      },
+      "local_0402_mix": {
+        "100n_0402": 10,
+        "1u_0402": 0,
+        "220n_0402": 7
+      },
+      "log_band_fraction_above_target": 0.4857171427619079,
+      "peaks": [
+        {
+          "frequency_Hz": 132952.32469912065,
+          "impedance_mohm": 2.7330145885946675
+        },
+        {
+          "frequency_Hz": 8901356.178908793,
+          "impedance_mohm": 11.407149448075023
+        },
+        {
+          "frequency_Hz": 362208433.47186327,
+          "impedance_mohm": 1229.6676896364609
+        },
+        {
+          "frequency_Hz": 849033752.855121,
+          "impedance_mohm": 1743.316675482594
+        }
+      ],
+      "valleys": [
+        {
+          "frequency_Hz": 471473.32405670086,
+          "impedance_mohm": 1.3630672575890879
+        },
+        {
+          "frequency_Hz": 15452667.915728755,
+          "impedance_mohm": 1.5595611232529911
+        },
+        {
+          "frequency_Hz": 466096866.2958136,
+          "impedance_mohm": 7.851036667710082
+        },
+        {
+          "frequency_Hz": 912792626.4797748,
+          "impedance_mohm": 38.88654171836645
+        }
+      ]
+    },
+    "core_net": "VCCINT_0V85",
+    "frequency_Hz": [
+      10000.0,
+      1000000000.0
+    ],
+    "grm_v79_archive_sha256": "dca681edf75f5e06c124d821632c3cb44e88cbd31d88504a0263754f3f960200",
+    "hotspots": [],
+    "inventory": {
+      "all_values": {
+        "100n_0402": 59,
+        "100n_0402_PCIE_AC": 32,
+        "10p_0402": 2,
+        "10u_0603": 6,
+        "10u_0805": 40,
+        "1u_0402": 27,
+        "1u_0805": 60,
+        "220n_0402": 7,
+        "22u_0603": 10,
+        "22u_0805": 60,
+        "47u_0805": 40
+      },
+      "by_rail": {
+        "+12V": {
+          "count": 125,
+          "nominal_uF": 1490.0,
+          "values": {
+            "1u_0805": 60,
+            "22u_0603": 5,
+            "22u_0805": 60
+          }
+        },
+        "+3V3": {
+          "count": 34,
+          "nominal_uF": 75.4,
+          "values": {
+            "100n_0402": 14,
+            "10u_0603": 6,
+            "1u_0402": 14
+          }
+        },
+        "3V3_AUX": {
+          "count": 1,
+          "nominal_uF": 1.0,
+          "values": {
+            "1u_0402": 1
+          }
+        },
+        "VCCINT_0V85": {
+          "count": 97,
+          "nominal_uF": 2282.54,
+          "values": {
+            "100n_0402": 10,
+            "10u_0805": 40,
+            "220n_0402": 7,
+            "47u_0805": 40
+          }
+        },
+        "VDDQ_DDR5_1V1": {
+          "count": 48,
+          "nominal_uF": 125.1,
+          "values": {
+            "100n_0402": 31,
+            "1u_0402": 12,
+            "22u_0603": 5
+          }
+        }
+      },
+      "capacitor_count": 343,
+      "core_decoupler_count": 97,
+      "decoupler_count": 305,
+      "excluded": {
+        "PCIe series coupling": 32,
+        "bootstrap": 4,
+        "oscillator or other": 2
+      },
+      "nominal_uF": {
+        "100n_0402": 0.1,
+        "100n_0402_PCIE_AC": 0.1,
+        "10p_0402": 9.999999999999999e-06,
+        "10u_0603": 10.0,
+        "10u_0805": 10.0,
+        "1u_0402": 1.0,
+        "1u_0805": 1.0,
+        "220n_0402": 0.22,
+        "22u_0603": 22.0,
+        "22u_0805": 22.0,
+        "47u_0805": 47.0
+      }
+    },
+    "limitations": "Estimated one-dimensional transmission line with two adjacent GND projections, mean via-pair length and assumed regulator RL. Neglects bias, shared vias, return discontinuities, package, die, transverse cavity modes and lateral spreading. Features above board length = lambda/10 are especially sensitive to the 1D assumption.",
+    "model": {
+      "assumed_barrel_plating_mm": 0.02,
+      "effective_width_mm": 51.786388094623206,
+      "lambda_over_10_Hz": 96214835.95443812,
+      "mounted": {
+        "100n_0402": {
+          "centroid_mm": [
+            83.32000000000001,
+            35.599999999999994
+          ],
+          "count": 10,
+          "layer": "B.Cu",
+          "node": "U1",
+          "pitch_mm": 0.7999999999999996,
+          "via_pair_mohm": 2.1952405943709707,
+          "via_pair_nH": 0.7856671289508086
+        },
+        "10u_0805": {
+          "centroid_mm": [
+            132.77499999999995,
+            33.5
+          ],
+          "count": 40,
+          "layer": "B.Cu",
+          "node": "VRM",
+          "pitch_mm": 1.9000000000000057,
+          "via_pair_mohm": 2.1952405943709703,
+          "via_pair_nH": 1.2156874057786875
+        },
+        "220n_0402": {
+          "centroid_mm": [
+            91.20000000000002,
+            38.2
+          ],
+          "count": 7,
+          "layer": "B.Cu",
+          "node": "U1",
+          "pitch_mm": 0.7999999999999972,
+          "via_pair_mohm": 2.1952405943709703,
+          "via_pair_nH": 0.7856671289508068
+        },
+        "47u_0805": {
+          "centroid_mm": [
+            132.77499999999995,
+            33.5
+          ],
+          "count": 40,
+          "layer": "F.Cu",
+          "node": "VRM",
+          "pitch_mm": 1.9000000000000057,
+          "via_pair_mohm": 0.3402622921275003,
+          "via_pair_nH": 0.1884315478956965
+        }
+      },
+      "overlap": {
+        "In1.Cu": {
+          "C_pF": 1895.6489745646325,
+          "area_mm2": 8625.022937159494,
+          "gap_mm": 0.14100000000000001
+        },
+        "In5.Cu": {
+          "C_pF": 1895.6489745646327,
+          "area_mm2": 8625.022937159494,
+          "gap_mm": 0.141
+        }
+      },
+      "path_length_mm": 46.21029411764685,
+      "plane_C_pF": 3791.2979491292654,
+      "plane_L_nH": 0.28492332025770367,
+      "plane_R_mohm": 4.620827708127795,
+      "plane_thickness_mm": 0.018,
+      "reg_L_nH": 0.85,
+      "reg_R_mohm": 0.35,
+      "sections": [
+        0.5164497501192012,
+        0.27745598389460735,
+        0.2060942659861915
+      ],
+      "span_mm": 166.54999999999998,
+      "tan_delta": 0.004
+    },
+    "model_basis": "Murata GRM v79 SPICE at 0 V and 25 C. Series C from 10 kHz reactance. ESR at first series resonance. ESL matches that resonance. No vendor MPN specified on board.",
+    "optimization": {
+      "after_max_mohm": 6.588444716281519,
+      "before_max_mohm": 11.407033053254025,
+      "candidate_count": 136,
+      "objective": "Minimize maximum |Z| at 10 kHz to 30 MHz over 3001 log samples. Preserve 80 bulk and 17 local sites. Keep >=1 of each original 0402 value.",
+      "reduction_pct": 42.242258039200934
+    },
+    "reference_models": {
+      "100n_0402": {
+        "ESL_nH": 0.36236,
+        "ESR_mohm": 20.73733,
+        "dielectric": "X7R",
+        "effective_uF": 0.094838,
+        "part": "GRM155R71C104KA88"
+      },
+      "10u_0805": {
+        "ESL_nH": 0.63822,
+        "ESR_mohm": 4.97772,
+        "dielectric": "X5R",
+        "effective_uF": 5.542215,
+        "part": "GRM219R61E106KA12"
+      },
+      "1u_0402": {
+        "ESL_nH": 0.33941,
+        "ESR_mohm": 14.41796,
+        "dielectric": "X5R",
+        "effective_uF": 0.505773,
+        "part": "GRM155R61E105KA12"
+      },
+      "220n_0402": {
+        "ESL_nH": 0.35108,
+        "ESR_mohm": 23.27029,
+        "dielectric": "X7R",
+        "effective_uF": 0.125467,
+        "part": "GRM155R71A224KE01"
+      },
+      "47u_0805": {
+        "ESL_nH": 0.87849,
+        "ESR_mohm": 3.05301,
+        "dielectric": "X5R",
+        "effective_uF": 31.932077,
+        "part": "GRM219R60J476ME44"
+      }
+    },
+    "samples": 30001,
+    "source": "https://www.murata.com/en-global/tool/data/spicedata/netlist-mlcc",
+    "target_mohm": 2.55
+  },
+  "board": "hardware/pcie_accel_20l.kicad_pcb",
+  "board_sha256": "bac63a8cb2502cf093310ad6825a22fb73a96d86a88fddc82339bacf557f8c51",
+  "coordinates": "KiCad mm, +x right, +y down",
+  "dfm": {
+    "area_mm2": 10880.590865210657,
+    "aspect_ratio_at_min_drill": 5.333333,
+    "board_thickness_mm": 1.6,
+    "circle_segments": 192,
+    "component_drill_mm_counts": {
+      "0.560": 10,
+      "1.000": 20,
+      "1.550": 8,
+      "3.180": 4
+    },
+    "hotspots": [],
+    "ipc_6012_screen": {
+      "class_2": "Nominally no breakout. Up to 90 degrees conditional on junction width and applicable revision.",
+      "class_3_inner_min_um": 25,
+      "class_3_outer_min_um": 50,
+      "limits": "Centered CAD holes only. Verify drill compensation, registration, plating, VIPPO and junctions by fabrication review and microsection. No class certification or universal aspect ratio limit.",
+      "nominal_inner_margin_um": 75.0,
+      "nominal_outer_margin_um": 50.0,
+      "reference": "https://www.ipc.org/system/files/technical_resource/E10%26S32_03.pdf"
+    },
+    "layers": {
+      "B.Cu": {
+        "area_mm2": 1722.96861,
+        "copper_pct": 15.83525,
+        "segments": 838,
+        "surface_pads": 515,
+        "thickness_um": 35,
+        "zones": 2
+      },
+      "F.Cu": {
+        "area_mm2": 1862.06615,
+        "copper_pct": 17.11365,
+        "segments": 1639,
+        "surface_pads": 1611,
+        "thickness_um": 35,
+        "zones": 18
+      },
+      "In1.Cu": {
+        "area_mm2": 9468.84389,
+        "copper_pct": 87.02509,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In10.Cu": {
+        "area_mm2": 9468.84389,
+        "copper_pct": 87.02509,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In11.Cu": {
+        "area_mm2": 522.07161,
+        "copper_pct": 4.79819,
+        "segments": 707,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In12.Cu": {
+        "area_mm2": 8971.78156,
+        "copper_pct": 82.45675,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In13.Cu": {
+        "area_mm2": 570.3563,
+        "copper_pct": 5.24196,
+        "segments": 764,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In14.Cu": {
+        "area_mm2": 9468.84389,
+        "copper_pct": 87.02509,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In15.Cu": {
+        "area_mm2": 520.23741,
+        "copper_pct": 4.78133,
+        "segments": 561,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In16.Cu": {
+        "area_mm2": 8996.28599,
+        "copper_pct": 82.68196,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In17.Cu": {
+        "area_mm2": 547.38718,
+        "copper_pct": 5.03086,
+        "segments": 413,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In18.Cu": {
+        "area_mm2": 9468.84389,
+        "copper_pct": 87.02509,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In2.Cu": {
+        "area_mm2": 453.45412,
+        "copper_pct": 4.16755,
+        "segments": 510,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In3.Cu": {
+        "area_mm2": 9009.34428,
+        "copper_pct": 82.80198,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In4.Cu": {
+        "area_mm2": 456.03631,
+        "copper_pct": 4.19128,
+        "segments": 549,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In5.Cu": {
+        "area_mm2": 9468.84389,
+        "copper_pct": 87.02509,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In6.Cu": {
+        "area_mm2": 474.23938,
+        "copper_pct": 4.35858,
+        "segments": 681,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In7.Cu": {
+        "area_mm2": 9009.53661,
+        "copper_pct": 82.80374,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      },
+      "In8.Cu": {
+        "area_mm2": 498.76187,
+        "copper_pct": 4.58396,
+        "segments": 918,
+        "surface_pads": 0,
+        "thickness_um": 12,
+        "zones": 0
+      },
+      "In9.Cu": {
+        "area_mm2": 9468.84389,
+        "copper_pct": 87.02509,
+        "segments": 0,
+        "surface_pads": 0,
+        "thickness_um": 18,
+        "zones": 1
+      }
+    },
+    "max_symmetric_delta_pp": 1.2784,
+    "method": "Area of clipped union of cached fills, round-ended tracks, pads and via lands minus all drill bores / gross Edge.Cuts area. Plan view excludes barrel walls and VIPPO caps.",
+    "min_annular_ring_mm": 0.1,
+    "min_aspect_ratio": 5.333333,
+    "min_drill_mm": 0.3,
+    "symmetric_pairs": [
+      {
+        "abs_delta_pp": 1.2784,
+        "bottom": "B.Cu",
+        "delta_pp": 1.2784,
+        "top": "F.Cu"
+      },
+      {
+        "abs_delta_pp": 0.0,
+        "bottom": "In18.Cu",
+        "delta_pp": 0.0,
+        "top": "In1.Cu"
+      },
+      {
+        "abs_delta_pp": 0.86331,
+        "bottom": "In17.Cu",
+        "delta_pp": -0.86331,
+        "top": "In2.Cu"
+      },
+      {
+        "abs_delta_pp": 0.12002,
+        "bottom": "In16.Cu",
+        "delta_pp": 0.12002,
+        "top": "In3.Cu"
+      },
+      {
+        "abs_delta_pp": 0.59005,
+        "bottom": "In15.Cu",
+        "delta_pp": -0.59005,
+        "top": "In4.Cu"
+      },
+      {
+        "abs_delta_pp": 0.0,
+        "bottom": "In14.Cu",
+        "delta_pp": 0.0,
+        "top": "In5.Cu"
+      },
+      {
+        "abs_delta_pp": 0.88338,
+        "bottom": "In13.Cu",
+        "delta_pp": -0.88338,
+        "top": "In6.Cu"
+      },
+      {
+        "abs_delta_pp": 0.34699,
+        "bottom": "In12.Cu",
+        "delta_pp": 0.34699,
+        "top": "In7.Cu"
+      },
+      {
+        "abs_delta_pp": 0.21423,
+        "bottom": "In11.Cu",
+        "delta_pp": -0.21423,
+        "top": "In8.Cu"
+      },
+      {
+        "abs_delta_pp": 0.0,
+        "bottom": "In10.Cu",
+        "delta_pp": 0.0,
+        "top": "In9.Cu"
+      }
+    ],
+    "u1": {
+      "balls": 400,
+      "min_pad_gap_mm": 0.34,
+      "min_via_land_gap_mm": 0.3,
+      "min_via_pitch_mm": 0.8,
+      "pitch_mm": 0.8,
+      "vias": 264
+    },
+    "via_count": 1990,
+    "via_drill_mm_counts": {
+      "0.300": 1990
+    },
+    "via_land_mm_counts": {
+      "0.500": 1990
+    },
+    "warpage_screen": "Review the largest pair delta first. Global area ignores local distribution, material CTE, press cycle and reflow profile. No bow/twist prediction or acceptance limit.",
+    "worst_pair": [
+      "F.Cu",
+      "B.Cu"
+    ]
+  },
+  "hotspots": [
+    {
+      "detail": "VCCINT_0V85 at 60 A, 85 °C, 18 µm — worst load drop 131.97 mV (15.53%)",
+      "layer": "In3.Cu",
+      "severity": "high",
+      "type": "ir_drop",
+      "x": 78.0,
+      "y": 38.2
+    },
+    {
+      "detail": "VCCINT_0V85 at 60 A, 85 °C, 18 µm — local FEM maximum 893.2 A/mm², mesh sensitive",
+      "layer": "In3.Cu",
+      "severity": "warning",
+      "type": "current_density",
+      "x": 89.83265,
+      "y": 38.24607
+    },
+    {
+      "detail": "VDDQ_DDR5_1V1 at 8 A, 85 °C, 18 µm — worst load drop 19.84 mV (1.80%)",
+      "layer": "In7.Cu",
+      "severity": "info",
+      "type": "ir_drop",
+      "x": 65.4,
+      "y": 4.8
+    },
+    {
+      "detail": "VDDQ_DDR5_1V1 at 8 A, 85 °C, 18 µm — local FEM maximum 230.6 A/mm², mesh sensitive",
+      "layer": "In7.Cu",
+      "severity": "warning",
+      "type": "current_density",
+      "x": 133.8234,
+      "y": 9.56323
+    },
+    {
+      "detail": "U1 at 45 °C inlet and 200 LFM reaches the assumed 100 °C limit at 61.0 W in the illustrative model.",
+      "layer": "F.Cu",
+      "severity": "high",
+      "type": "thermal",
+      "x": 84.0,
+      "y": 33.0
+    },
+    {
+      "detail": "J5 8-pin and J1 share +12V. Validate sharing, sense wiring and backfeed. 244.4 W modeled input at the phase-label sum.",
+      "layer": "F.Cu",
+      "severity": "high",
+      "type": "power_budget",
+      "x": 148.8,
+      "y": 6.7
+    }
+  ],
+  "ir_drop": {
+    "assumed_budget_pct": 3.0,
+    "drmos_xy_mm": {
+      "U11": [
+        148.1,
+        17.0
+      ],
+      "U12": [
+        148.1,
+        28.0
+      ],
+      "U13": [
+        148.1,
+        39.0
+      ],
+      "U14": [
+        148.1,
+        50.0
+      ]
+    },
+    "hotspots": [
+      {
+        "detail": "VCCINT_0V85 at 60 A, 85 °C, 18 µm — worst load drop 131.97 mV (15.53%)",
+        "layer": "In3.Cu",
+        "severity": "high",
+        "type": "ir_drop",
+        "x": 78.0,
+        "y": 38.2
+      },
+      {
+        "detail": "VCCINT_0V85 at 60 A, 85 °C, 18 µm — local FEM maximum 893.2 A/mm², mesh sensitive",
+        "layer": "In3.Cu",
+        "severity": "warning",
+        "type": "current_density",
+        "x": 89.83265,
+        "y": 38.24607
+      },
+      {
+        "detail": "VDDQ_DDR5_1V1 at 8 A, 85 °C, 18 µm — worst load drop 19.84 mV (1.80%)",
+        "layer": "In7.Cu",
+        "severity": "info",
+        "type": "ir_drop",
+        "x": 65.4,
+        "y": 4.8
+      },
+      {
+        "detail": "VDDQ_DDR5_1V1 at 8 A, 85 °C, 18 µm — local FEM maximum 230.6 A/mm², mesh sensitive",
+        "layer": "In7.Cu",
+        "severity": "warning",
+        "type": "current_density",
+        "x": 133.8234,
+        "y": 9.56323
+      }
+    ],
+    "limitations": "No package, return, trace, barrel or converter losses. Uniform temperature. Peak J is element-local and mesh sensitive. Currents and alert budget are illustrative.",
+    "method": "2D P1 sparse FEM. Cached pours include foreign antipads. Same-net drill walls at sources are ideal voltage clamps. All other edges insulated except load contacts. Equal current per ball split across F.Cu cluster vias. Single positive sheet only.",
+    "rails": {
+      "In3.Cu": {
+        "assumed_current_A": 60.0,
+        "board_copper_um": 18,
+        "cases": {
+          "18um_20C": {
+            "conductivity_S_m": 58000000.0,
+            "copper_um": 18,
+            "max_drop_mV": 105.119530337223,
+            "mean_load_drop_mV": 96.5898729313285,
+            "peak_current_density_A_mm2": 893.1802853980535,
+            "plane_loss_W": 5.79539237587971,
+            "sheet_mohm_sq": 0.9578544061302682,
+            "temperature_C": 20,
+            "worst_load_drop_mV": 105.119530337223
+          },
+          "18um_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 18,
+            "max_drop_mV": 131.9682415488947,
+            "mean_load_drop_mV": 121.26001363673277,
+            "peak_current_density_A_mm2": 893.1802853980535,
+            "plane_loss_W": 7.275600818203966,
+            "sheet_mohm_sq": 1.2025012025012025,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 131.9682415488947
+          },
+          "35um_20C": {
+            "conductivity_S_m": 58000000.0,
+            "copper_um": 35,
+            "max_drop_mV": 54.06147274485754,
+            "mean_load_drop_mV": 49.67479179325466,
+            "peak_current_density_A_mm2": 459.3498610618561,
+            "plane_loss_W": 2.9804875075952797,
+            "sheet_mohm_sq": 0.4926108374384236,
+            "temperature_C": 20,
+            "worst_load_drop_mV": 54.06147274485754
+          },
+          "35um_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 35,
+            "max_drop_mV": 67.86938136800298,
+            "mean_load_drop_mV": 62.36229272746257,
+            "peak_current_density_A_mm2": 459.3498610618561,
+            "plane_loss_W": 3.741737563647754,
+            "sheet_mohm_sq": 0.6184291898577613,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 67.86938136800298
+          },
+          "70um_20C": {
+            "conductivity_S_m": 58000000.0,
+            "copper_um": 70,
+            "max_drop_mV": 27.03073637242877,
+            "mean_load_drop_mV": 24.83739589662733,
+            "peak_current_density_A_mm2": 229.67493053092804,
+            "plane_loss_W": 1.4902437537976398,
+            "sheet_mohm_sq": 0.2463054187192118,
+            "temperature_C": 20,
+            "worst_load_drop_mV": 27.03073637242877
+          },
+          "70um_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 70,
+            "max_drop_mV": 33.93469068400149,
+            "mean_load_drop_mV": 31.181146363731283,
+            "peak_current_density_A_mm2": 229.67493053092804,
+            "plane_loss_W": 1.870868781823877,
+            "sheet_mohm_sq": 0.30921459492888065,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 33.93469068400149
+          }
+        },
+        "current_balance_error_A": 2.6287239052180666e-10,
+        "elements": 339299,
+        "foreign_through_vias": 1840,
+        "mesh_area_mm2": 8715.417494911806,
+        "mesh_check": {
+          "change_pct": {
+            "peak_current_density_A_mm2": 7.875993692972294,
+            "worst_load_drop_mV": 0.7072537487963881
+          },
+          "coarse_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 18,
+            "max_drop_mV": 131.0414460095154,
+            "mean_load_drop_mV": 120.4819234007306,
+            "peak_current_density_A_mm2": 827.9694627334318,
+            "plane_loss_W": 7.2289154040438355,
+            "sheet_mohm_sq": 1.2025012025012025,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 131.0414460095154
+          },
+          "coarse_elements": 156170,
+          "coarse_grid_mm": 0.48
+        },
+        "mesh_max_grid_mm": 0.3,
+        "net": "VCCINT_0V85",
+        "nodes": 188684,
+        "peak_J_xy_mm": [
+          89.83265,
+          38.24607
+        ],
+        "power_plane_area_mm2": 8715.32326739051,
+        "sink_vias": 25,
+        "source_vias": 84,
+        "supply_V": 0.85,
+        "terminals": {
+          "L1": {
+            "pad_count": 1,
+            "pad_xy_mm": [
+              [
+                137.3,
+                17.0
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                136.5,
+                14.3
+              ],
+              [
+                136.5,
+                15.2
+              ],
+              [
+                136.5,
+                16.1
+              ],
+              [
+                136.5,
+                17.0
+              ],
+              [
+                136.5,
+                17.9
+              ],
+              [
+                136.5,
+                18.8
+              ],
+              [
+                136.5,
+                19.7
+              ],
+              [
+                137.3,
+                14.3
+              ],
+              [
+                137.3,
+                15.2
+              ],
+              [
+                137.3,
+                16.1
+              ],
+              [
+                137.3,
+                17.0
+              ],
+              [
+                137.3,
+                17.9
+              ],
+              [
+                137.3,
+                18.8
+              ],
+              [
+                137.3,
+                19.7
+              ],
+              [
+                138.1,
+                14.3
+              ],
+              [
+                138.1,
+                15.2
+              ],
+              [
+                138.1,
+                16.1
+              ],
+              [
+                138.1,
+                17.0
+              ],
+              [
+                138.1,
+                17.9
+              ],
+              [
+                138.1,
+                18.8
+              ],
+              [
+                138.1,
+                19.7
+              ]
+            ]
+          },
+          "L2": {
+            "pad_count": 1,
+            "pad_xy_mm": [
+              [
+                137.3,
+                28.0
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                136.5,
+                25.3
+              ],
+              [
+                136.5,
+                26.2
+              ],
+              [
+                136.5,
+                27.1
+              ],
+              [
+                136.5,
+                28.0
+              ],
+              [
+                136.5,
+                28.9
+              ],
+              [
+                136.5,
+                29.8
+              ],
+              [
+                136.5,
+                30.7
+              ],
+              [
+                137.3,
+                25.3
+              ],
+              [
+                137.3,
+                26.2
+              ],
+              [
+                137.3,
+                27.1
+              ],
+              [
+                137.3,
+                28.0
+              ],
+              [
+                137.3,
+                28.9
+              ],
+              [
+                137.3,
+                29.8
+              ],
+              [
+                137.3,
+                30.7
+              ],
+              [
+                138.1,
+                25.3
+              ],
+              [
+                138.1,
+                26.2
+              ],
+              [
+                138.1,
+                27.1
+              ],
+              [
+                138.1,
+                28.0
+              ],
+              [
+                138.1,
+                28.9
+              ],
+              [
+                138.1,
+                29.8
+              ],
+              [
+                138.1,
+                30.7
+              ]
+            ]
+          },
+          "L3": {
+            "pad_count": 1,
+            "pad_xy_mm": [
+              [
+                137.3,
+                39.0
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                136.5,
+                36.3
+              ],
+              [
+                136.5,
+                37.2
+              ],
+              [
+                136.5,
+                38.1
+              ],
+              [
+                136.5,
+                39.0
+              ],
+              [
+                136.5,
+                39.9
+              ],
+              [
+                136.5,
+                40.8
+              ],
+              [
+                136.5,
+                41.7
+              ],
+              [
+                137.3,
+                36.3
+              ],
+              [
+                137.3,
+                37.2
+              ],
+              [
+                137.3,
+                38.1
+              ],
+              [
+                137.3,
+                39.0
+              ],
+              [
+                137.3,
+                39.9
+              ],
+              [
+                137.3,
+                40.8
+              ],
+              [
+                137.3,
+                41.7
+              ],
+              [
+                138.1,
+                36.3
+              ],
+              [
+                138.1,
+                37.2
+              ],
+              [
+                138.1,
+                38.1
+              ],
+              [
+                138.1,
+                39.0
+              ],
+              [
+                138.1,
+                39.9
+              ],
+              [
+                138.1,
+                40.8
+              ],
+              [
+                138.1,
+                41.7
+              ]
+            ]
+          },
+          "L4": {
+            "pad_count": 1,
+            "pad_xy_mm": [
+              [
+                137.3,
+                50.0
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                136.5,
+                47.3
+              ],
+              [
+                136.5,
+                48.2
+              ],
+              [
+                136.5,
+                49.1
+              ],
+              [
+                136.5,
+                50.0
+              ],
+              [
+                136.5,
+                50.9
+              ],
+              [
+                136.5,
+                51.8
+              ],
+              [
+                136.5,
+                52.7
+              ],
+              [
+                137.3,
+                47.3
+              ],
+              [
+                137.3,
+                48.2
+              ],
+              [
+                137.3,
+                49.1
+              ],
+              [
+                137.3,
+                50.0
+              ],
+              [
+                137.3,
+                50.9
+              ],
+              [
+                137.3,
+                51.8
+              ],
+              [
+                137.3,
+                52.7
+              ],
+              [
+                138.1,
+                47.3
+              ],
+              [
+                138.1,
+                48.2
+              ],
+              [
+                138.1,
+                49.1
+              ],
+              [
+                138.1,
+                50.0
+              ],
+              [
+                138.1,
+                50.9
+              ],
+              [
+                138.1,
+                51.8
+              ],
+              [
+                138.1,
+                52.7
+              ]
+            ]
+          },
+          "U1": {
+            "pad_count": 67,
+            "pad_xy_mm": [
+              [
+                78.0,
+                38.2
+              ],
+              [
+                77.2,
+                35.8
+              ],
+              [
+                77.2,
+                36.6
+              ],
+              [
+                77.2,
+                37.4
+              ],
+              [
+                77.2,
+                38.2
+              ],
+              [
+                77.2,
+                39.0
+              ],
+              [
+                77.2,
+                39.8
+              ],
+              [
+                77.2,
+                40.6
+              ],
+              [
+                80.4,
+                38.2
+              ],
+              [
+                79.6,
+                35.8
+              ],
+              [
+                79.6,
+                36.6
+              ],
+              [
+                79.6,
+                37.4
+              ],
+              [
+                79.6,
+                38.2
+              ],
+              [
+                79.6,
+                39.0
+              ],
+              [
+                79.6,
+                39.8
+              ],
+              [
+                79.6,
+                40.6
+              ],
+              [
+                82.8,
+                38.2
+              ],
+              [
+                82.0,
+                35.8
+              ],
+              [
+                82.0,
+                36.6
+              ],
+              [
+                82.0,
+                37.4
+              ],
+              [
+                82.0,
+                38.2
+              ],
+              [
+                82.0,
+                39.0
+              ],
+              [
+                82.0,
+                39.8
+              ],
+              [
+                82.0,
+                40.6
+              ],
+              [
+                85.2,
+                38.2
+              ],
+              [
+                84.4,
+                35.8
+              ],
+              [
+                84.4,
+                36.6
+              ],
+              [
+                84.4,
+                37.4
+              ],
+              [
+                84.4,
+                38.2
+              ],
+              [
+                84.4,
+                39.0
+              ],
+              [
+                84.4,
+                39.8
+              ],
+              [
+                84.4,
+                40.6
+              ],
+              [
+                87.6,
+                38.2
+              ],
+              [
+                86.8,
+                35.8
+              ],
+              [
+                86.8,
+                36.6
+              ],
+              [
+                86.8,
+                37.4
+              ],
+              [
+                86.8,
+                38.2
+              ],
+              [
+                86.8,
+                39.0
+              ],
+              [
+                86.8,
+                39.8
+              ],
+              [
+                86.8,
+                40.6
+              ],
+              [
+                90.0,
+                38.2
+              ],
+              [
+                89.2,
+                35.8
+              ],
+              [
+                89.2,
+                36.6
+              ],
+              [
+                89.2,
+                37.4
+              ],
+              [
+                89.2,
+                38.2
+              ],
+              [
+                89.2,
+                39.0
+              ],
+              [
+                89.2,
+                39.8
+              ],
+              [
+                89.2,
+                40.6
+              ],
+              [
+                91.6,
+                35.8
+              ],
+              [
+                91.6,
+                36.6
+              ],
+              [
+                91.6,
+                37.4
+              ],
+              [
+                91.6,
+                38.2
+              ],
+              [
+                91.6,
+                39.0
+              ],
+              [
+                91.6,
+                39.8
+              ],
+              [
+                91.6,
+                40.6
+              ],
+              [
+                78.8,
+                32.6
+              ],
+              [
+                82.0,
+                32.6
+              ],
+              [
+                84.4,
+                32.6
+              ],
+              [
+                78.8,
+                35.0
+              ],
+              [
+                82.0,
+                35.0
+              ],
+              [
+                84.4,
+                35.0
+              ],
+              [
+                86.0,
+                31.8
+              ],
+              [
+                86.0,
+                33.4
+              ],
+              [
+                86.0,
+                35.0
+              ],
+              [
+                88.4,
+                32.6
+              ],
+              [
+                86.8,
+                32.6
+              ],
+              [
+                86.8,
+                33.4
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                78.0,
+                38.2
+              ],
+              [
+                80.4,
+                38.2
+              ],
+              [
+                82.8,
+                38.2
+              ],
+              [
+                85.2,
+                38.2
+              ],
+              [
+                87.6,
+                38.2
+              ],
+              [
+                90.0,
+                38.2
+              ],
+              [
+                91.6,
+                35.8
+              ],
+              [
+                91.6,
+                36.6
+              ],
+              [
+                91.6,
+                37.4
+              ],
+              [
+                91.6,
+                38.2
+              ],
+              [
+                91.6,
+                39.0
+              ],
+              [
+                91.6,
+                39.8
+              ],
+              [
+                91.6,
+                40.6
+              ],
+              [
+                78.8,
+                32.6
+              ],
+              [
+                82.0,
+                32.6
+              ],
+              [
+                84.4,
+                32.6
+              ],
+              [
+                78.8,
+                35.0
+              ],
+              [
+                82.0,
+                35.0
+              ],
+              [
+                84.4,
+                35.0
+              ],
+              [
+                86.0,
+                31.8
+              ],
+              [
+                86.0,
+                33.4
+              ],
+              [
+                86.0,
+                35.0
+              ],
+              [
+                88.4,
+                32.6
+              ],
+              [
+                86.8,
+                32.6
+              ],
+              [
+                86.8,
+                33.4
+              ]
+            ]
+          }
+        },
+        "u1_antipads": 239,
+        "u1_connected_vias": 25,
+        "worst_load_via_mm": [
+          78.0,
+          38.2
+        ]
+      },
+      "In7.Cu": {
+        "assumed_current_A": 8.0,
+        "board_copper_um": 18,
+        "cases": {
+          "18um_20C": {
+            "conductivity_S_m": 58000000.0,
+            "copper_um": 18,
+            "max_drop_mV": 15.804366941729578,
+            "mean_load_drop_mV": 13.80319523592928,
+            "peak_current_density_A_mm2": 230.57410437816532,
+            "plane_loss_W": 0.11042556188743424,
+            "sheet_mohm_sq": 0.9578544061302682,
+            "temperature_C": 20,
+            "worst_load_drop_mV": 15.804366941729578
+          },
+          "18um_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 18,
+            "max_drop_mV": 19.840980143296875,
+            "mean_load_drop_mV": 17.32868665982464,
+            "peak_current_density_A_mm2": 230.57410437816532,
+            "plane_loss_W": 0.1386294932785971,
+            "sheet_mohm_sq": 1.2025012025012025,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 19.840980143296875
+          },
+          "35um_20C": {
+            "conductivity_S_m": 58000000.0,
+            "copper_um": 35,
+            "max_drop_mV": 8.127960141460925,
+            "mean_load_drop_mV": 7.098786121335058,
+            "peak_current_density_A_mm2": 118.5809679659136,
+            "plane_loss_W": 0.05679028897068047,
+            "sheet_mohm_sq": 0.4926108374384236,
+            "temperature_C": 20,
+            "worst_load_drop_mV": 8.127960141460925
+          },
+          "35um_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 35,
+            "max_drop_mV": 10.203932645124107,
+            "mean_load_drop_mV": 8.911895996481244,
+            "peak_current_density_A_mm2": 118.5809679659136,
+            "plane_loss_W": 0.07129516797184995,
+            "sheet_mohm_sq": 0.6184291898577613,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 10.203932645124107
+          },
+          "70um_20C": {
+            "conductivity_S_m": 58000000.0,
+            "copper_um": 70,
+            "max_drop_mV": 4.063980070730462,
+            "mean_load_drop_mV": 3.549393060667529,
+            "peak_current_density_A_mm2": 59.2904839829568,
+            "plane_loss_W": 0.028395144485340234,
+            "sheet_mohm_sq": 0.2463054187192118,
+            "temperature_C": 20,
+            "worst_load_drop_mV": 4.063980070730462
+          },
+          "70um_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 70,
+            "max_drop_mV": 5.1019663225620535,
+            "mean_load_drop_mV": 4.455947998240622,
+            "peak_current_density_A_mm2": 59.2904839829568,
+            "plane_loss_W": 0.03564758398592498,
+            "sheet_mohm_sq": 0.30921459492888065,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 5.1019663225620535
+          }
+        },
+        "current_balance_error_A": 4.7336357056337874e-11,
+        "elements": 378019,
+        "foreign_through_vias": 1823,
+        "mesh_area_mm2": 8717.791158031296,
+        "mesh_check": {
+          "change_pct": {
+            "peak_current_density_A_mm2": 5.3182686170497595,
+            "worst_load_drop_mV": 0.6225465057575041
+          },
+          "coarse_85C": {
+            "conductivity_S_m": 46200000.0,
+            "copper_um": 18,
+            "max_drop_mV": 19.718225022422384,
+            "mean_load_drop_mV": 17.216958823238304,
+            "peak_current_density_A_mm2": 218.93077754303127,
+            "plane_loss_W": 0.13773567058590644,
+            "sheet_mohm_sq": 1.2025012025012025,
+            "temperature_C": 85,
+            "worst_load_drop_mV": 19.718225022422384
+          },
+          "coarse_elements": 173055,
+          "coarse_grid_mm": 0.48
+        },
+        "mesh_max_grid_mm": 0.3,
+        "net": "VDDQ_DDR5_1V1",
+        "nodes": 208957,
+        "peak_J_xy_mm": [
+          133.8234,
+          9.56323
+        ],
+        "power_plane_area_mm2": 8717.651498482795,
+        "sink_vias": 158,
+        "source_vias": 4,
+        "supply_V": 1.1,
+        "terminals": {
+          "U1": {
+            "pad_count": 22,
+            "pad_xy_mm": [
+              [
+                76.4,
+                30.2
+              ],
+              [
+                78.0,
+                30.2
+              ],
+              [
+                77.2,
+                30.2
+              ],
+              [
+                78.8,
+                30.2
+              ],
+              [
+                80.4,
+                30.2
+              ],
+              [
+                79.6,
+                30.2
+              ],
+              [
+                87.6,
+                30.2
+              ],
+              [
+                89.2,
+                30.2
+              ],
+              [
+                88.4,
+                30.2
+              ],
+              [
+                90.0,
+                30.2
+              ],
+              [
+                91.6,
+                30.2
+              ],
+              [
+                90.8,
+                30.2
+              ],
+              [
+                81.2,
+                25.4
+              ],
+              [
+                81.2,
+                30.2
+              ],
+              [
+                82.0,
+                30.2
+              ],
+              [
+                83.6,
+                30.2
+              ],
+              [
+                84.4,
+                30.2
+              ],
+              [
+                86.0,
+                30.2
+              ],
+              [
+                86.8,
+                25.4
+              ],
+              [
+                86.8,
+                30.2
+              ],
+              [
+                82.8,
+                30.2
+              ],
+              [
+                85.2,
+                30.2
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                76.4,
+                30.2
+              ],
+              [
+                78.0,
+                30.2
+              ],
+              [
+                77.2,
+                30.2
+              ],
+              [
+                78.8,
+                30.2
+              ],
+              [
+                80.4,
+                30.2
+              ],
+              [
+                79.6,
+                30.2
+              ],
+              [
+                87.6,
+                30.2
+              ],
+              [
+                89.2,
+                30.2
+              ],
+              [
+                88.4,
+                30.2
+              ],
+              [
+                90.0,
+                30.2
+              ],
+              [
+                91.6,
+                30.2
+              ],
+              [
+                90.8,
+                30.2
+              ],
+              [
+                81.2,
+                25.4
+              ],
+              [
+                81.2,
+                30.2
+              ],
+              [
+                82.0,
+                30.2
+              ],
+              [
+                83.6,
+                30.2
+              ],
+              [
+                84.4,
+                30.2
+              ],
+              [
+                86.0,
+                30.2
+              ],
+              [
+                86.8,
+                25.4
+              ],
+              [
+                86.8,
+                30.2
+              ],
+              [
+                82.8,
+                30.2
+              ],
+              [
+                85.2,
+                30.2
+              ]
+            ]
+          },
+          "U2": {
+            "pad_count": 54,
+            "pad_xy_mm": [
+              [
+                59.8,
+                9.6
+              ],
+              [
+                59.8,
+                10.4
+              ],
+              [
+                59.8,
+                11.2
+              ],
+              [
+                59.8,
+                12.0
+              ],
+              [
+                59.8,
+                12.8
+              ],
+              [
+                59.8,
+                13.6
+              ],
+              [
+                61.4,
+                9.6
+              ],
+              [
+                61.4,
+                10.4
+              ],
+              [
+                61.4,
+                11.2
+              ],
+              [
+                61.4,
+                12.0
+              ],
+              [
+                61.4,
+                12.8
+              ],
+              [
+                61.4,
+                13.6
+              ],
+              [
+                64.6,
+                9.6
+              ],
+              [
+                64.6,
+                10.4
+              ],
+              [
+                64.6,
+                11.2
+              ],
+              [
+                64.6,
+                12.0
+              ],
+              [
+                64.6,
+                12.8
+              ],
+              [
+                64.6,
+                13.6
+              ],
+              [
+                66.2,
+                9.6
+              ],
+              [
+                66.2,
+                10.4
+              ],
+              [
+                66.2,
+                11.2
+              ],
+              [
+                66.2,
+                12.0
+              ],
+              [
+                66.2,
+                12.8
+              ],
+              [
+                66.2,
+                13.6
+              ],
+              [
+                60.6,
+                3.2
+              ],
+              [
+                60.6,
+                4.0
+              ],
+              [
+                59.8,
+                4.0
+              ],
+              [
+                63.8,
+                3.2
+              ],
+              [
+                63.8,
+                4.0
+              ],
+              [
+                63.0,
+                4.0
+              ],
+              [
+                67.0,
+                3.2
+              ],
+              [
+                67.0,
+                4.0
+              ],
+              [
+                66.2,
+                4.0
+              ],
+              [
+                62.2,
+                4.8
+              ],
+              [
+                62.2,
+                5.6
+              ],
+              [
+                61.4,
+                5.6
+              ],
+              [
+                65.4,
+                4.8
+              ],
+              [
+                65.4,
+                5.6
+              ],
+              [
+                64.6,
+                5.6
+              ],
+              [
+                60.6,
+                6.4
+              ],
+              [
+                60.6,
+                7.2
+              ],
+              [
+                59.8,
+                7.2
+              ],
+              [
+                63.8,
+                6.4
+              ],
+              [
+                63.8,
+                7.2
+              ],
+              [
+                63.0,
+                7.2
+              ],
+              [
+                67.0,
+                6.4
+              ],
+              [
+                67.0,
+                7.2
+              ],
+              [
+                66.2,
+                7.2
+              ],
+              [
+                62.2,
+                8.0
+              ],
+              [
+                62.2,
+                8.8
+              ],
+              [
+                61.4,
+                8.8
+              ],
+              [
+                65.4,
+                8.0
+              ],
+              [
+                65.4,
+                8.8
+              ],
+              [
+                64.6,
+                8.8
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                59.8,
+                9.6
+              ],
+              [
+                59.8,
+                10.4
+              ],
+              [
+                59.8,
+                11.2
+              ],
+              [
+                59.8,
+                12.0
+              ],
+              [
+                59.8,
+                12.8
+              ],
+              [
+                59.8,
+                13.6
+              ],
+              [
+                61.4,
+                9.6
+              ],
+              [
+                61.4,
+                10.4
+              ],
+              [
+                61.4,
+                11.2
+              ],
+              [
+                61.4,
+                12.0
+              ],
+              [
+                61.4,
+                12.8
+              ],
+              [
+                61.4,
+                13.6
+              ],
+              [
+                64.6,
+                9.6
+              ],
+              [
+                64.6,
+                10.4
+              ],
+              [
+                64.6,
+                11.2
+              ],
+              [
+                64.6,
+                12.0
+              ],
+              [
+                64.6,
+                12.8
+              ],
+              [
+                64.6,
+                13.6
+              ],
+              [
+                66.2,
+                9.6
+              ],
+              [
+                66.2,
+                10.4
+              ],
+              [
+                66.2,
+                11.2
+              ],
+              [
+                66.2,
+                12.0
+              ],
+              [
+                66.2,
+                12.8
+              ],
+              [
+                66.2,
+                13.6
+              ],
+              [
+                60.6,
+                3.2
+              ],
+              [
+                63.8,
+                3.2
+              ],
+              [
+                67.0,
+                3.2
+              ],
+              [
+                62.2,
+                4.8
+              ],
+              [
+                65.4,
+                4.8
+              ],
+              [
+                60.6,
+                6.4
+              ],
+              [
+                63.8,
+                6.4
+              ],
+              [
+                67.0,
+                6.4
+              ],
+              [
+                62.2,
+                8.0
+              ],
+              [
+                65.4,
+                8.0
+              ]
+            ]
+          },
+          "U3": {
+            "pad_count": 54,
+            "pad_xy_mm": [
+              [
+                71.8,
+                9.6
+              ],
+              [
+                71.8,
+                10.4
+              ],
+              [
+                71.8,
+                11.2
+              ],
+              [
+                71.8,
+                12.0
+              ],
+              [
+                71.8,
+                12.8
+              ],
+              [
+                71.8,
+                13.6
+              ],
+              [
+                73.4,
+                9.6
+              ],
+              [
+                73.4,
+                10.4
+              ],
+              [
+                73.4,
+                11.2
+              ],
+              [
+                73.4,
+                12.0
+              ],
+              [
+                73.4,
+                12.8
+              ],
+              [
+                73.4,
+                13.6
+              ],
+              [
+                76.6,
+                9.6
+              ],
+              [
+                76.6,
+                10.4
+              ],
+              [
+                76.6,
+                11.2
+              ],
+              [
+                76.6,
+                12.0
+              ],
+              [
+                76.6,
+                12.8
+              ],
+              [
+                76.6,
+                13.6
+              ],
+              [
+                78.2,
+                9.6
+              ],
+              [
+                78.2,
+                10.4
+              ],
+              [
+                78.2,
+                11.2
+              ],
+              [
+                78.2,
+                12.0
+              ],
+              [
+                78.2,
+                12.8
+              ],
+              [
+                78.2,
+                13.6
+              ],
+              [
+                72.6,
+                3.2
+              ],
+              [
+                72.6,
+                4.0
+              ],
+              [
+                71.8,
+                4.0
+              ],
+              [
+                75.8,
+                3.2
+              ],
+              [
+                75.8,
+                4.0
+              ],
+              [
+                75.0,
+                4.0
+              ],
+              [
+                79.0,
+                3.2
+              ],
+              [
+                79.0,
+                4.0
+              ],
+              [
+                78.2,
+                4.0
+              ],
+              [
+                74.2,
+                4.8
+              ],
+              [
+                74.2,
+                5.6
+              ],
+              [
+                73.4,
+                5.6
+              ],
+              [
+                77.4,
+                4.8
+              ],
+              [
+                77.4,
+                5.6
+              ],
+              [
+                76.6,
+                5.6
+              ],
+              [
+                72.6,
+                6.4
+              ],
+              [
+                72.6,
+                7.2
+              ],
+              [
+                71.8,
+                7.2
+              ],
+              [
+                75.8,
+                6.4
+              ],
+              [
+                75.8,
+                7.2
+              ],
+              [
+                75.0,
+                7.2
+              ],
+              [
+                79.0,
+                6.4
+              ],
+              [
+                79.0,
+                7.2
+              ],
+              [
+                78.2,
+                7.2
+              ],
+              [
+                74.2,
+                8.0
+              ],
+              [
+                74.2,
+                8.8
+              ],
+              [
+                73.4,
+                8.8
+              ],
+              [
+                77.4,
+                8.0
+              ],
+              [
+                77.4,
+                8.8
+              ],
+              [
+                76.6,
+                8.8
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                71.8,
+                9.6
+              ],
+              [
+                71.8,
+                10.4
+              ],
+              [
+                71.8,
+                11.2
+              ],
+              [
+                71.8,
+                12.0
+              ],
+              [
+                71.8,
+                12.8
+              ],
+              [
+                71.8,
+                13.6
+              ],
+              [
+                73.4,
+                9.6
+              ],
+              [
+                73.4,
+                10.4
+              ],
+              [
+                73.4,
+                11.2
+              ],
+              [
+                73.4,
+                12.0
+              ],
+              [
+                73.4,
+                12.8
+              ],
+              [
+                73.4,
+                13.6
+              ],
+              [
+                76.6,
+                9.6
+              ],
+              [
+                76.6,
+                10.4
+              ],
+              [
+                76.6,
+                11.2
+              ],
+              [
+                76.6,
+                12.0
+              ],
+              [
+                76.6,
+                12.8
+              ],
+              [
+                76.6,
+                13.6
+              ],
+              [
+                78.2,
+                9.6
+              ],
+              [
+                78.2,
+                10.4
+              ],
+              [
+                78.2,
+                11.2
+              ],
+              [
+                78.2,
+                12.0
+              ],
+              [
+                78.2,
+                12.8
+              ],
+              [
+                78.2,
+                13.6
+              ],
+              [
+                72.6,
+                3.2
+              ],
+              [
+                75.8,
+                3.2
+              ],
+              [
+                79.0,
+                3.2
+              ],
+              [
+                74.2,
+                4.8
+              ],
+              [
+                77.4,
+                4.8
+              ],
+              [
+                72.6,
+                6.4
+              ],
+              [
+                75.8,
+                6.4
+              ],
+              [
+                79.0,
+                6.4
+              ],
+              [
+                74.2,
+                8.0
+              ],
+              [
+                77.4,
+                8.0
+              ]
+            ]
+          },
+          "U4": {
+            "pad_count": 54,
+            "pad_xy_mm": [
+              [
+                89.8,
+                9.6
+              ],
+              [
+                89.8,
+                10.4
+              ],
+              [
+                89.8,
+                11.2
+              ],
+              [
+                89.8,
+                12.0
+              ],
+              [
+                89.8,
+                12.8
+              ],
+              [
+                89.8,
+                13.6
+              ],
+              [
+                91.4,
+                9.6
+              ],
+              [
+                91.4,
+                10.4
+              ],
+              [
+                91.4,
+                11.2
+              ],
+              [
+                91.4,
+                12.0
+              ],
+              [
+                91.4,
+                12.8
+              ],
+              [
+                91.4,
+                13.6
+              ],
+              [
+                94.6,
+                9.6
+              ],
+              [
+                94.6,
+                10.4
+              ],
+              [
+                94.6,
+                11.2
+              ],
+              [
+                94.6,
+                12.0
+              ],
+              [
+                94.6,
+                12.8
+              ],
+              [
+                94.6,
+                13.6
+              ],
+              [
+                96.2,
+                9.6
+              ],
+              [
+                96.2,
+                10.4
+              ],
+              [
+                96.2,
+                11.2
+              ],
+              [
+                96.2,
+                12.0
+              ],
+              [
+                96.2,
+                12.8
+              ],
+              [
+                96.2,
+                13.6
+              ],
+              [
+                90.6,
+                3.2
+              ],
+              [
+                90.6,
+                4.0
+              ],
+              [
+                89.8,
+                4.0
+              ],
+              [
+                93.8,
+                3.2
+              ],
+              [
+                93.8,
+                4.0
+              ],
+              [
+                93.0,
+                4.0
+              ],
+              [
+                97.0,
+                3.2
+              ],
+              [
+                97.0,
+                4.0
+              ],
+              [
+                96.2,
+                4.0
+              ],
+              [
+                92.2,
+                4.8
+              ],
+              [
+                92.2,
+                5.6
+              ],
+              [
+                91.4,
+                5.6
+              ],
+              [
+                95.4,
+                4.8
+              ],
+              [
+                95.4,
+                5.6
+              ],
+              [
+                94.6,
+                5.6
+              ],
+              [
+                90.6,
+                6.4
+              ],
+              [
+                90.6,
+                7.2
+              ],
+              [
+                89.8,
+                7.2
+              ],
+              [
+                93.8,
+                6.4
+              ],
+              [
+                93.8,
+                7.2
+              ],
+              [
+                93.0,
+                7.2
+              ],
+              [
+                97.0,
+                6.4
+              ],
+              [
+                97.0,
+                7.2
+              ],
+              [
+                96.2,
+                7.2
+              ],
+              [
+                92.2,
+                8.0
+              ],
+              [
+                92.2,
+                8.8
+              ],
+              [
+                91.4,
+                8.8
+              ],
+              [
+                95.4,
+                8.0
+              ],
+              [
+                95.4,
+                8.8
+              ],
+              [
+                94.6,
+                8.8
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                89.8,
+                9.6
+              ],
+              [
+                89.8,
+                10.4
+              ],
+              [
+                89.8,
+                11.2
+              ],
+              [
+                89.8,
+                12.0
+              ],
+              [
+                89.8,
+                12.8
+              ],
+              [
+                89.8,
+                13.6
+              ],
+              [
+                91.4,
+                9.6
+              ],
+              [
+                91.4,
+                10.4
+              ],
+              [
+                91.4,
+                11.2
+              ],
+              [
+                91.4,
+                12.0
+              ],
+              [
+                91.4,
+                12.8
+              ],
+              [
+                91.4,
+                13.6
+              ],
+              [
+                94.6,
+                9.6
+              ],
+              [
+                94.6,
+                10.4
+              ],
+              [
+                94.6,
+                11.2
+              ],
+              [
+                94.6,
+                12.0
+              ],
+              [
+                94.6,
+                12.8
+              ],
+              [
+                94.6,
+                13.6
+              ],
+              [
+                96.2,
+                9.6
+              ],
+              [
+                96.2,
+                10.4
+              ],
+              [
+                96.2,
+                11.2
+              ],
+              [
+                96.2,
+                12.0
+              ],
+              [
+                96.2,
+                12.8
+              ],
+              [
+                96.2,
+                13.6
+              ],
+              [
+                90.6,
+                3.2
+              ],
+              [
+                93.8,
+                3.2
+              ],
+              [
+                97.0,
+                3.2
+              ],
+              [
+                92.2,
+                4.8
+              ],
+              [
+                95.4,
+                4.8
+              ],
+              [
+                90.6,
+                6.4
+              ],
+              [
+                93.8,
+                6.4
+              ],
+              [
+                97.0,
+                6.4
+              ],
+              [
+                92.2,
+                8.0
+              ],
+              [
+                95.4,
+                8.0
+              ]
+            ]
+          },
+          "U5": {
+            "pad_count": 54,
+            "pad_xy_mm": [
+              [
+                101.8,
+                9.6
+              ],
+              [
+                101.8,
+                10.4
+              ],
+              [
+                101.8,
+                11.2
+              ],
+              [
+                101.8,
+                12.0
+              ],
+              [
+                101.8,
+                12.8
+              ],
+              [
+                101.8,
+                13.6
+              ],
+              [
+                103.4,
+                9.6
+              ],
+              [
+                103.4,
+                10.4
+              ],
+              [
+                103.4,
+                11.2
+              ],
+              [
+                103.4,
+                12.0
+              ],
+              [
+                103.4,
+                12.8
+              ],
+              [
+                103.4,
+                13.6
+              ],
+              [
+                106.6,
+                9.6
+              ],
+              [
+                106.6,
+                10.4
+              ],
+              [
+                106.6,
+                11.2
+              ],
+              [
+                106.6,
+                12.0
+              ],
+              [
+                106.6,
+                12.8
+              ],
+              [
+                106.6,
+                13.6
+              ],
+              [
+                108.2,
+                9.6
+              ],
+              [
+                108.2,
+                10.4
+              ],
+              [
+                108.2,
+                11.2
+              ],
+              [
+                108.2,
+                12.0
+              ],
+              [
+                108.2,
+                12.8
+              ],
+              [
+                108.2,
+                13.6
+              ],
+              [
+                102.6,
+                3.2
+              ],
+              [
+                102.6,
+                4.0
+              ],
+              [
+                101.8,
+                4.0
+              ],
+              [
+                105.8,
+                3.2
+              ],
+              [
+                105.8,
+                4.0
+              ],
+              [
+                105.0,
+                4.0
+              ],
+              [
+                109.0,
+                3.2
+              ],
+              [
+                109.0,
+                4.0
+              ],
+              [
+                108.2,
+                4.0
+              ],
+              [
+                104.2,
+                4.8
+              ],
+              [
+                104.2,
+                5.6
+              ],
+              [
+                103.4,
+                5.6
+              ],
+              [
+                107.4,
+                4.8
+              ],
+              [
+                107.4,
+                5.6
+              ],
+              [
+                106.6,
+                5.6
+              ],
+              [
+                102.6,
+                6.4
+              ],
+              [
+                102.6,
+                7.2
+              ],
+              [
+                101.8,
+                7.2
+              ],
+              [
+                105.8,
+                6.4
+              ],
+              [
+                105.8,
+                7.2
+              ],
+              [
+                105.0,
+                7.2
+              ],
+              [
+                109.0,
+                6.4
+              ],
+              [
+                109.0,
+                7.2
+              ],
+              [
+                108.2,
+                7.2
+              ],
+              [
+                104.2,
+                8.0
+              ],
+              [
+                104.2,
+                8.8
+              ],
+              [
+                103.4,
+                8.8
+              ],
+              [
+                107.4,
+                8.0
+              ],
+              [
+                107.4,
+                8.8
+              ],
+              [
+                106.6,
+                8.8
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                101.8,
+                9.6
+              ],
+              [
+                101.8,
+                10.4
+              ],
+              [
+                101.8,
+                11.2
+              ],
+              [
+                101.8,
+                12.0
+              ],
+              [
+                101.8,
+                12.8
+              ],
+              [
+                101.8,
+                13.6
+              ],
+              [
+                103.4,
+                9.6
+              ],
+              [
+                103.4,
+                10.4
+              ],
+              [
+                103.4,
+                11.2
+              ],
+              [
+                103.4,
+                12.0
+              ],
+              [
+                103.4,
+                12.8
+              ],
+              [
+                103.4,
+                13.6
+              ],
+              [
+                106.6,
+                9.6
+              ],
+              [
+                106.6,
+                10.4
+              ],
+              [
+                106.6,
+                11.2
+              ],
+              [
+                106.6,
+                12.0
+              ],
+              [
+                106.6,
+                12.8
+              ],
+              [
+                106.6,
+                13.6
+              ],
+              [
+                108.2,
+                9.6
+              ],
+              [
+                108.2,
+                10.4
+              ],
+              [
+                108.2,
+                11.2
+              ],
+              [
+                108.2,
+                12.0
+              ],
+              [
+                108.2,
+                12.8
+              ],
+              [
+                108.2,
+                13.6
+              ],
+              [
+                102.6,
+                3.2
+              ],
+              [
+                105.8,
+                3.2
+              ],
+              [
+                109.0,
+                3.2
+              ],
+              [
+                104.2,
+                4.8
+              ],
+              [
+                107.4,
+                4.8
+              ],
+              [
+                102.6,
+                6.4
+              ],
+              [
+                105.8,
+                6.4
+              ],
+              [
+                109.0,
+                6.4
+              ],
+              [
+                104.2,
+                8.0
+              ],
+              [
+                107.4,
+                8.0
+              ]
+            ]
+          },
+          "U9": {
+            "pad_count": 4,
+            "pad_xy_mm": [
+              [
+                133.83,
+                4.6
+              ],
+              [
+                133.83,
+                9.4
+              ],
+              [
+                134.69,
+                4.6
+              ],
+              [
+                134.69,
+                9.4
+              ]
+            ],
+            "via_xy_mm": [
+              [
+                133.83,
+                4.6
+              ],
+              [
+                133.83,
+                9.4
+              ],
+              [
+                134.69,
+                4.6
+              ],
+              [
+                134.69,
+                9.4
+              ]
+            ]
+          }
+        },
+        "u1_antipads": 242,
+        "u1_connected_vias": 22,
+        "worst_load_via_mm": [
+          65.4,
+          4.8
+        ]
+      }
+    },
+    "resistance_rise_pct": 25.54112554112553,
+    "u1_vias": 264
+  },
+  "thermal": {
+    "airflow_exponent": 0.65,
+    "ambient_C": 45.0,
+    "assumed_3V3_load_W": 8.0,
+    "assumed_8pin_W": 150.0,
+    "assumed_Tj_limit_C": 100.0,
+    "assumed_efficiency": 0.9,
+    "assumed_vddq_input_W": 9.777777777777779,
+    "aux_8pin_ref": "J5",
+    "aux_warning": "J1 and J5 share +12V. Verify source isolation, current sharing, pinout, sense logic, cable and backfeed before use. Auxiliary budget assumes a valid 150 W supply and controlled allocation.",
+    "budgets": {
+      "slot_only": {
+        "input_shortfall_at_stage_max_W": 169.44444444444443,
+        "optimistic_core_current_A": 59.529411764705884,
+        "optimistic_core_output_W": 50.6,
+        "output_shortfall_at_stage_max_W": 153.4,
+        "total_input_limit_W": 75.0,
+        "usable_12V_W": 66.0
+      },
+      "slot_plus_8pin": {
+        "input_shortfall_at_stage_max_W": 19.44444444444443,
+        "optimistic_core_current_A": 218.3529411764706,
+        "optimistic_core_output_W": 185.60000000000002,
+        "output_shortfall_at_stage_max_W": 18.399999999999977,
+        "total_input_limit_W": 225.0,
+        "usable_12V_W": 216.0
+      }
+    },
+    "core_voltage_V": 0.85,
+    "drmos_nameplate_A": {
+      "U11": 60,
+      "U12": 60,
+      "U13": 60,
+      "U14": 60
+    },
+    "example": {
+      "core_output_W": 51.0,
+      "input_12V_A": 5.537037037037037,
+      "input_W": 74.44444444444444,
+      "slot_12V_excess_W": 0.44444444444444287
+    },
+    "hotspots": [
+      {
+        "detail": "U1 at 45 °C inlet and 200 LFM reaches the assumed 100 °C limit at 61.0 W in the illustrative model.",
+        "layer": "F.Cu",
+        "severity": "high",
+        "type": "thermal",
+        "x": 84.0,
+        "y": 33.0
+      },
+      {
+        "detail": "J5 8-pin and J1 share +12V. Validate sharing, sense wiring and backfeed. 244.4 W modeled input at the phase-label sum.",
+        "layer": "F.Cu",
+        "severity": "high",
+        "type": "power_budget",
+        "x": 148.8,
+        "y": 6.7
+      }
+    ],
+    "initial_x16_W": 25,
+    "input_connectors": {
+      "J1": {
+        "power_pads": {
+          "+12V": 5,
+          "+3V3": 3,
+          "GND": 68
+        },
+        "value": "PCIe_CEM_x16_HHHL",
+        "xy_mm": [
+          57.15,
+          68.9
+        ]
+      },
+      "J5": {
+        "power_pads": {
+          "+12V": 3,
+          "GND": 5
+        },
+        "value": "PCIe_AUX_8P_4P2",
+        "xy_mm": [
+          148.8,
+          6.7
+        ]
+      }
+    },
+    "junction": [
+      {
+        "Tj_C_at_example": 90.99268587331554,
+        "Tj_C_at_stage_max_extrapolated": 228.97074349326218,
+        "airflow_LFM": 200,
+        "core_W_at_assumed_limit": 60.98795812286819,
+        "joint_limit_W": {
+          "slot_only": 50.6,
+          "slot_plus_8pin": 60.98795812286819
+        },
+        "theta_HS_C_W": 0.7218173700650108,
+        "theta_total_C_W": 0.9018173700650107
+      },
+      {
+        "Tj_C_at_example": 77.64,
+        "Tj_C_at_stage_max_extrapolated": 175.56,
+        "airflow_LFM": 400,
+        "core_W_at_assumed_limit": 85.9375,
+        "joint_limit_W": {
+          "slot_only": 50.6,
+          "slot_plus_8pin": 85.9375
+        },
+        "theta_HS_C_W": 0.46,
+        "theta_total_C_W": 0.64
+      },
+      {
+        "Tj_C_at_example": 72.20472673917813,
+        "Tj_C_at_stage_max_extrapolated": 153.8189069567125,
+        "airflow_LFM": 600,
+        "core_W_at_assumed_limit": 103.1070823424393,
+        "joint_limit_W": {
+          "slot_only": 50.6,
+          "slot_plus_8pin": 103.1070823424393
+        },
+        "theta_HS_C_W": 0.3534260144936888,
+        "theta_total_C_W": 0.5334260144936889
+      }
+    ],
+    "limitations": "Illustrative steady state only. Treat core output as heat in U1. Ignore distribution drop, other die rails, mutual heating, airflow bypass and leakage feedback. No measured heatsink or ASIC data. The 204 W extrapolation is not a qualified operating point.",
+    "phase_count": 4,
+    "references": [
+      "https://forums.developer.nvidia.com/uploads/short-url/4ERQj5sznwwmtCOkHFKBSFeAuko.pdf#page=44",
+      "https://cdrdv2-public.intel.com/613768/613768_2.11.pdf#page=25"
+    ],
+    "required_input_at_stage_max_W": 244.44444444444443,
+    "shared_12V_net": true,
+    "slot_12V_max_A": 5.5,
+    "slot_3V3_max_A": 3.0,
+    "slot_configured_W": 75.0,
+    "slot_nominal_12V_max_W": 66.0,
+    "slot_ref": "J1",
+    "theoretical_current_A": 240,
+    "theoretical_stage_output_W": 204.0,
+    "theta_HS_400_C_W": 0.46,
+    "theta_JC_C_W": 0.12,
+    "theta_TIM_C_W": 0.06
+  }
+}

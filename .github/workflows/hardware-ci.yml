@@ -1,0 +1,197 @@
+name: Hardware CI
+
+on:
+  push:
+    paths:
+      - 'hardware/**'
+      - 'manufacturing/**'
+      - 'releases/rev05/**'
+      - 'releases/SHA256SUMS.txt'
+      - 'releases/*rev05*.zip'
+      - 'sw/**'
+      - 'sim/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'audit/**'
+      - 'bom/**'
+      - 'docs/**'
+      - 'README.md'
+      - '.github/workflows/hardware-ci.yml'
+  pull_request:
+    paths:
+      - 'hardware/**'
+      - 'manufacturing/**'
+      - 'releases/rev05/**'
+      - 'releases/SHA256SUMS.txt'
+      - 'releases/*rev05*.zip'
+      - 'sw/**'
+      - 'sim/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'audit/**'
+      - 'bom/**'
+      - 'docs/**'
+      - 'README.md'
+      - '.github/workflows/hardware-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      # Official image — https://www.kicad.org/download/docker/
+      image: kicad/kicad:10.0.6@sha256:18693567392b80da435f9fa952ce3a3e534c66eb5a6033f5b9c80aa3b19dd3ec
+    defaults:
+      run:
+        shell: bash
+    env:
+      BOARD: hardware/pcie_accel_20l.kicad_pcb
+      REV05: hardware/pcie_accel_20l_rev05
+      OUT: build/hardware
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check saved zones and an in-memory refill
+        run: |
+          mkdir -p "$OUT"
+          kicad-cli version | tee "$OUT/kicad-version.txt"
+          sha256sum "$BOARD" > "$OUT/board.sha256"
+          result=0
+          kicad-cli pcb drc --severity-all --exit-code-violations --format json \
+            -o "$OUT/drc_raw.json" "$BOARD" || result=$?
+          kicad-cli pcb drc --severity-all --exit-code-violations --format json \
+            --refill-zones -o "$OUT/drc_refilled.json" "$BOARD" || result=$?
+          exit "$result"
+
+      - name: Check Rev 0.5 zones, schematic parity and ERC
+        run: |
+          for case in raw refilled parity; do
+            flags=()
+            case "$case" in
+              refilled) flags+=(--refill-zones) ;;
+              parity) flags+=(--schematic-parity) ;;
+            esac
+            kicad-cli pcb drc --all-track-errors --severity-all --exit-code-violations \
+              --format json "${flags[@]}" -o "$OUT/drc_rev05_$case.json" "$REV05.kicad_pcb"
+          done
+          kicad-cli sch erc --severity-all --exit-code-violations --format json \
+            -o "$OUT/erc_rev05.json" "$REV05.kicad_sch"
+
+      - name: Upload diagnostic reports even on DRC failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: drc-${{ github.sha }}
+          path: |
+            ${{ env.OUT }}/drc_*.json
+            ${{ env.OUT }}/erc_*.json
+          if-no-files-found: error
+
+      - name: Export and verify the fabrication review package
+        run: |
+          mkdir -p "$OUT"/{gerbers,drill,ipc2581}
+          cp manufacturing/FAB_NOTES.md "$OUT/"
+          layers=(F.Cu In1.Cu In2.Cu In3.Cu In4.Cu In5.Cu In6.Cu In7.Cu In8.Cu In9.Cu In10.Cu In11.Cu In12.Cu In13.Cu In14.Cu In15.Cu In16.Cu In17.Cu In18.Cu B.Cu F.Silkscreen B.Silkscreen F.Mask B.Mask F.Paste B.Paste Edge.Cuts)
+          layer_list=$(IFS=,; echo "${layers[*]}")
+          kicad-cli pcb export gerbers --no-protel-ext --subtract-soldermask \
+            -l "$layer_list" -o "$OUT/gerbers/" "$BOARD"
+          kicad-cli pcb export drill --format excellon --excellon-separate-th \
+            --generate-map --map-format pdf --generate-report \
+            --report-path "$OUT/drill/drill_report.rpt" -o "$OUT/drill/" "$BOARD"
+          kicad-cli pcb export ipc2581 --version C --units mm \
+            -o "$OUT/ipc2581/pcie_accel_20l.xml" "$BOARD"
+
+          for layer in "${layers[@]}"; do
+            test -s "$OUT/gerbers/pcie_accel_20l-${layer/./_}.gbr"
+          done
+          test -s "$OUT/gerbers/pcie_accel_20l-job.gbrjob"
+          for kind in PTH NPTH; do
+            test -s "$OUT/drill/pcie_accel_20l-$kind.drl"
+            test -s "$OUT/drill/pcie_accel_20l-$kind-drl_map.pdf"
+          done
+          test -s "$OUT/drill/drill_report.rpt"
+          grep -q '</IPC-2581>' "$OUT/ipc2581/pcie_accel_20l.xml"
+          sha256sum -c "$OUT/board.sha256"
+
+      - name: Upload review files only after all checks pass
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nova-ax16-fab-review-${{ github.sha }}
+          path: ${{ env.OUT }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  rev05-and-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify Rev 0.5 manufacturing data and archive against frozen digests
+        run: |
+          sha256sum --strict --quiet -c releases/rev05/SHA256SUMS
+          sha256sum --strict -c releases/SHA256SUMS.txt
+          python3 -c '
+          import csv, json
+          from pathlib import Path
+          fab = Path("releases/rev05/manufacturing")
+          job, = (fab / "gerbers").glob("*.gbrjob")
+          assert json.loads(job.read_text())["GeneralSpecs"]["LayerNumber"] == 20
+          assert len(list((fab / "gerbers").glob("*.gbr"))) == 27
+          assert len(list((fab / "drill").glob("*.drl"))) == 2
+          for name, count in (("BACKDRILL", 102), ("VIPPO", 1471)):
+              with (fab / f"{name}_TABLE.csv").open() as stream:
+                  assert len(list(csv.DictReader(stream))) == count
+          '
+          grep -q '</IPC-2581>' releases/rev05/manufacturing/ipc2581/pcie_accel_20l_rev05.xml
+
+      - name: Run offline bring-up checks and validate JSON
+        run: |
+          python3 -m py_compile sw/bringup_selftest.py sim/export_openems_via.py
+          python3 sw/bringup_selftest.py --mock --json > "$RUNNER_TEMP/selftest.json"
+          python3 -c '
+          import json, sys
+          result = json.load(sys.stdin)
+          assert result["mode"] == "mock" and result["status"] == "PASS"
+          assert len(result["checks"]) == 10 and all(c["status"] == "PASS" for c in result["checks"])
+          ' < "$RUNNER_TEMP/selftest.json"
+
+      - name: Export Rev 0.5 openEMS geometry and dry-run the generated template
+        run: |
+          out="$RUNNER_TEMP/openems"
+          python3 sim/export_openems_via.py --out-dir "$out"
+          python3 -m py_compile "$out/openems_via.py"
+          python3 "$out/openems_via.py" --check
+          python3 -c '
+          import json, sys
+          cases = json.load(sys.stdin)["cases"]
+          assert cases["QSFP2_RX1-remote"]["P"]["xy_mm"] == [37.22, 48.7]
+          assert cases["QSFP2_RX1-U1"]["N"]["xy_mm"] == [81.2, 35.0]
+          assert cases["PCIE_TX00-remote"]["P"]["backdrill"]["entry_side"] == "F"
+          assert cases["PCIE_TX00-U1"]["P"]["backdrill"]["entry_side"] == "B"
+          ' < "$out/via_geometry.json"
+
+      - name: Run the 28 offline audit tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit-env"
+          source "$RUNNER_TEMP/audit-env/bin/activate"
+          grep -E '^(pillow|pytest)==' requirements.txt > "$RUNNER_TEMP/audit-requirements.txt"
+          python3 -m pip install -r "$RUNNER_TEMP/audit-requirements.txt"
+          python3 -m pytest -q --junitxml="$RUNNER_TEMP/pytest.xml"
+          python3 -c '
+          from xml.etree import ElementTree
+          import sys
+          cases = ElementTree.parse(sys.argv[1]).findall(".//testcase")
+          assert sum(c.find("skipped") is None for c in cases) >= 28
+          ' "$RUNNER_TEMP/pytest.xml"

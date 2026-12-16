@@ -1,0 +1,69 @@
+name: DFM / SI / PI 硬件评审
+description: 报告制程风险、信号完整性或电源完整性问题，并给出可复核的证据。
+title: "[Review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        每个议题聚焦一个可验证的问题。请标明判断依据来自设计检查、仿真还是实测。请勿上传受保密协议约束的板厂或器件资料。
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 评审范围
+      multiple: true
+      options:
+        - DFM · 叠构、孔、阻焊与可制造性
+        - 机械 · 外形、插槽与金手指
+        - SI · 差分阻抗、回流、串扰与时序
+        - PI · 直流压降、瞬态、去耦与热
+        - 数据 · 网络、层序与 CAM 导入
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 影响程度
+      options:
+        - 阻止投产或装配
+        - 可能影响可靠性或性能
+        - 建议优化或待补数据
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: 设计版本与数据来源
+      placeholder: "Rev 0.1 / commit 或板文件 SHA-256 / Gerber、IPC-2581 或原板"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 精确位置
+      description: 位号、引脚、网络、层号或相对板原点的坐标。全局问题请注明适用范围。
+      placeholder: "J1 / B81 / PCIE_PRSNT / L1"
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: 问题与依据
+      description: 列出实际值、期望值、公差、单位、规范版本或板厂能力依据，以及对制造或系统的影响。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 复现条件与证据
+      description: |
+        写明工具版本、输入文件和复现步骤，附可公开的截图或数据。
+        DFM 请给出加工限制或切片。SI 请给出参考层、材料、端口和激励。PI 请给出电压轨、负载、频段及边界条件。
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 修正建议与复验方法
+      description: 列出建议改动、受影响网络和可量化的关闭标准。若尚无修正方案，请说明还需哪些数据。
+    validations:
+      required: true

@@ -1,0 +1,7 @@
+(version 1)
+(rule "Routing outside ground stitches and pours"
+  (condition "A.Type != 'Zone' && B.Type != 'Zone' && !(A.Type == 'Via' && A.NetName == 'GND' && A.Diameter == 0.35mm) && !(B.Type == 'Via' && B.NetName == 'GND' && B.Diameter == 0.35mm)")
+  (constraint clearance (min 0.2mm)))
+(rule "Surface routing"
+  (layer outer)
+  (constraint track_width (min 0.146mm)))

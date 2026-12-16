@@ -1,0 +1,55 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-16T00:00:00",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9",
+            "violations": []
+        },
+        {
+            "path": "/ASIC/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/ad43289d-9871-5404-a1ff-89da77b99a49",
+            "violations": []
+        },
+        {
+            "path": "/DDR5/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/e2b2f8b5-1ab0-5d98-aedb-8d73b39a97a4",
+            "violations": []
+        },
+        {
+            "path": "/PCIe/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/02675409-6dd6-5ef5-9811-20009b33cca0",
+            "violations": []
+        },
+        {
+            "path": "/Optics/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/4964c2db-0cca-589f-aa13-8a7bb2d9e7aa",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/5f2a8997-061a-55fe-807b-62bc319032a1",
+            "violations": []
+        },
+        {
+            "path": "/Control/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/1022a431-16d2-53b4-9250-1e25a59ef066",
+            "violations": []
+        },
+        {
+            "path": "/Bypass/",
+            "uuid_path": "/3b2596ff-573a-597a-aaf6-78beda4c4bb9/4644b4ff-7d5e-5a8e-9066-a8e368658045",
+            "violations": []
+        }
+    ],
+    "source": "pcie_accel_20l_rev06.kicad_sch"
+}

@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: MIT
+# concept_placeholder: true — illustrative U1 BAR0 layout only. Never access MMIO.
+# Keep the body in YAML 1.2 JSON flow style for the stdlib-only reader.
+{
+  "revision": "0.5",
+  "concept_placeholder": true,
+  "pcie": {
+    "speed_gt_s": 32,
+    "width": 16,
+    "bar0": {
+      "concept_placeholder": true,
+      "width_bits": 32,
+      "byte_order": "little",
+      "registers": [
+        {"offset": "0x0000", "name": "DESIGN_ID", "access": "RO", "description": "Concept design signature"},
+        {"offset": "0x0004", "name": "ABI_REV", "access": "RO", "description": "Major [31:16], minor [15:0]"},
+        {"offset": "0x0008", "name": "LINK_STATUS", "access": "RO", "description": "Gen [7:0], lanes [15:8]"},
+        {"offset": "0x000C", "name": "DIE_TEMP_MC", "access": "RO", "description": "Signed millidegrees Celsius"}
+      ]
+    }
+  },
+  "i2c": {
+    "source": "docs/POWER_SEQUENCING_I2C.md",
+    "section": 3,
+    "address_bits": 7,
+    "SMB_SCL/SDA": {
+      "controller": "J1 host",
+      "devices": [
+        {"ref": "U1", "address": "0x30", "role": "ASIC management", "status": "reserved"},
+        {"ref": "U10", "address": "0x40", "role": "Core PWM, possible power telemetry only. Protocol and channels unverified.", "status": "reserved"}
+      ]
+    },
+    "QSFP_SCL/SDA": {
+      "controller": "U1",
+      "devices": [
+        {"ref": "U8", "address": "0x20", "role": "GPIO expander", "status": "proposed"},
+        {"ref": "J2", "address": "0x50", "role": "QSFP28 EEPROM", "SEL1_N": 0, "SEL2_N": 1},
+        {"ref": "J3", "address": "0x50", "role": "QSFP28 EEPROM", "SEL1_N": 1, "SEL2_N": 0}
+      ],
+      "selection": "Shared 0x50. Hardware exclusion required. Idle 11, collision 00. Lock across deselect, exclusive select, transfer and release. Provisional setup and hold >= 2 ms each."
+    },
+    "no_bus_pins": ["U6", "U9"]
+  },
+  "screening": {
+    "status": "Provisional rail windows only. Temperature is an example, not a device rating.",
+    "rails": {
+      "core": {"net": "VCCINT_0V85", "nominal_mv": 850, "tolerance_pct": 3},
+      "vddq": {"net": "VDDQ_DDR5_1V1", "nominal_mv": 1100, "tolerance_pct": 3}
+    },
+    "max_temp_mc": 85000
+  }
+}

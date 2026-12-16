@@ -1,0 +1,58 @@
+name: Rev 0.2 芯片选型提案
+description: 提交可采购候选器件，评估概念引脚替换、布线、电源、热设计和验证成本。
+title: "[Rev 0.2] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rev 0.1 的 ASIC 与存储器使用概念引脚。请以真实器件资料逐脚核对。引用公开链接，受限资料只说明获取条件。
+  - type: input
+    id: candidate
+    attributes:
+      label: 制造商、完整订货号和替换位号
+      placeholder: "厂商 / MPN（含封装与速率等级） / U1 / 基线 commit"
+    validations:
+      required: true
+  - type: input
+    id: sources
+    attributes:
+      label: 数据手册、封装图和引脚表
+      description: 提供文档版本与链接，或说明受限资料及获取条件。
+    validations:
+      required: true
+  - type: textarea
+    id: interfaces
+    attributes:
+      label: 接口能力与缺口
+      description: 对照 PCIe 代际与通道数、双 100G、DDR5 位宽和速率，说明可同时使用的资源、参考时钟、启动与固件要求。无关项可略。
+    validations:
+      required: true
+  - type: textarea
+    id: pinout
+    attributes:
+      label: 封装、引脚与 PCB 改动
+      description: 给出外形、球距、引脚映射和冲突清单，说明 20 层扇出、过孔工艺、阻抗、回流及 SI 仿真模型可用性。
+      placeholder: "原位号/引脚 → 候选引脚 → 网络 → 电压域 → 需改动或待核实"
+    validations:
+      required: true
+  - type: textarea
+    id: power
+    attributes:
+      label: 电源与散热预算
+      description: 逐轨注明电压、峰值电流、上电时序与去耦，估算供电和散热余量。区分手册限值与估算值。
+    validations:
+      required: true
+  - type: textarea
+    id: supply
+    attributes:
+      label: 成本与可获得性
+      description: 记录报价日期、币种、批量、渠道、交期、生命周期、授权或工具依赖及备选方案。未知项注明获取计划。
+    validations:
+      required: true
+  - type: textarea
+    id: bringup
+    attributes:
+      label: 验证计划与采用条件
+      description: 给出样片或开发板验证、设计迁移、上电调试及相关链路测试的通过标准，并列出阻塞项。
+    validations:
+      required: true

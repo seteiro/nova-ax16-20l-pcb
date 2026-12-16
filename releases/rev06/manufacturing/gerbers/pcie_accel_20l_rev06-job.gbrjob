@@ -1,0 +1,485 @@
+{
+  "Header": {
+    "GenerationSoftware": {
+      "Vendor": "KiCad",
+      "Application": "Pcbnew",
+      "Version": "10.0.6"
+    },
+    "CreationDate": "2026-12-16T00:00:00+08:00"
+  },
+  "GeneralSpecs": {
+    "ProjectId": {
+      "Name": "pcie_accel_20l_rev06",
+      "GUID": "70636965-5f61-4636-9365-6c5f32306c5f",
+      "Revision": "REV 0.6"
+    },
+    "Size": {
+      "X": 167.7,
+      "Y": 68.95
+    },
+    "LayerNumber": 20,
+    "BoardThickness": 1.57,
+    "Finish": "ENIG",
+    "ImpedanceControlled": true
+  },
+  "DesignRules": [
+    {
+      "Layers": "Outer",
+      "PadToPad": 0.1,
+      "PadToTrack": 0.1,
+      "TrackToTrack": 0.1,
+      "MinLineWidth": 0.118,
+      "TrackToRegion": 0.15,
+      "RegionToRegion": 0.15
+    },
+    {
+      "Layers": "Inner",
+      "PadToPad": 0.0,
+      "PadToTrack": 0.0,
+      "TrackToTrack": 0.1,
+      "MinLineWidth": 0.0784,
+      "TrackToRegion": 0.1,
+      "RegionToRegion": 0.1
+    }
+  ],
+  "FilesAttributes": [
+    {
+      "Path": "pcie_accel_20l_rev06-F_Cu.gbr",
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In1_Cu.gbr",
+      "FileFunction": "Copper,L2,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In2_Cu.gbr",
+      "FileFunction": "Copper,L3,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In3_Cu.gbr",
+      "FileFunction": "Copper,L4,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In4_Cu.gbr",
+      "FileFunction": "Copper,L5,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In5_Cu.gbr",
+      "FileFunction": "Copper,L6,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In6_Cu.gbr",
+      "FileFunction": "Copper,L7,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In7_Cu.gbr",
+      "FileFunction": "Copper,L8,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In8_Cu.gbr",
+      "FileFunction": "Copper,L9,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In9_Cu.gbr",
+      "FileFunction": "Copper,L10,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In10_Cu.gbr",
+      "FileFunction": "Copper,L11,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In11_Cu.gbr",
+      "FileFunction": "Copper,L12,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In12_Cu.gbr",
+      "FileFunction": "Copper,L13,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In13_Cu.gbr",
+      "FileFunction": "Copper,L14,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In14_Cu.gbr",
+      "FileFunction": "Copper,L15,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In15_Cu.gbr",
+      "FileFunction": "Copper,L16,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In16_Cu.gbr",
+      "FileFunction": "Copper,L17,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In17_Cu.gbr",
+      "FileFunction": "Copper,L18,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-In18_Cu.gbr",
+      "FileFunction": "Copper,L19,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-B_Cu.gbr",
+      "FileFunction": "Copper,L20,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-F_Paste.gbr",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-B_Paste.gbr",
+      "FileFunction": "SolderPaste,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-F_Silkscreen.gbr",
+      "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-B_Silkscreen.gbr",
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-F_Mask.gbr",
+      "FileFunction": "SolderMask,Top",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-B_Mask.gbr",
+      "FileFunction": "SolderMask,Bot",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "pcie_accel_20l_rev06-Edge_Cuts.gbr",
+      "FileFunction": "Profile",
+      "FilePolarity": "Positive"
+    }
+  ],
+  "MaterialStackup": [
+    {
+      "Type": "Legend",
+      "Color": "White",
+      "Name": "Top Silk Screen"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Top Solder Paste"
+    },
+    {
+      "Type": "SolderMask",
+      "Color": "Blue",
+      "Thickness": 0.01,
+      "Name": "Top Solder Mask"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "F.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.065,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "F.Cu/In1.Cu",
+      "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In1.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In1.Cu/In2.Cu",
+      "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In2.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.07,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In2.Cu/In3.Cu",
+      "Notes": "Type: dielectric layer 3 (from In2.Cu to In3.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In3.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In3.Cu/In4.Cu",
+      "Notes": "Type: dielectric layer 4 (from In3.Cu to In4.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In4.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In4.Cu/In5.Cu",
+      "Notes": "Type: dielectric layer 5 (from In4.Cu to In5.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In5.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.07,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In5.Cu/In6.Cu",
+      "Notes": "Type: dielectric layer 6 (from In5.Cu to In6.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In6.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In6.Cu/In7.Cu",
+      "Notes": "Type: dielectric layer 7 (from In6.Cu to In7.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In7.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.038,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In7.Cu/In8.Cu",
+      "Notes": "Type: dielectric layer 8 (from In7.Cu to In8.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.07,
+      "Name": "In8.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.038,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In8.Cu/In9.Cu",
+      "Notes": "Type: dielectric layer 9 (from In8.Cu to In9.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.07,
+      "Name": "In9.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.038,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In9.Cu/In10.Cu",
+      "Notes": "Type: dielectric layer 10 (from In9.Cu to In10.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.07,
+      "Name": "In10.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.038,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In10.Cu/In11.Cu",
+      "Notes": "Type: dielectric layer 11 (from In10.Cu to In11.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.07,
+      "Name": "In11.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.038,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In11.Cu/In12.Cu",
+      "Notes": "Type: dielectric layer 12 (from In11.Cu to In12.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In12.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In12.Cu/In13.Cu",
+      "Notes": "Type: dielectric layer 13 (from In12.Cu to In13.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In13.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.07,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In13.Cu/In14.Cu",
+      "Notes": "Type: dielectric layer 14 (from In13.Cu to In14.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In14.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In14.Cu/In15.Cu",
+      "Notes": "Type: dielectric layer 15 (from In14.Cu to In15.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In15.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In15.Cu/In16.Cu",
+      "Notes": "Type: dielectric layer 16 (from In15.Cu to In16.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In16.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.07,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In16.Cu/In17.Cu",
+      "Notes": "Type: dielectric layer 17 (from In16.Cu to In17.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In17.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.054,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In17.Cu/In18.Cu",
+      "Notes": "Type: dielectric layer 18 (from In17.Cu to In18.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.012,
+      "Name": "In18.Cu"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.065,
+      "Material": "Megtron 6 R-5775(N)",
+      "DielectricConstant": "3.34",
+      "LossTangent": "0.0037",
+      "Name": "In18.Cu/B.Cu",
+      "Notes": "Type: dielectric layer 19 (from In18.Cu to B.Cu)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "B.Cu"
+    },
+    {
+      "Type": "SolderMask",
+      "Color": "Blue",
+      "Thickness": 0.01,
+      "Name": "Bottom Solder Mask"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Bottom Solder Paste"
+    },
+    {
+      "Type": "Legend",
+      "Color": "White",
+      "Name": "Bottom Silk Screen"
+    }
+  ]
+}

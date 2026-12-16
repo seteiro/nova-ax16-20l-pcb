@@ -1,0 +1,3055 @@
+{
+  "verdict": "FAIL",
+  "verdict_scope": "按作者两窗中位数标准进行独立模型复核，拒绝全 49 对无条件通过的结论。基准计算有 12 对 PCIe 低于 82 Ω，16 对 QSFP 在 95 至 105 Ω 内。此裁决针对给定设计证据，未测实板，也未发现足以认定造假的证据。",
+  "provenance": {
+    "board": "hardware/pcie_accel_20l_rev04.kicad_pcb",
+    "sha256": "1a639dd2f1203a9dd2f1c4a145b5563620d499dd9194afae2c5934f115966265",
+    "previous_board": "hardware/pcie_accel_20l_rev03.kicad_pcb",
+    "previous_sha256": "9bde1c55e9c0c0dc95c9a46ff8055284b5591d459b888b8239e6fd4bcd81cb4d",
+    "comparison": "audit/rev04_comparison.json",
+    "comparison_sha256": "cb37cebbd0cf4fe923888feb5b49d90f0040b585942db0016c09f4f4623f8684",
+    "approach": "本机内存内从括号、引号和原子重新构造两板语法树。先完成几何、截面、距离、残桩尺度及独立近场筛查，再读比较 JSON 对齐频带和时窗。未运行、读取或导入项目评估脚本。作者数字只用作比较，未反标介电常数、粗糙度和过孔阻抗。"
+  },
+  "critical_findings": [
+    "PCIe 的 REFCLK、RX00/03/06/09/12/15、TX02/05/08/11/14 仅走外层，路径窗全部低于 82 Ω，最低为 TX05 的 79.13 Ω。TX05 固定窗中位数 85.94 Ω，其往返只有约 294 ps，固定窗大部分已越过负载反射，不能代表线身。需取得实际阻焊参数及压合截面，重算外层并用阻抗条和实板 TDR 验证。",
+    "两窗中位数偏差超过 3 Ω 的共 14 对，包含上述 12 对和两个 QSFP RX4。阻焊 Dk 从 3.5 改为 3.0 时仍有 14 对超差。若把阻焊视作空气，超差降至零，TX05 约 81.995 Ω，已在数值不确定度内。故超差强烈依赖外层建模，不能据此指控作者篡改数据。",
+    "QSFP2_RX1 两端有 1.3605 mm 残桩，15.30 GHz 独立损耗 6.492 dB，去桩后为 2.280 dB。另有五对在扫至 16 GHz 时超过 5 dB。先做全过孔三维提取和背钻残长评估，再判断是否需换层或背钻。",
+    "QSFP 确有物理改层，平行投影筛查支持显著改善。Rev04 最坏 RX2/TX4 组合位于 QSFP2，存在 15 个非平行交点。含交叉的近似模型使最坏 NEXT 从 −26.57 变为 −17.03 dB，绝对隔离度不能仅据平行段签核。DDR5 的 DQ10 与 CA0 仍有偏移 8.67 µm、并行 1.09329 mm 的残余宽边耦合。",
+    "五层 38 µm 介质与中部厚铜叠压缺少所标材料标准构造和板厂承诺。总厚算术成立，逐层 Dk、树脂填充及厚度容差待确认。"
+  ],
+  "minor_findings": [
+    "未发现低于 0.076 mm 的走线。最细为 0.0784 mm，设计余量 2.4 µm。顶栏 76.2 µm 可作最小规则值，不能代替实际最小值。",
+    "回流孔超限为 0/332，最差距离余量约 29.53 µm。332 个信号孔只选中了 196 个不同最近地孔，地孔可能共用。距离合格不能证明回流电感和孔间耦合合格。",
+    "DDR5 的近端和远端取决于端口定义。若都从 ASIC 侧观测，CA0 与 DQ10 的宽边风险会从远端转到近端。未给出统一的绝对串扰限值，未据此额外判失败。"
+  ],
+  "independent_metrics": {
+    "stackup": {
+      "copper_mm_top_down": {
+        "F.Cu": 0.035,
+        "In1.Cu": 0.012,
+        "In2.Cu": 0.012,
+        "In3.Cu": 0.012,
+        "In4.Cu": 0.012,
+        "In5.Cu": 0.012,
+        "In6.Cu": 0.012,
+        "In7.Cu": 0.012,
+        "In8.Cu": 0.07,
+        "In9.Cu": 0.07,
+        "In10.Cu": 0.07,
+        "In11.Cu": 0.07,
+        "In12.Cu": 0.012,
+        "In13.Cu": 0.012,
+        "In14.Cu": 0.012,
+        "In15.Cu": 0.012,
+        "In16.Cu": 0.012,
+        "In17.Cu": 0.012,
+        "In18.Cu": 0.012,
+        "B.Cu": 0.035
+      },
+      "copper_sum_mm": 0.518,
+      "dielectric_mm_top_down": [0.065, 0.054, 0.07, 0.054, 0.054, 0.07, 0.054, 0.038, 0.038, 0.038, 0.038, 0.038, 0.054, 0.07, 0.054, 0.054, 0.07, 0.054, 0.065],
+      "dielectric_types_top_down": [
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg",
+        "core",
+        "prepreg"
+      ],
+      "dielectric_sum_mm": 1.032,
+      "dielectric_min_mm": 0.038,
+      "mask_mm": {
+        "F.Mask": 0.01,
+        "B.Mask": 0.01
+      },
+      "copper_plus_dielectric_mm": 1.55,
+      "nominal_mm": 1.57,
+      "general_mm": 1.57,
+      "limit_mm": 1.575,
+      "margin_mm": 0.005,
+      "pass_nominal": true,
+      "if_plus_8_percent_mm": 1.6956,
+      "material": "Megtron 6 R-5775(N)",
+      "uniform_Dk": 3.34,
+      "uniform_Df": 0.0037,
+      "GND_planes": ["In1.Cu", "In4.Cu", "In7.Cu", "In12.Cu", "In15.Cu", "In18.Cu"],
+      "assessment": [
+        "20 层铜和 19 层介质分项相加，0.010 mm 仅见于两面阻焊。1.575 mm 是本次标称限值，不能据 5 µm 余量承诺量产上限。未给出 ENIG 厚度。",
+        "D8、D10、D12 为 38 µm 芯板，D9、D11 为 38 µm 半固化片。In8 至 In11 采用 70 µm 铜。需板厂按残铜率、树脂填充、压后厚度、绝缘和对称压合能力逐层确认。",
+        "Panasonic 所列 13 GHz 的 3.34 和 0.0037 来自 0.750 mm 样件。公开表列最薄芯板 50 µm，典型 Dk 为 3.19，半固化片最薄示例 60 µm，典型 Dk 为 3.13。38 µm 缺表列依据。54 至 70 µm 接近若干构造，仍须分别确认玻纤布、树脂比例和压后 Dk。半固化片配套料号为 R-5670(N)，本板统一标成 R-5775(N)。该表无法排除定制料。",
+        "[Panasonic MEGTRON6 规格表，第 2、3、5 页](https://industrial.panasonic.com/content/data/EM/PDF/CDS_MEGTRON6_R-5775%28N%29_220401.pdf)"
+      ]
+    },
+    "trace_width": {
+      "track_segments": 7711,
+      "routed_arcs": 0,
+      "copper_graphics": 0,
+      "min_mm": 0.0784,
+      "threshold_mm": 0.076,
+      "below_threshold": 0,
+      "below_3mil": 0,
+      "segments_by_width_mm": {
+        "0.0784": 1640,
+        "0.106": 1774,
+        "0.11": 1424,
+        "0.13": 268,
+        "0.16": 1,
+        "0.176": 1314,
+        "0.188": 360,
+        "0.2": 805,
+        "0.22": 6,
+        "0.25": 30,
+        "0.26": 63,
+        "0.32": 10,
+        "0.35": 4,
+        "0.4": 7,
+        "0.55": 1,
+        "2.16": 4
+      },
+      "scope": "检查所有网络的顶层 segment 和 arc，另查板及封装铜层图元。走线宽度不涵盖蚀刻公差、铺铜颈缩及焊盘特征。"
+    },
+    "serial": {
+      "PCIe": {
+        "count": 33,
+        "vias": 96,
+        "max_abs_planar_skew_mm": 0.0,
+        "zdiff_ohm_range": [78.189758, 82.093198],
+        "tdr_fixed_medians_range_ohm": [81.120388, 86.908861],
+        "tdr_route_medians_range_ohm": [79.129772, 86.324643],
+        "median_gate_failures": 12
+      },
+      "QSFP28": {
+        "count": 16,
+        "vias": 64,
+        "max_abs_planar_skew_mm": 0.0,
+        "zdiff_ohm_range": [92.844317, 96.323388],
+        "tdr_fixed_medians_range_ohm": [96.064608, 101.53811],
+        "tdr_route_medians_range_ohm": [95.853857, 101.015199],
+        "median_gate_failures": 0
+      },
+      "method": [
+        "按 _P 与 _N 合并。PCIe TX 的 32 个 100 nF 电容将 _AC 段和后段串联，连接器端向 U1 遍历。REFCLK 计入 PCIe。核对每根线段连续性，将过孔位置与同网焊盘、线段端点相接后推断引出层。板上没有弧形铜走线。",
+        "逐腿、逐层划分平行投影区间，取重叠区最近配对线的垂直中心距，量化至 0.00001 mm，减线宽得到边距。无平行投影的段以 3 mm 中心距近似孤立。parallel_gap_and_mean_length_mm 为 [边距,双腿平均长度]，min_edge_mm 用连续折线真实最短距，void_centerline_mm_mean 为保留自身反焊盘且每 20 µm 以内中点采样缺参考铜的双腿均值。",
+        "以矩形铜截面、理想平面、准 TEM 和独立两线为假设。内层最近地面间隙 54 µm，远地面间隙 136 µm，地面净距 202 µm，铜厚 12 µm。外层铜厚 35 µm，距地面 65 µm，假设铜顶、侧壁和裸基材共形覆盖 10 µm 阻焊，Dk 取 3.5。外部为空气。反焊盘与邻线局部场未并入截面。",
+        "在材料界面、导体边界对齐的非匀网格上解 div(ε grad V)=0。奇模半域中心接地，走线 1 V，地面 0 V，远端绝缘。电场能量分别给出 Codd、真空 Cvac。Zdiff=2/(c√(Codd Cvac))，εeff=Codd/Cvac。zdiff_ohm 为两腿按长度加权均值，独立于时域中位数。外层场域向外延伸 1.6 mm，内层侧向 0.65 mm，网格从边界按 1.145 倍扩展。",
+        "逐段级联奇模 ABCD 矩阵。L=1/(c² Cvac)，C=Cvac εeff(f)，13 GHz 处以 PCB 的 Dk、Df 标定 1 MHz 到 1 THz 对数介质模型，依 εeff−1 缩放。采用平滑铜 58 MS/m，Wheeler 增量电感法令各铜面退缩 ±0.5 µm，G=(dL/dx)/μ0，串联导体项为 √(Rdc²+jωμ0 G²/σ)。未指定的阻焊损耗与铜粗糙度不单独拟合。",
+        "过孔以地平面净空直径 0.7 mm 和钻径 0.2 mm 的等效同轴近似，Zvia=60 ln(0.7/0.2)/√3.34，未用段以开路导纳 tanh(γl)/Zvia 并联。未拟合焊盘电容、连接器、封装、回流电感、非功能焊盘或三维弯角，TX 电容理想化。两腿复反射与传输分别平均。",
+        "差分参考 PCIe 85 Ω、QSFP 100 Ω。0 至 100 GHz，间隔 25 MHz，零频格以 12.5 MHz 近似，15 ps 高斯 10% 至 90% 上升沿，频域补零后逆变换、积分，时间步 0.5 ps。Z(t)=Zref(1+ρ)/(1−ρ)。TDR 数组依次为最小值、中位数、最大值。固定窗 200 至 700 ps，路径窗为本通道往返时间的 20% 至 80%。所有 IL 为正损耗。",
+        "阻焊 Dk 未指定。3.5 是敏感性基准，未获 13 GHz 实测。[Rogers 阻焊说明](https://www.rogerscorp.com/blog/2020/finding-the-right-solder-mask-for-rfmicrowave-pcbs)给出的常见范围对应 1 GHz。模型依据见 [Wheeler 增量电感法](https://courses.egr.uh.edu/ECE/ECE6340/Class%20Notes/Topic%204%20Skin%20Effect/Notes%2015%206340%20Attenuation%20Formulas.pdf#page=29) 与 [宽带介质模型](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v252/en/Subsystems/HFSS3DLayout/Content/HFSS/DjordjevicSarkarCausalDielectricModel.htm)。"
+      ],
+      "convergence": {
+        "pitch_mm": 0.424,
+        "edge_step_um": [0.75, 0.32, 0.16],
+        "used_step_um": 0.32,
+        "zdiff_by_width_mm": {
+          "0.0784": [96.257468, 96.322383, 96.342737],
+          "0.106": [82.193489, 82.240913, 82.255803],
+          "0.13": [91.963593, 91.995206, 92.004606],
+          "0.176": [77.339341, 77.361909, 77.368626]
+        },
+        "max_tdr_median_delta_25_vs_50MHz_ohm": 0.006725
+      },
+      "channels": [
+        {
+          "name": "PCIE_REFCLK_100M",
+          "length_PN_mm": [46.134068, 46.134068],
+          "via_count": 2,
+          "zdiff_ohm": 78.307445,
+          "bare_surface_sensitivity_ohm": 81.12385,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 46.134068,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 32.81665], [0.574, 3.2], [0.824, 0.55], [0.35433, 0.070711], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 9.490782,
+              "Zdiff_mean_ohm": 78.307445,
+              "void_centerline_mm_mean": 1.103108
+            }
+          ],
+          "path_incl_via_mm": 47.649068,
+          "flight_ps": 259.581401,
+          "tdr_200_700ps_ohm": [79.394513, 81.269668, 86.853384],
+          "tdr_route_ohm": [78.641241, 80.51203, 81.578696],
+          "tdr_0_1100ps_ohm": [78.431922, 86.252954, 86.853384],
+          "IL_16GHz_dB": 1.193622,
+          "peak_loss_dB_GHz_to_16": [1.193622, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.246501, 83.389712]
+        },
+        {
+          "name": "PCIE_RX00",
+          "length_PN_mm": [43.783027, 43.783027],
+          "via_count": 0,
+          "zdiff_ohm": 78.465703,
+          "bare_surface_sensitivity_ohm": 81.28027,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 43.783027,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 28.44165], [0.574, 5.725], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 8.960452,
+              "Zdiff_mean_ohm": 78.465703,
+              "void_centerline_mm_mean": 0.728567
+            }
+          ],
+          "path_incl_via_mm": 43.783027,
+          "flight_ps": 237.799846,
+          "tdr_200_700ps_ohm": [79.39317, 81.416969, 86.864598],
+          "tdr_route_ohm": [78.618309, 80.451928, 81.429049],
+          "tdr_0_1100ps_ohm": [78.605985, 86.213412, 86.864598],
+          "IL_16GHz_dB": 1.144108,
+          "peak_loss_dB_GHz_to_16": [1.144108, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.659673, 83.322824]
+        },
+        {
+          "name": "PCIE_RX01",
+          "length_PN_mm": [39.449503, 39.449503],
+          "via_count": 4,
+          "zdiff_ohm": 81.886769,
+          "bare_surface_sensitivity_ohm": 82.350508,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 32.897727,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 26.918136], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 5.973665,
+              "Zdiff_mean_ohm": 82.26904,
+              "void_centerline_mm_mean": 0.726745
+            }
+          ],
+          "path_incl_via_mm": 42.006503,
+          "flight_ps": 252.014626,
+          "tdr_200_700ps_ohm": [80.64813, 86.109733, 87.880674],
+          "tdr_route_ohm": [82.639276, 85.056311, 86.066456],
+          "tdr_0_1100ps_ohm": [75.613169, 86.870583, 87.880674],
+          "IL_16GHz_dB": 1.463522,
+          "peak_loss_dB_GHz_to_16": [1.482327, 14.975],
+          "bare_mask_fixed_route_medians_ohm": [86.122644, 85.073704]
+        },
+        {
+          "name": "PCIE_RX02",
+          "length_PN_mm": [34.51598, 34.51598],
+          "via_count": 4,
+          "zdiff_ohm": 81.823551,
+          "bare_surface_sensitivity_ohm": 82.353574,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 27.964203,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 24.794621], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 3.163656,
+              "Zdiff_mean_ohm": 82.258451,
+              "void_centerline_mm_mean": 0.726745
+            }
+          ],
+          "path_incl_via_mm": 36.64498,
+          "flight_ps": 219.330207,
+          "tdr_200_700ps_ohm": [75.294433, 86.100993, 87.552344],
+          "tdr_route_ohm": [69.431293, 84.805981, 85.726822],
+          "tdr_0_1100ps_ohm": [68.943151, 86.634509, 87.552344],
+          "IL_16GHz_dB": 1.315518,
+          "peak_loss_dB_GHz_to_16": [1.496489, 14.6],
+          "bare_mask_fixed_route_medians_ohm": [86.462894, 84.824064]
+        },
+        {
+          "name": "PCIE_RX03",
+          "length_PN_mm": [28.11598, 28.11598],
+          "via_count": 0,
+          "zdiff_ohm": 78.36971,
+          "bare_surface_sensitivity_ohm": 81.18277,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 28.11598,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 18.394621], [0.574, 5.725], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 3.340433,
+              "Zdiff_mean_ohm": 78.36971,
+              "void_centerline_mm_mean": 0.728567
+            }
+          ],
+          "path_incl_via_mm": 28.11598,
+          "flight_ps": 152.608504,
+          "tdr_200_700ps_ohm": [79.527435, 86.037898, 86.411132],
+          "tdr_route_ohm": [78.605683, 79.320744, 81.000983],
+          "tdr_0_1100ps_ohm": [78.605683, 85.815759, 86.411132],
+          "IL_16GHz_dB": 0.726933,
+          "peak_loss_dB_GHz_to_16": [0.726933, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.080082, 82.192115]
+        },
+        {
+          "name": "PCIE_RX04",
+          "length_PN_mm": [26.490669, 26.490669],
+          "via_count": 4,
+          "zdiff_ohm": 81.686854,
+          "bare_surface_sensitivity_ohm": 82.377447,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 19.938892,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 18.525566]],
+              "unpaired_projection_mm": 1.413326,
+              "Zdiff_mean_ohm": 82.251882,
+              "void_centerline_mm_mean": 0.726691
+            }
+          ],
+          "path_incl_via_mm": 29.047669,
+          "flight_ps": 173.016192,
+          "tdr_200_700ps_ohm": [79.105707, 86.566634, 87.133272],
+          "tdr_route_ohm": [75.61312, 84.417933, 85.223046],
+          "tdr_0_1100ps_ohm": [75.61312, 86.251443, 87.133272],
+          "IL_16GHz_dB": 1.065962,
+          "peak_loss_dB_GHz_to_16": [1.065962, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.563472, 84.427702]
+        },
+        {
+          "name": "PCIE_RX05",
+          "length_PN_mm": [30.749218, 30.749218],
+          "via_count": 4,
+          "zdiff_ohm": 81.765355,
+          "bare_surface_sensitivity_ohm": 82.360306,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 24.197441,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 22.432864]],
+              "unpaired_projection_mm": 1.764577,
+              "Zdiff_mean_ohm": 82.252198,
+              "void_centerline_mm_mean": 0.743609
+            }
+          ],
+          "path_incl_via_mm": 32.878218,
+          "flight_ps": 196.367626,
+          "tdr_200_700ps_ohm": [74.720541, 86.820344, 87.333323],
+          "tdr_route_ohm": [68.945719, 84.617511, 85.479367],
+          "tdr_0_1100ps_ohm": [68.945719, 86.460196, 87.333323],
+          "IL_16GHz_dB": 1.385509,
+          "peak_loss_dB_GHz_to_16": [1.385509, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.822366, 84.637388]
+        },
+        {
+          "name": "PCIE_RX06",
+          "length_PN_mm": [28.81598, 28.81598],
+          "via_count": 0,
+          "zdiff_ohm": 78.345228,
+          "bare_surface_sensitivity_ohm": 81.158477,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 28.81598,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 19.094621], [0.574, 5.725], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 3.340433,
+              "Zdiff_mean_ohm": 78.345228,
+              "void_centerline_mm_mean": 0.728567
+            }
+          ],
+          "path_incl_via_mm": 28.81598,
+          "flight_ps": 156.385808,
+          "tdr_200_700ps_ohm": [79.295524, 86.057206, 86.423537],
+          "tdr_route_ohm": [78.607195, 79.403378, 80.872038],
+          "tdr_0_1100ps_ohm": [78.607195, 85.833234, 86.423537],
+          "IL_16GHz_dB": 0.740571,
+          "peak_loss_dB_GHz_to_16": [0.740571, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.100689, 82.279257]
+        },
+        {
+          "name": "PCIE_RX07",
+          "length_PN_mm": [37.282741, 37.282741],
+          "via_count": 4,
+          "zdiff_ohm": 81.860355,
+          "bare_surface_sensitivity_ohm": 82.351046,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 30.730965,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 26.156378], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 4.568661,
+              "Zdiff_mean_ohm": 82.263948,
+              "void_centerline_mm_mean": 0.726354
+            }
+          ],
+          "path_incl_via_mm": 39.839741,
+          "flight_ps": 238.805815,
+          "tdr_200_700ps_ohm": [80.40508, 86.082109, 87.763121],
+          "tdr_route_ohm": [80.12096, 84.986844, 85.887018],
+          "tdr_0_1100ps_ohm": [75.613198, 86.769596, 87.763121],
+          "IL_16GHz_dB": 1.459884,
+          "peak_loss_dB_GHz_to_16": [1.460321, 15.95],
+          "bare_mask_fixed_route_medians_ohm": [86.098775, 85.000032]
+        },
+        {
+          "name": "PCIE_RX08",
+          "length_PN_mm": [46.416265, 46.416265],
+          "via_count": 4,
+          "zdiff_ohm": 81.944608,
+          "bare_surface_sensitivity_ohm": 82.338743,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 39.864489,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 32.479893], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 7.37867,
+              "Zdiff_mean_ohm": 82.269578,
+              "void_centerline_mm_mean": 0.726354
+            }
+          ],
+          "path_incl_via_mm": 48.545265,
+          "flight_ps": 291.875613,
+          "tdr_200_700ps_ohm": [76.9747, 86.092289, 88.180472],
+          "tdr_route_ohm": [83.713342, 85.370866, 86.360202],
+          "tdr_0_1100ps_ohm": [68.943219, 86.585834, 88.180472],
+          "IL_16GHz_dB": 2.020443,
+          "peak_loss_dB_GHz_to_16": [2.020443, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.111551, 85.387105]
+        },
+        {
+          "name": "PCIE_RX09",
+          "length_PN_mm": [44.483027, 44.483027],
+          "via_count": 0,
+          "zdiff_ohm": 78.448333,
+          "bare_surface_sensitivity_ohm": 81.262999,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 44.483027,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 29.14165], [0.574, 5.725], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 8.960452,
+              "Zdiff_mean_ohm": 78.448333,
+              "void_centerline_mm_mean": 0.728567
+            }
+          ],
+          "path_incl_via_mm": 44.483027,
+          "flight_ps": 241.57715,
+          "tdr_200_700ps_ohm": [80.118663, 81.180258, 86.854815],
+          "tdr_route_ohm": [78.625145, 80.583105, 81.382536],
+          "tdr_0_1100ps_ohm": [78.606, 86.227999, 86.854815],
+          "IL_16GHz_dB": 1.158635,
+          "peak_loss_dB_GHz_to_16": [1.158635, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.180432, 83.445213]
+        },
+        {
+          "name": "PCIE_RX10",
+          "length_PN_mm": [52.949789, 52.949789],
+          "via_count": 4,
+          "zdiff_ohm": 81.989382,
+          "bare_surface_sensitivity_ohm": 82.334884,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 46.398012,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 36.203407], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 10.18868,
+              "Zdiff_mean_ohm": 82.274914,
+              "void_centerline_mm_mean": 0.726607
+            }
+          ],
+          "path_incl_via_mm": 55.506789,
+          "flight_ps": 334.313802,
+          "tdr_200_700ps_ohm": [82.037513, 86.162412, 88.491497],
+          "tdr_route_ohm": [83.97213, 85.646926, 86.710295],
+          "tdr_0_1100ps_ohm": [75.613292, 86.64278, 88.553875],
+          "IL_16GHz_dB": 2.036744,
+          "peak_loss_dB_GHz_to_16": [2.041007, 15.85],
+          "bare_mask_fixed_route_medians_ohm": [86.17833, 85.659849]
+        },
+        {
+          "name": "PCIE_RX11",
+          "length_PN_mm": [61.083313, 61.083313],
+          "via_count": 4,
+          "zdiff_ohm": 82.029993,
+          "bare_surface_sensitivity_ohm": 82.32949,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 54.531536,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 41.526922], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 12.998689,
+              "Zdiff_mean_ohm": 82.277817,
+              "void_centerline_mm_mean": 0.726607
+            }
+          ],
+          "path_incl_via_mm": 63.212313,
+          "flight_ps": 381.287495,
+          "tdr_200_700ps_ohm": [84.722142, 86.335344, 87.457385],
+          "tdr_route_ohm": [84.19928, 85.942014, 87.077839],
+          "tdr_0_1100ps_ohm": [68.94332, 86.660213, 88.86428],
+          "IL_16GHz_dB": 2.480166,
+          "peak_loss_dB_GHz_to_16": [2.480166, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.346808, 85.954636]
+        },
+        {
+          "name": "PCIE_RX12",
+          "length_PN_mm": [59.150075, 59.150075],
+          "via_count": 0,
+          "zdiff_ohm": 78.51693,
+          "bare_surface_sensitivity_ohm": 81.332181,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 59.150075,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 38.188679], [0.574, 5.725], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 14.58047,
+              "Zdiff_mean_ohm": 78.51693,
+              "void_centerline_mm_mean": 0.728567
+            }
+          ],
+          "path_incl_via_mm": 59.150075,
+          "flight_ps": 321.372344,
+          "tdr_200_700ps_ohm": [80.227672, 81.242965, 87.212596],
+          "tdr_route_ohm": [78.797707, 80.953866, 81.811405],
+          "tdr_0_1100ps_ohm": [78.606287, 81.55985, 87.218483],
+          "IL_16GHz_dB": 1.513392,
+          "peak_loss_dB_GHz_to_16": [1.513392, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.167326, 83.827746]
+        },
+        {
+          "name": "PCIE_RX13",
+          "length_PN_mm": [66.350075, 66.350075],
+          "via_count": 4,
+          "zdiff_ohm": 82.050013,
+          "bare_surface_sensitivity_ohm": 82.325736,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 59.798298,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 45.388679], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 14.403694,
+              "Zdiff_mean_ohm": 82.278203,
+              "void_centerline_mm_mean": 0.726695
+            }
+          ],
+          "path_incl_via_mm": 68.907075,
+          "flight_ps": 416.003368,
+          "tdr_200_700ps_ohm": [84.658387, 86.311717, 87.502301],
+          "tdr_route_ohm": [84.340839, 86.120294, 87.34568],
+          "tdr_0_1100ps_ohm": [75.613379, 86.694389, 89.162696],
+          "IL_16GHz_dB": 2.538119,
+          "peak_loss_dB_GHz_to_16": [2.538119, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.326242, 86.133957]
+        },
+        {
+          "name": "PCIE_RX14",
+          "length_PN_mm": [71.950075, 71.950075],
+          "via_count": 4,
+          "zdiff_ohm": 82.064871,
+          "bare_surface_sensitivity_ohm": 82.319134,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 6.551777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 5.725], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.967314,
+              "void_centerline_mm_mean": 1.087627
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 65.398298,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 50.988679], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 14.403694,
+              "Zdiff_mean_ohm": 82.27501,
+              "void_centerline_mm_mean": 0.726695
+            }
+          ],
+          "path_incl_via_mm": 74.079075,
+          "flight_ps": 447.53243,
+          "tdr_200_700ps_ohm": [84.665261, 86.336956, 87.504995],
+          "tdr_route_ohm": [84.399163, 86.324643, 87.556078],
+          "tdr_0_1100ps_ohm": [68.943396, 86.680913, 89.325848],
+          "IL_16GHz_dB": 2.965925,
+          "peak_loss_dB_GHz_to_16": [2.965925, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.351796, 86.334864]
+        },
+        {
+          "name": "PCIE_RX15",
+          "length_PN_mm": [68.750075, 68.750075],
+          "via_count": 0,
+          "zdiff_ohm": 78.355647,
+          "bare_surface_sensitivity_ohm": 81.171681,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 68.750075,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 47.788679], [0.574, 5.725], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 14.58047,
+              "Zdiff_mean_ohm": 78.355647,
+              "void_centerline_mm_mean": 0.728567
+            }
+          ],
+          "path_incl_via_mm": 68.750075,
+          "flight_ps": 373.175371,
+          "tdr_200_700ps_ohm": [79.393819, 81.120388, 82.212939],
+          "tdr_route_ohm": [78.906441, 80.869214, 81.947587],
+          "tdr_0_1100ps_ohm": [78.606446, 81.434517, 87.414011],
+          "IL_16GHz_dB": 1.756101,
+          "peak_loss_dB_GHz_to_16": [1.756101, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.070897, 83.749047]
+        },
+        {
+          "name": "PCIE_TX00",
+          "length_PN_mm": [41.216265, 41.216265],
+          "via_count": 4,
+          "zdiff_ohm": 81.958467,
+          "bare_surface_sensitivity_ohm": 82.341384,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In5.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 35.564489,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 28.179893], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 7.37867,
+              "Zdiff_mean_ohm": 82.273044,
+              "void_centerline_mm_mean": 0.726745
+            }
+          ],
+          "path_incl_via_mm": 42.731265,
+          "flight_ps": 256.993192,
+          "tdr_200_700ps_ohm": [61.994406, 86.129509, 89.817318],
+          "tdr_route_ohm": [83.588788, 85.190539, 86.147025],
+          "tdr_0_1100ps_ohm": [61.994406, 86.492818, 89.817318],
+          "IL_16GHz_dB": 2.655044,
+          "peak_loss_dB_GHz_to_16": [2.655166, 15.975],
+          "bare_mask_fixed_route_medians_ohm": [86.138805, 85.205195]
+        },
+        {
+          "name": "PCIE_TX01",
+          "length_PN_mm": [36.082741, 36.082741],
+          "via_count": 4,
+          "zdiff_ohm": 81.906232,
+          "bare_surface_sensitivity_ohm": 82.343626,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 30.430965,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 25.856378], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 4.568661,
+              "Zdiff_mean_ohm": 82.264175,
+              "void_centerline_mm_mean": 0.726745
+            }
+          ],
+          "path_incl_via_mm": 37.597741,
+          "flight_ps": 225.698685,
+          "tdr_200_700ps_ohm": [58.577565, 86.024938, 91.836086],
+          "tdr_route_ohm": [82.396491, 84.901964, 85.826366],
+          "tdr_0_1100ps_ohm": [58.577565, 86.681347, 91.836086],
+          "IL_16GHz_dB": 2.614339,
+          "peak_loss_dB_GHz_to_16": [2.614339, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.042698, 84.915104]
+        },
+        {
+          "name": "PCIE_TX02",
+          "length_PN_mm": [30.01598, 30.01598],
+          "via_count": 2,
+          "zdiff_ohm": 78.229988,
+          "bare_surface_sensitivity_ohm": 81.044436,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 30.01598,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 21.194621], [0.574, 4.825], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 3.340433,
+              "Zdiff_mean_ohm": 78.229988,
+              "void_centerline_mm_mean": 1.084949
+            }
+          ],
+          "path_incl_via_mm": 31.53098,
+          "flight_ps": 172.027166,
+          "tdr_200_700ps_ohm": [79.332255, 86.07281, 86.399652],
+          "tdr_route_ohm": [78.528011, 79.346718, 80.976203],
+          "tdr_0_1100ps_ohm": [78.528011, 85.859286, 86.399652],
+          "IL_16GHz_dB": 0.788268,
+          "peak_loss_dB_GHz_to_16": [0.788268, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.109064, 82.215354]
+        },
+        {
+          "name": "PCIE_TX03",
+          "length_PN_mm": [25.549218, 25.549218],
+          "via_count": 4,
+          "zdiff_ohm": 81.75123,
+          "bare_surface_sensitivity_ohm": 82.368955,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In5.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 19.897441,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 18.132864]],
+              "unpaired_projection_mm": 1.764577,
+              "Zdiff_mean_ohm": 82.254637,
+              "void_centerline_mm_mean": 0.726695
+            }
+          ],
+          "path_incl_via_mm": 27.064218,
+          "flight_ps": 161.485205,
+          "tdr_200_700ps_ohm": [58.316653, 86.481817, 91.233647],
+          "tdr_route_ohm": [71.375556, 84.294618, 85.13102],
+          "tdr_0_1100ps_ohm": [58.316653, 86.17397, 91.233647],
+          "IL_16GHz_dB": 2.118903,
+          "peak_loss_dB_GHz_to_16": [2.118903, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.434239, 84.346652]
+        },
+        {
+          "name": "PCIE_TX04",
+          "length_PN_mm": [27.219096, 27.219096],
+          "via_count": 4,
+          "zdiff_ohm": 81.779275,
+          "bare_surface_sensitivity_ohm": 82.359103,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 21.567319,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 20.153993]],
+              "unpaired_projection_mm": 1.413326,
+              "Zdiff_mean_ohm": 82.251054,
+              "void_centerline_mm_mean": 0.726644
+            }
+          ],
+          "path_incl_via_mm": 28.734096,
+          "flight_ps": 171.664959,
+          "tdr_200_700ps_ohm": [56.402532, 86.660919, 92.873067],
+          "tdr_route_ohm": [75.50977, 84.436731, 85.237179],
+          "tdr_0_1100ps_ohm": [56.402532, 86.257497, 92.873067],
+          "IL_16GHz_dB": 1.93594,
+          "peak_loss_dB_GHz_to_16": [2.082511, 15.25],
+          "bare_mask_fixed_route_medians_ohm": [86.641858, 84.457685]
+        },
+        {
+          "name": "PCIE_TX05",
+          "length_PN_mm": [25.449218, 25.449218],
+          "via_count": 2,
+          "zdiff_ohm": 78.189758,
+          "bare_surface_sensitivity_ohm": 81.003614,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 25.449218,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 18.032864], [0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 1.941353,
+              "Zdiff_mean_ohm": 78.189758,
+              "void_centerline_mm_mean": 1.084949
+            }
+          ],
+          "path_incl_via_mm": 26.964218,
+          "flight_ps": 147.222193,
+          "tdr_200_700ps_ohm": [79.155934, 85.935716, 86.252872],
+          "tdr_route_ohm": [78.529141, 79.129772, 80.556746],
+          "tdr_0_1100ps_ohm": [78.529141, 85.738896, 86.252872],
+          "IL_16GHz_dB": 0.674016,
+          "peak_loss_dB_GHz_to_16": [0.674016, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [85.962381, 81.99477]
+        },
+        {
+          "name": "PCIE_TX06",
+          "length_PN_mm": [32.782741, 32.782741],
+          "via_count": 4,
+          "zdiff_ohm": 81.872542,
+          "bare_surface_sensitivity_ohm": 82.353966,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In5.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 27.130965,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 22.556378], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 4.568661,
+              "Zdiff_mean_ohm": 82.267004,
+              "void_centerline_mm_mean": 0.726354
+            }
+          ],
+          "path_incl_via_mm": 34.297741,
+          "flight_ps": 205.581535,
+          "tdr_200_700ps_ohm": [60.064265, 86.908861, 90.524757],
+          "tdr_route_ohm": [75.344306, 84.775811, 85.595583],
+          "tdr_0_1100ps_ohm": [60.064265, 86.542962, 90.524757],
+          "IL_16GHz_dB": 1.75956,
+          "peak_loss_dB_GHz_to_16": [2.136444, 15.05],
+          "bare_mask_fixed_route_medians_ohm": [86.909617, 84.791266]
+        },
+        {
+          "name": "PCIE_TX07",
+          "length_PN_mm": [40.449503, 40.449503],
+          "via_count": 4,
+          "zdiff_ohm": 81.947738,
+          "bare_surface_sensitivity_ohm": 82.337913,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 34.797727,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 28.818136], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 5.973665,
+              "Zdiff_mean_ohm": 82.267504,
+              "void_centerline_mm_mean": 0.726354
+            }
+          ],
+          "path_incl_via_mm": 41.964503,
+          "flight_ps": 252.31893,
+          "tdr_200_700ps_ohm": [59.590312, 86.041956, 91.385576],
+          "tdr_route_ohm": [83.550597, 85.144216, 86.033415],
+          "tdr_0_1100ps_ohm": [59.590312, 86.664695, 91.385576],
+          "IL_16GHz_dB": 2.742665,
+          "peak_loss_dB_GHz_to_16": [2.742665, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.054176, 85.156473]
+        },
+        {
+          "name": "PCIE_TX08",
+          "length_PN_mm": [41.116265, 41.116265],
+          "via_count": 2,
+          "zdiff_ohm": 78.360306,
+          "bare_surface_sensitivity_ohm": 81.17546,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 41.116265,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 28.079893], [0.574, 4.825], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 7.555447,
+              "Zdiff_mean_ohm": 78.360306,
+              "void_centerline_mm_mean": 1.084949
+            }
+          ],
+          "path_incl_via_mm": 42.631265,
+          "flight_ps": 232.413176,
+          "tdr_200_700ps_ohm": [79.950797, 83.700618, 86.712254],
+          "tdr_route_ohm": [78.583833, 80.320518, 81.201288],
+          "tdr_0_1100ps_ohm": [78.528202, 86.140053, 86.712254],
+          "IL_16GHz_dB": 1.066645,
+          "peak_loss_dB_GHz_to_16": [1.066645, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [85.684055, 83.193399]
+        },
+        {
+          "name": "PCIE_TX09",
+          "length_PN_mm": [48.449789, 48.449789],
+          "via_count": 4,
+          "zdiff_ohm": 82.009612,
+          "bare_surface_sensitivity_ohm": 82.335359,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In6.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 42.798012,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 32.603407], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 10.18868,
+              "Zdiff_mean_ohm": 82.277774,
+              "void_centerline_mm_mean": 0.726607
+            }
+          ],
+          "path_incl_via_mm": 49.964789,
+          "flight_ps": 301.089522,
+          "tdr_200_700ps_ohm": [65.163365, 86.158336, 88.527625],
+          "tdr_route_ohm": [83.868482, 85.46952, 86.476235],
+          "tdr_0_1100ps_ohm": [65.163365, 86.589469, 88.527625],
+          "IL_16GHz_dB": 2.205975,
+          "peak_loss_dB_GHz_to_16": [2.670954, 15.2],
+          "bare_mask_fixed_route_medians_ohm": [86.175113, 85.481954]
+        },
+        {
+          "name": "PCIE_TX10",
+          "length_PN_mm": [56.116551, 56.116551],
+          "via_count": 4,
+          "zdiff_ohm": 82.045087,
+          "bare_surface_sensitivity_ohm": 82.32633,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 50.464774,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 38.865164], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 11.593684,
+              "Zdiff_mean_ohm": 82.276482,
+              "void_centerline_mm_mean": 0.726607
+            }
+          ],
+          "path_incl_via_mm": 57.631551,
+          "flight_ps": 347.826918,
+          "tdr_200_700ps_ohm": [64.602934, 86.252643, 87.349203],
+          "tdr_route_ohm": [84.099474, 85.774405, 86.846022],
+          "tdr_0_1100ps_ohm": [63.026708, 86.617378, 90.07369],
+          "IL_16GHz_dB": 3.343063,
+          "peak_loss_dB_GHz_to_16": [3.343063, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.256211, 85.780658]
+        },
+        {
+          "name": "PCIE_TX11",
+          "length_PN_mm": [55.783313, 55.783313],
+          "via_count": 2,
+          "zdiff_ohm": 78.456188,
+          "bare_surface_sensitivity_ohm": 81.271834,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 55.783313,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 37.126922], [0.574, 4.825], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 13.175466,
+              "Zdiff_mean_ohm": 78.456188,
+              "void_centerline_mm_mean": 1.084949
+            }
+          ],
+          "path_incl_via_mm": 57.298313,
+          "flight_ps": 312.20837,
+          "tdr_200_700ps_ohm": [80.137015, 81.187789, 87.084115],
+          "tdr_route_ohm": [78.768, 80.889954, 81.788099],
+          "tdr_0_1100ps_ohm": [78.52849, 81.567624, 87.084115],
+          "IL_16GHz_dB": 1.445042,
+          "peak_loss_dB_GHz_to_16": [1.445042, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.105663, 83.768406]
+        },
+        {
+          "name": "PCIE_TX12",
+          "length_PN_mm": [61.850075, 61.850075],
+          "via_count": 4,
+          "zdiff_ohm": 82.070271,
+          "bare_surface_sensitivity_ohm": 82.325443,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In6.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 56.198298,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 41.788679], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 14.403694,
+              "Zdiff_mean_ohm": 82.280591,
+              "void_centerline_mm_mean": 0.726695
+            }
+          ],
+          "path_incl_via_mm": 63.365075,
+          "flight_ps": 382.779088,
+          "tdr_200_700ps_ohm": [84.694543, 86.352706, 87.490414],
+          "tdr_route_ohm": [84.234472, 85.965859, 87.150868],
+          "tdr_0_1100ps_ohm": [67.753429, 86.68563, 88.688708],
+          "IL_16GHz_dB": 3.286998,
+          "peak_loss_dB_GHz_to_16": [3.307126, 15.9],
+          "bare_mask_fixed_route_medians_ohm": [86.371432, 85.974927]
+        },
+        {
+          "name": "PCIE_TX13",
+          "length_PN_mm": [68.250075, 68.250075],
+          "via_count": 4,
+          "zdiff_ohm": 82.086273,
+          "bare_surface_sensitivity_ohm": 82.317516,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 62.598298,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 48.188679], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 14.403694,
+              "Zdiff_mean_ohm": 82.276535,
+              "void_centerline_mm_mean": 0.726695
+            }
+          ],
+          "path_incl_via_mm": 69.765075,
+          "flight_ps": 421.794168,
+          "tdr_200_700ps_ohm": [84.687347, 86.334547, 87.526366],
+          "tdr_route_ohm": [84.396766, 86.188182, 87.408402],
+          "tdr_0_1100ps_ohm": [65.456609, 86.646938, 89.336776],
+          "IL_16GHz_dB": 3.472306,
+          "peak_loss_dB_GHz_to_16": [3.657222, 15.625],
+          "bare_mask_fixed_route_medians_ohm": [86.347073, 86.20091]
+        },
+        {
+          "name": "PCIE_TX14",
+          "length_PN_mm": [66.650075, 66.650075],
+          "via_count": 2,
+          "zdiff_ohm": 78.352763,
+          "bare_surface_sensitivity_ohm": 81.169048,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 66.650075,
+              "min_edge_mm": 0.247995,
+              "parallel_gap_and_mean_length_mm": [[0.248, 46.588679], [0.574, 4.825], [0.824, 0.65], [0.4177, 0.005926]],
+              "unpaired_projection_mm": 14.58047,
+              "Zdiff_mean_ohm": 78.352763,
+              "void_centerline_mm_mean": 1.084949
+            }
+          ],
+          "path_incl_via_mm": 68.165075,
+          "flight_ps": 371.009439,
+          "tdr_200_700ps_ohm": [79.344843, 81.183051, 82.154467],
+          "tdr_route_ohm": [78.895867, 80.899361, 82.026852],
+          "tdr_0_1100ps_ohm": [78.52867, 81.433051, 87.328002],
+          "IL_16GHz_dB": 1.722183,
+          "peak_loss_dB_GHz_to_16": [1.722183, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [84.120662, 83.785599]
+        },
+        {
+          "name": "PCIE_TX15",
+          "length_PN_mm": [71.450075, 71.450075],
+          "via_count": 4,
+          "zdiff_ohm": 82.093198,
+          "bare_surface_sensitivity_ohm": 82.314085,
+          "layers": [
+            {
+              "layer": "B.Cu",
+              "width_mm": 0.176,
+              "mean_route_mm": 5.651777,
+              "min_edge_mm": 0.574,
+              "parallel_gap_and_mean_length_mm": [[0.574, 4.825], [0.824, 0.65]],
+              "unpaired_projection_mm": 0.176777,
+              "Zdiff_mean_ohm": 79.978955,
+              "void_centerline_mm_mean": 1.086522
+            },
+            {
+              "layer": "In6.Cu",
+              "width_mm": 0.106,
+              "mean_route_mm": 65.798298,
+              "min_edge_mm": 0.317995,
+              "parallel_gap_and_mean_length_mm": [[0.318, 51.388679], [0.4877, 0.005926]],
+              "unpaired_projection_mm": 14.403694,
+              "Zdiff_mean_ohm": 82.274802,
+              "void_centerline_mm_mean": 0.726745
+            }
+          ],
+          "path_incl_via_mm": 72.965075,
+          "flight_ps": 441.301708,
+          "tdr_200_700ps_ohm": [84.683812, 86.35895, 87.54047],
+          "tdr_route_ohm": [84.484428, 86.307578, 87.560592],
+          "tdr_0_1100ps_ohm": [68.804992, 86.690067, 89.072961],
+          "IL_16GHz_dB": 3.657284,
+          "peak_loss_dB_GHz_to_16": [3.657284, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [86.369798, 86.31677]
+        },
+        {
+          "name": "QSFP1_RX1",
+          "length_PN_mm": [59.632542, 59.632542],
+          "via_count": 4,
+          "zdiff_ohm": 96.312168,
+          "bare_surface_sensitivity_ohm": 96.420664,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In2.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012542,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 39.938033], [0.6656, 7.392]],
+              "unpaired_projection_mm": 10.682509,
+              "Zdiff_mean_ohm": 96.363493,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 59.941542,
+          "flight_ps": 364.325575,
+          "tdr_200_700ps_ohm": [99.575141, 101.535918, 103.077228],
+          "tdr_route_ohm": [99.023229, 100.950784, 102.346646],
+          "tdr_0_1100ps_ohm": [51.397884, 101.881949, 110.262812],
+          "IL_16GHz_dB": 4.094244,
+          "peak_loss_dB_GHz_to_16": [6.523433, 15.25],
+          "bare_mask_fixed_route_medians_ohm": [101.541237, 100.955719]
+        },
+        {
+          "name": "QSFP1_RX2",
+          "length_PN_mm": [59.632506, 59.632506],
+          "via_count": 4,
+          "zdiff_ohm": 96.319829,
+          "bare_surface_sensitivity_ohm": 96.428326,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012506,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 36.484244], [0.6656, 9.792]],
+              "unpaired_projection_mm": 11.736262,
+              "Zdiff_mean_ohm": 96.371368,
+              "void_centerline_mm_mean": 0.722027
+            }
+          ],
+          "path_incl_via_mm": 62.189506,
+          "flight_ps": 378.029404,
+          "tdr_200_700ps_ohm": [99.556618, 101.485504, 103.050211],
+          "tdr_route_ohm": [99.020987, 101.015199, 102.451509],
+          "tdr_0_1100ps_ohm": [79.22126, 101.862091, 104.652011],
+          "IL_16GHz_dB": 2.520613,
+          "peak_loss_dB_GHz_to_16": [2.753053, 15.225],
+          "bare_mask_fixed_route_medians_ohm": [101.490182, 101.019182]
+        },
+        {
+          "name": "QSFP1_RX3",
+          "length_PN_mm": [59.586986, 59.586986],
+          "via_count": 4,
+          "zdiff_ohm": 95.84038,
+          "bare_surface_sensitivity_ohm": 95.948959,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In6.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 57.966986,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 37.150374], [0.1356, 6.542], [0.22141, 3.447853], [0.33455, 0.148492], [0.45321, 0.068017]],
+              "unpaired_projection_mm": 10.61025,
+              "Zdiff_mean_ohm": 95.87856,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 60.487986,
+          "flight_ps": 367.656756,
+          "tdr_200_700ps_ohm": [99.489457, 101.160315, 102.309959],
+          "tdr_route_ohm": [99.022143, 100.968584, 102.309959],
+          "tdr_0_1100ps_ohm": [55.867238, 101.384332, 105.051867],
+          "IL_16GHz_dB": 3.19654,
+          "peak_loss_dB_GHz_to_16": [4.882946, 15.3],
+          "bare_mask_fixed_route_medians_ohm": [101.162916, 100.971245]
+        },
+        {
+          "name": "QSFP1_RX4",
+          "length_PN_mm": [59.58693, 59.58693],
+          "via_count": 4,
+          "zdiff_ohm": 92.924325,
+          "bare_surface_sensitivity_ohm": 96.318051,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 50.61283,
+              "min_edge_mm": 0.293995,
+              "parallel_gap_and_mean_length_mm": [[0.294, 37.709116], [0.67, 1.62]],
+              "unpaired_projection_mm": 11.283714,
+              "Zdiff_mean_ohm": 92.831024,
+              "void_centerline_mm_mean": 0.356382
+            },
+            {
+              "layer": "In17.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 8.9741,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.1356, 7.014]],
+              "unpaired_projection_mm": 1.9601,
+              "Zdiff_mean_ohm": 93.450527,
+              "void_centerline_mm_mean": 0.712764
+            }
+          ],
+          "path_incl_via_mm": 62.30793,
+          "flight_ps": 343.764908,
+          "tdr_200_700ps_ohm": [86.764094, 96.083616, 99.480126],
+          "tdr_route_ohm": [89.96987, 95.878315, 96.710875],
+          "tdr_0_1100ps_ohm": [86.764094, 96.426543, 102.936711],
+          "IL_16GHz_dB": 1.960866,
+          "peak_loss_dB_GHz_to_16": [1.960866, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [99.803584, 99.942159]
+        },
+        {
+          "name": "QSFP1_TX1",
+          "length_PN_mm": [59.632563, 59.632563],
+          "via_count": 4,
+          "zdiff_ohm": 96.314095,
+          "bare_surface_sensitivity_ohm": 96.422591,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012563,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 39.099315], [0.6656, 11.392]],
+              "unpaired_projection_mm": 7.521248,
+              "Zdiff_mean_ohm": 96.365473,
+              "void_centerline_mm_mean": 0.721471
+            }
+          ],
+          "path_incl_via_mm": 61.761563,
+          "flight_ps": 375.420618,
+          "tdr_200_700ps_ohm": [99.53495, 101.500295, 103.05687],
+          "tdr_route_ohm": [99.020641, 100.991734, 102.485775],
+          "tdr_0_1100ps_ohm": [72.361478, 101.849138, 104.588823],
+          "IL_16GHz_dB": 2.604199,
+          "peak_loss_dB_GHz_to_16": [3.093911, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.506971, 100.995645]
+        },
+        {
+          "name": "QSFP1_TX2",
+          "length_PN_mm": [59.586961, 59.586961],
+          "via_count": 4,
+          "zdiff_ohm": 96.049061,
+          "bare_surface_sensitivity_ohm": 96.15764,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 57.966961,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 41.955355], [0.22141, 3.447853], [0.1356, 3.142], [0.33455, 0.148492]],
+              "unpaired_projection_mm": 9.273261,
+              "Zdiff_mean_ohm": 96.093073,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 60.059961,
+          "flight_ps": 365.047474,
+          "tdr_200_700ps_ohm": [99.571498, 101.430085, 102.530651],
+          "tdr_route_ohm": [99.030491, 100.946658, 102.34321],
+          "tdr_0_1100ps_ohm": [52.440719, 101.645401, 108.942701],
+          "IL_16GHz_dB": 3.692279,
+          "peak_loss_dB_GHz_to_16": [5.805104, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.430501, 100.949551]
+        },
+        {
+          "name": "QSFP1_TX3",
+          "length_PN_mm": [59.632512, 59.632512],
+          "via_count": 4,
+          "zdiff_ohm": 96.299399,
+          "bare_surface_sensitivity_ohm": 96.407896,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In5.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012512,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 45.694259], [0.6656, 3.392]],
+              "unpaired_projection_mm": 8.926253,
+              "Zdiff_mean_ohm": 96.350368,
+              "void_centerline_mm_mean": 0.721471
+            }
+          ],
+          "path_incl_via_mm": 60.369512,
+          "flight_ps": 366.93453,
+          "tdr_200_700ps_ohm": [99.565271, 101.516588, 103.051453],
+          "tdr_route_ohm": [99.013502, 100.952747, 102.347485],
+          "tdr_0_1100ps_ohm": [54.414767, 101.872173, 106.609822],
+          "IL_16GHz_dB": 3.420757,
+          "peak_loss_dB_GHz_to_16": [5.31659, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.522482, 100.95716]
+        },
+        {
+          "name": "QSFP1_TX4",
+          "length_PN_mm": [59.586949, 59.586949],
+          "via_count": 4,
+          "zdiff_ohm": 95.936954,
+          "bare_surface_sensitivity_ohm": 96.045534,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In14.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 57.966949,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 40.155342], [0.1356, 4.942], [0.22141, 3.447853], [0.33455, 0.148492]],
+              "unpaired_projection_mm": 9.273261,
+              "Zdiff_mean_ohm": 95.977834,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 61.879949,
+          "flight_ps": 376.142311,
+          "tdr_200_700ps_ohm": [99.531539, 101.292705, 102.438393],
+          "tdr_route_ohm": [99.01771, 101.003521, 102.421814],
+          "tdr_0_1100ps_ohm": [75.036097, 101.472695, 104.49858],
+          "IL_16GHz_dB": 2.557227,
+          "peak_loss_dB_GHz_to_16": [2.923659, 15.25],
+          "bare_mask_fixed_route_medians_ohm": [101.293603, 101.007301]
+        },
+        {
+          "name": "QSFP2_RX1",
+          "length_PN_mm": [59.632532, 59.632532],
+          "via_count": 4,
+          "zdiff_ohm": 96.312168,
+          "bare_surface_sensitivity_ohm": 96.420664,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In2.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012532,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 39.938023], [0.6656, 7.392]],
+              "unpaired_projection_mm": 10.682509,
+              "Zdiff_mean_ohm": 96.363493,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 59.941532,
+          "flight_ps": 364.325513,
+          "tdr_200_700ps_ohm": [99.574988, 101.53811, 103.077294],
+          "tdr_route_ohm": [99.033115, 100.949107, 102.348779],
+          "tdr_0_1100ps_ohm": [51.397884, 101.885358, 110.262812],
+          "IL_16GHz_dB": 4.093635,
+          "peak_loss_dB_GHz_to_16": [6.522728, 15.25],
+          "bare_mask_fixed_route_medians_ohm": [101.544069, 100.9536]
+        },
+        {
+          "name": "QSFP2_RX2",
+          "length_PN_mm": [59.63257, 59.63257],
+          "via_count": 4,
+          "zdiff_ohm": 96.313634,
+          "bare_surface_sensitivity_ohm": 96.42213,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In5.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.01257,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 39.294317], [0.6656, 9.792]],
+              "unpaired_projection_mm": 8.926253,
+              "Zdiff_mean_ohm": 96.365,
+              "void_centerline_mm_mean": 0.721471
+            }
+          ],
+          "path_incl_via_mm": 60.36957,
+          "flight_ps": 366.934879,
+          "tdr_200_700ps_ohm": [99.565272, 101.520447, 103.073552],
+          "tdr_route_ohm": [99.013502, 100.964125, 102.356846],
+          "tdr_0_1100ps_ohm": [54.414767, 101.879649, 106.609822],
+          "IL_16GHz_dB": 3.421478,
+          "peak_loss_dB_GHz_to_16": [5.311608, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.525979, 100.968665]
+        },
+        {
+          "name": "QSFP2_RX3",
+          "length_PN_mm": [59.586976, 59.586976],
+          "via_count": 4,
+          "zdiff_ohm": 95.84038,
+          "bare_surface_sensitivity_ohm": 95.948959,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In14.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 57.966976,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 37.150364], [0.1356, 6.542], [0.22141, 3.447853], [0.33455, 0.148492], [0.45321, 0.068017]],
+              "unpaired_projection_mm": 10.61025,
+              "Zdiff_mean_ohm": 95.87856,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 61.879976,
+          "flight_ps": 376.142474,
+          "tdr_200_700ps_ohm": [99.49498, 101.175305, 102.342868],
+          "tdr_route_ohm": [99.017706, 101.010662, 102.342868],
+          "tdr_0_1100ps_ohm": [75.036095, 101.350458, 104.468211],
+          "IL_16GHz_dB": 2.53881,
+          "peak_loss_dB_GHz_to_16": [2.919869, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.174727, 101.014904]
+        },
+        {
+          "name": "QSFP2_RX4",
+          "length_PN_mm": [59.587011, 59.587011],
+          "via_count": 4,
+          "zdiff_ohm": 92.844317,
+          "bare_surface_sensitivity_ohm": 96.23736,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 50.612911,
+              "min_edge_mm": 0.293995,
+              "parallel_gap_and_mean_length_mm": [[0.294, 39.114201], [0.67, 1.62]],
+              "unpaired_projection_mm": 9.878709,
+              "Zdiff_mean_ohm": 92.73683,
+              "void_centerline_mm_mean": 0.356382
+            },
+            {
+              "layer": "In17.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 8.9741,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.1356, 7.014]],
+              "unpaired_projection_mm": 1.9601,
+              "Zdiff_mean_ohm": 93.450527,
+              "void_centerline_mm_mean": 0.712764
+            }
+          ],
+          "path_incl_via_mm": 62.308011,
+          "flight_ps": 343.631184,
+          "tdr_200_700ps_ohm": [86.75418, 96.064608, 99.575166],
+          "tdr_route_ohm": [90.100439, 95.853857, 96.692726],
+          "tdr_0_1100ps_ohm": [86.75418, 96.4058, 102.928588],
+          "IL_16GHz_dB": 1.973066,
+          "peak_loss_dB_GHz_to_16": [1.973066, 16.0],
+          "bare_mask_fixed_route_medians_ohm": [99.777465, 99.916723]
+        },
+        {
+          "name": "QSFP2_TX1",
+          "length_PN_mm": [59.632511, 59.632511],
+          "via_count": 4,
+          "zdiff_ohm": 96.323388,
+          "bare_surface_sensitivity_ohm": 96.431884,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In16.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012511,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 34.884248], [0.6656, 11.392]],
+              "unpaired_projection_mm": 11.736262,
+              "Zdiff_mean_ohm": 96.375026,
+              "void_centerline_mm_mean": 0.721471
+            }
+          ],
+          "path_incl_via_mm": 62.189511,
+          "flight_ps": 378.029433,
+          "tdr_200_700ps_ohm": [99.541989, 101.495901, 103.051425],
+          "tdr_route_ohm": [99.058725, 101.009918, 102.506184],
+          "tdr_0_1100ps_ohm": [79.221296, 101.871366, 104.652004],
+          "IL_16GHz_dB": 2.52085,
+          "peak_loss_dB_GHz_to_16": [2.757702, 15.225],
+          "bare_mask_fixed_route_medians_ohm": [101.50172, 101.014236]
+        },
+        {
+          "name": "QSFP2_TX2",
+          "length_PN_mm": [59.586945, 59.586945],
+          "via_count": 4,
+          "zdiff_ohm": 96.055261,
+          "bare_surface_sensitivity_ohm": 96.16384,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In3.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 57.966945,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 39.145329], [0.22141, 3.447853], [0.1356, 3.142], [0.33455, 0.148492]],
+              "unpaired_projection_mm": 12.083271,
+              "Zdiff_mean_ohm": 96.099447,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 60.059945,
+          "flight_ps": 365.047373,
+          "tdr_200_700ps_ohm": [99.592524, 101.431711, 102.531418],
+          "tdr_route_ohm": [99.03049, 100.949027, 102.342442],
+          "tdr_0_1100ps_ohm": [52.440719, 101.642221, 108.942702],
+          "IL_16GHz_dB": 3.690113,
+          "peak_loss_dB_GHz_to_16": [5.807335, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.434018, 100.951643]
+        },
+        {
+          "name": "QSFP2_TX3",
+          "length_PN_mm": [59.632503, 59.632503],
+          "via_count": 4,
+          "zdiff_ohm": 96.305595,
+          "bare_surface_sensitivity_ohm": 96.414091,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In13.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 58.012503,
+              "min_edge_mm": 0.345595,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 42.884241], [0.6656, 3.392]],
+              "unpaired_projection_mm": 11.736262,
+              "Zdiff_mean_ohm": 96.356737,
+              "void_centerline_mm_mean": 0.721471
+            }
+          ],
+          "path_incl_via_mm": 61.761503,
+          "flight_ps": 375.420254,
+          "tdr_200_700ps_ohm": [99.56776, 101.498834, 103.031313],
+          "tdr_route_ohm": [99.056938, 100.995575, 102.409581],
+          "tdr_0_1100ps_ohm": [72.361478, 101.843272, 104.587049],
+          "IL_16GHz_dB": 2.603133,
+          "peak_loss_dB_GHz_to_16": [3.094463, 15.275],
+          "bare_mask_fixed_route_medians_ohm": [101.504593, 101.000073]
+        },
+        {
+          "name": "QSFP2_TX4",
+          "length_PN_mm": [59.587052, 59.587052],
+          "via_count": 4,
+          "zdiff_ohm": 95.893306,
+          "bare_surface_sensitivity_ohm": 96.001885,
+          "layers": [
+            {
+              "layer": "F.Cu",
+              "width_mm": 0.13,
+              "mean_route_mm": 1.62,
+              "min_edge_mm": 0.67,
+              "parallel_gap_and_mean_length_mm": [[0.67, 1.62]],
+              "unpaired_projection_mm": 0,
+              "Zdiff_mean_ohm": 94.474207,
+              "void_centerline_mm_mean": 0.36
+            },
+            {
+              "layer": "In6.Cu",
+              "width_mm": 0.0784,
+              "mean_route_mm": 57.967052,
+              "min_edge_mm": 0.1356,
+              "parallel_gap_and_mean_length_mm": [[0.3456, 36.545436], [0.1356, 5.742], [0.22141, 3.447853], [0.33455, 0.148492], [0.45321, 0.068017]],
+              "unpaired_projection_mm": 12.015254,
+              "Zdiff_mean_ohm": 95.932965,
+              "void_centerline_mm_mean": 0.720877
+            }
+          ],
+          "path_incl_via_mm": 60.488052,
+          "flight_ps": 367.657162,
+          "tdr_200_700ps_ohm": [99.580101, 101.218438, 102.36374],
+          "tdr_route_ohm": [99.017615, 100.973134, 102.350375],
+          "tdr_0_1100ps_ohm": [55.867239, 101.449456, 105.051869],
+          "IL_16GHz_dB": 3.219856,
+          "peak_loss_dB_GHz_to_16": [4.923163, 15.3],
+          "bare_mask_fixed_route_medians_ohm": [101.21749, 100.975636]
+        }
+      ]
+    },
+    "crosstalk": {
+      "QSFP": {
+        "rev03": {
+          "geometry": {
+            "adjacent_parallel_count_2p5mm": 1619,
+            "strict_lt_0p24_count": 296,
+            "strict_lt_0p24_mm": 196.710997,
+            "parallel_copper_overlap_count": 148,
+            "parallel_copper_overlap_mm": 130.952115,
+            "nonparallel_intersections": 283,
+            "longest_lt_0p24": {
+              "nets": ["QSFP1_TX1_N", "QSFP1_RX3_P"],
+              "layers": ["In2.Cu", "In3.Cu"],
+              "axis_offset_mm": 0.0,
+              "parallel_mm": 6.912,
+              "trace_a": [[72.9, 31.588], [84.612, 31.588]],
+              "trace_b": [[72.9, 31.588], [79.812, 31.588]]
+            },
+            "nearest_axis": {
+              "nets": ["QSFP1_TX1_N", "QSFP1_RX3_P"],
+              "layers": ["In2.Cu", "In3.Cu"],
+              "axis_offset_mm": 0.0,
+              "parallel_mm": 0.07938,
+              "trace_a": [[64.57281, 31.588], [64.87719, 31.588]],
+              "trace_b": [[64.34781, 31.588], [64.65219, 31.588]]
+            }
+          },
+          "parallel_model": {
+            "NEXT": {
+              "pair": ["QSFP1_RX2", "QSFP1_TX4"],
+              "dB": -3.942915,
+              "GHz": 16.0,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["QSFP2_RX3", "QSFP2_TX1"],
+              "dB": -28.929615,
+              "GHz": 16.0,
+              "ends": "12"
+            }
+          },
+          "other_model_including_crossings": {
+            "NEXT": {
+              "pair": ["QSFP1_RX2", "QSFP1_TX4"],
+              "dB": -3.176421,
+              "GHz": 16.0,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["QSFP1_RX3", "QSFP1_TX1"],
+              "dB": -23.266668,
+              "GHz": 16.0,
+              "ends": "21"
+            }
+          },
+          "parallel_sum_at_worst_NEXT_mm": 157.410752
+        },
+        "rev04": {
+          "geometry": {
+            "adjacent_parallel_count_2p5mm": 400,
+            "strict_lt_0p24_count": 25,
+            "strict_lt_0p24_mm": 9.787627,
+            "parallel_copper_overlap_count": 1,
+            "parallel_copper_overlap_mm": 0.291059,
+            "nonparallel_intersections": 71,
+            "longest_lt_0p24": {
+              "nets": ["QSFP2_TX3_N", "QSFP2_RX3_P"],
+              "layers": ["In13.Cu", "In14.Cu"],
+              "axis_offset_mm": 0.231797,
+              "parallel_mm": 0.642322,
+              "trace_a": [[72.118, 34.44219], [72.57219, 33.988]],
+              "trace_b": [[70.25, 36.638], [72.9, 33.988]]
+            },
+            "nearest_axis": {
+              "nets": ["QSFP2_TX4_P", "QSFP2_RX2_P"],
+              "layers": ["In6.Cu", "In5.Cu"],
+              "axis_offset_mm": 0.053379,
+              "parallel_mm": 0.291059,
+              "trace_a": [[70.25, 37.062], [72.9, 34.412]],
+              "trace_b": [[71.91219, 35.4753], [72.118, 35.26949]]
+            }
+          },
+          "parallel_model": {
+            "NEXT": {
+              "pair": ["QSFP2_RX2", "QSFP2_TX4"],
+              "dB": -26.568809,
+              "GHz": 14.1,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["QSFP1_RX4", "QSFP2_RX4"],
+              "dB": -73.863302,
+              "GHz": 16.0,
+              "ends": "21"
+            }
+          },
+          "other_model_including_crossings": {
+            "NEXT": {
+              "pair": ["QSFP2_RX2", "QSFP2_TX4"],
+              "dB": -17.027965,
+              "GHz": 14.2,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["QSFP1_RX3", "QSFP1_TX3"],
+              "dB": -30.38731,
+              "GHz": 16.0,
+              "ends": "21"
+            }
+          },
+          "parallel_sum_at_worst_NEXT_mm": 48.584909
+        },
+        "inner_layer_map_03_to_04": {
+          "QSFP1_RX1": ["In13.Cu", "In2.Cu"],
+          "QSFP1_RX2": ["In17.Cu", "In16.Cu"],
+          "QSFP1_RX3": ["In3.Cu", "In6.Cu"],
+          "QSFP1_RX4": ["In6.Cu", "In17.Cu"],
+          "QSFP1_TX1": ["In2.Cu", "In13.Cu"],
+          "QSFP1_TX2": ["In5.Cu", "In3.Cu"],
+          "QSFP1_TX3": ["In14.Cu", "In5.Cu"],
+          "QSFP1_TX4": ["In16.Cu", "In14.Cu"],
+          "QSFP2_RX1": ["In13.Cu", "In2.Cu"],
+          "QSFP2_RX2": ["In17.Cu", "In5.Cu"],
+          "QSFP2_RX3": ["In3.Cu", "In14.Cu"],
+          "QSFP2_RX4": ["In6.Cu", "In17.Cu"],
+          "QSFP2_TX1": ["In2.Cu", "In16.Cu"],
+          "QSFP2_TX2": ["In5.Cu", "In3.Cu"],
+          "QSFP2_TX3": ["In14.Cu", "In13.Cu"],
+          "QSFP2_TX4": ["In16.Cu", "In6.Cu"]
+        },
+        "inner_width_mm_03_to_04": [0.0762, 0.0784],
+        "surface_width_mm_03_to_04": [0.137, 0.13],
+        "adjacent_dielectric_mm_03_to_04": [0.093, 0.07],
+        "GND_planes_added": [],
+        "GND_vias_relocated": 13,
+        "hs_vias_relocated": 0,
+        "explanation": "16 对均更换内层。旧版相邻收发线局部正对，新版同时改变蛇形线和靠近 BGA 的横向偏移。内层对间介质反而变薄。单独把横向偏移锁为零时，场解给出的宽边耦合系数由约 0.233 增至 0.297，实际改善来自降低对齐程度和改变并行相位。地层位置未增加。"
+      },
+      "DDR5": {
+        "rev03": {
+          "geometry": {
+            "adjacent_parallel_count_2p5mm": 354,
+            "strict_lt_0p24_count": 44,
+            "strict_lt_0p24_mm": 31.31184,
+            "parallel_copper_overlap_count": 16,
+            "parallel_copper_overlap_mm": 11.01696,
+            "nonparallel_intersections": 80,
+            "longest_lt_0p24": {
+              "nets": ["DDR5_DQ5", "DDR5_CA6"],
+              "layers": ["In14.Cu", "In13.Cu"],
+              "axis_offset_mm": 0.12362,
+              "parallel_mm": 1.22562,
+              "trace_a": [[70.91219, 19.22362], [72.13781, 19.22362]],
+              "trace_b": [[83.982, 19.1], [57.0, 19.1]]
+            },
+            "nearest_axis": {
+              "nets": ["DDR5_DQ10", "DDR5_CA0"],
+              "layers": ["In2.Cu", "In3.Cu"],
+              "axis_offset_mm": 0.00867,
+              "parallel_mm": 1.09329,
+              "trace_a": [[80.01781, 22.39133], [81.1111, 22.39133]],
+              "trace_b": [[81.582, 22.4], [53.8, 22.4]]
+            }
+          },
+          "parallel_model": {
+            "NEXT": {
+              "pair": ["DDR5_DQ8", "DDR5_DQ9"],
+              "dB": -27.646509,
+              "GHz": 1.9,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_DQ0", "DDR5_DQ1"],
+              "dB": -23.693547,
+              "GHz": 3.2,
+              "ends": "21"
+            }
+          },
+          "other_model_including_crossings": {
+            "NEXT": {
+              "pair": ["DDR5_DQ8", "DDR5_DQ9"],
+              "dB": -25.351226,
+              "GHz": 1.9,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_CA6", "DDR5_DQ5"],
+              "dB": -20.751394,
+              "GHz": 2.6,
+              "ends": "21"
+            }
+          },
+          "parallel_sum_at_worst_NEXT_mm": 35.521442,
+          "parallel_broadside": {
+            "NEXT": {
+              "pair": ["DDR5_CA2", "DDR5_DQ10"],
+              "dB": -31.830315,
+              "GHz": 3.2,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_CA6", "DDR5_DQ5"],
+              "dB": -25.841404,
+              "GHz": 2.8,
+              "ends": "12"
+            }
+          },
+          "crossing_model_broadside": {
+            "NEXT": {
+              "pair": ["DDR5_CA2", "DDR5_DQ10"],
+              "dB": -28.767217,
+              "GHz": 3.2,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_CA6", "DDR5_DQ5"],
+              "dB": -20.751394,
+              "GHz": 2.6,
+              "ends": "21"
+            }
+          }
+        },
+        "rev04": {
+          "geometry": {
+            "adjacent_parallel_count_2p5mm": 353,
+            "strict_lt_0p24_count": 32,
+            "strict_lt_0p24_mm": 18.00936,
+            "parallel_copper_overlap_count": 9,
+            "parallel_copper_overlap_mm": 5.17291,
+            "nonparallel_intersections": 64,
+            "longest_lt_0p24": {
+              "nets": ["DDR5_DQ10", "DDR5_CA0"],
+              "layers": ["In2.Cu", "In3.Cu"],
+              "axis_offset_mm": 0.00867,
+              "parallel_mm": 1.09329,
+              "trace_a": [[80.01781, 22.39133], [81.1111, 22.39133]],
+              "trace_b": [[81.582, 22.4], [53.8, 22.4]]
+            },
+            "nearest_axis": {
+              "nets": ["DDR5_DQ10", "DDR5_CA0"],
+              "layers": ["In2.Cu", "In3.Cu"],
+              "axis_offset_mm": 0.00867,
+              "parallel_mm": 1.09329,
+              "trace_a": [[80.01781, 22.39133], [81.1111, 22.39133]],
+              "trace_b": [[81.582, 22.4], [53.8, 22.4]]
+            }
+          },
+          "parallel_model": {
+            "NEXT": {
+              "pair": ["DDR5_DQ8", "DDR5_DQ9"],
+              "dB": -29.157249,
+              "GHz": 1.9,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_DQ0", "DDR5_DQ1"],
+              "dB": -24.742617,
+              "GHz": 3.2,
+              "ends": "12"
+            }
+          },
+          "other_model_including_crossings": {
+            "NEXT": {
+              "pair": ["DDR5_DQ8", "DDR5_DQ9"],
+              "dB": -26.854173,
+              "GHz": 1.9,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_DQ0", "DDR5_DQ1"],
+              "dB": -22.246644,
+              "GHz": 3.2,
+              "ends": "21"
+            }
+          },
+          "parallel_sum_at_worst_NEXT_mm": 35.521442,
+          "parallel_broadside": {
+            "NEXT": {
+              "pair": ["DDR5_CS_N", "DDR5_DQS1"],
+              "dB": -50.284295,
+              "GHz": 3.2,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_CA0", "DDR5_DQ10"],
+              "dB": -27.310644,
+              "GHz": 3.2,
+              "ends": "21"
+            }
+          },
+          "crossing_model_broadside": {
+            "NEXT": {
+              "pair": ["DDR5_CS_N", "DDR5_DQS1"],
+              "dB": -43.170068,
+              "GHz": 3.2,
+              "ends": "11"
+            },
+            "FEXT": {
+              "pair": ["DDR5_CA0", "DDR5_DQ10"],
+              "dB": -25.08216,
+              "GHz": 3.2,
+              "ends": "21"
+            }
+          }
+        },
+        "wire_count": 60,
+        "signals": 55,
+        "logical_combinations": 1485,
+        "parallel_model_pairs": 71,
+        "layers_changed": [],
+        "changed_trunk_y_mm": {
+          "DDR5_CA2": [19.1, 20.0],
+          "DDR5_CA6": [19.1, 20.0],
+          "DDR5_CA10": [19.1, 20.0]
+        },
+        "inner_width_mm_03_to_04": [0.115, 0.11],
+        "outer_width_mm_03_to_04": [0.2, 0.188],
+        "asic_side_broadside": {
+          "NEXT": {
+            "pair": ["DDR5_CA0", "DDR5_DQ10"],
+            "dB": -27.310644,
+            "GHz": 3.2,
+            "ends": "11"
+          },
+          "FEXT": {
+            "pair": ["DDR5_CS_N", "DDR5_DQS1"],
+            "dB": -50.284295,
+            "GHz": 3.2,
+            "ends": "21"
+          }
+        },
+        "row_format": ["channel", "conductors", "layers", "parallel_partner_count", "NEXT_[partner,dB,GHz]", "FEXT_[partner,dB,GHz]_max_both_directions"],
+        "rows": [
+          ["DDR5_ALERT_N", 1, ["B.Cu"], 2, ["DDR5_ODT", -29.198216, 3.2], ["DDR5_ODT", -29.230938, 3.2]],
+          ["DDR5_CA0", 1, ["In3.Cu"], 3, ["DDR5_CA1", -70.639226, 3.2], ["DDR5_DQ10", -27.310644, 3.2]],
+          ["DDR5_CA1", 1, ["In3.Cu"], 3, ["DDR5_CA0", -70.639226, 3.2], ["DDR5_DQ11", -94.77618, 3.2]],
+          ["DDR5_CA10", 1, ["In6.Cu"], 4, ["DDR5_CA11", -59.600272, 3.2], ["DDR5_DQ15", -43.952538, 3.2]],
+          ["DDR5_CA11", 1, ["In6.Cu"], 5, ["DDR5_CA10", -59.600272, 3.2], ["DDR5_DQ6", -31.715104, 3.0]],
+          ["DDR5_CA12", 1, ["In17.Cu"], 2, ["DDR5_CA13", -60.80876, 3.2], ["DDR5_DQS1", -47.122167, 3.2]],
+          ["DDR5_CA13", 1, ["In17.Cu"], 2, ["DDR5_CA12", -60.80876, 3.2], null],
+          ["DDR5_CA2", 1, ["In3.Cu"], 5, ["DDR5_CA3", -62.311635, 3.2], ["DDR5_DQ11", -35.800707, 3.2]],
+          ["DDR5_CA3", 1, ["In3.Cu"], 5, ["DDR5_CA2", -62.311635, 3.2], ["DDR5_DQ11", -27.743854, 3.2]],
+          ["DDR5_CA4", 1, ["In13.Cu"], 3, ["DDR5_CA5", -66.817003, 3.2], ["DDR5_DQ12", -29.792667, 3.2]],
+          ["DDR5_CA5", 1, ["In13.Cu"], 3, ["DDR5_CA4", -66.817003, 3.2], ["DDR5_DQ13", -97.193624, 3.2]],
+          ["DDR5_CA6", 1, ["In13.Cu"], 5, ["DDR5_CA7", -60.80876, 3.2], ["DDR5_DQ13", -38.218151, 3.2]],
+          ["DDR5_CA7", 1, ["In13.Cu"], 5, ["DDR5_CA6", -60.80876, 3.2], ["DDR5_DQ13", -30.161298, 3.2]],
+          ["DDR5_CA8", 1, ["In6.Cu"], 3, ["DDR5_CA9", -64.233595, 3.2], ["DDR5_DQ14", -35.528896, 3.2]],
+          ["DDR5_CA9", 1, ["In6.Cu"], 3, ["DDR5_CA8", -64.233595, 3.2], null],
+          ["DDR5_CK", 2, ["B.Cu"], 2, ["DDR5_ODT", -65.267442, 3.2], ["DDR5_ODT", -69.62007, 3.2]],
+          ["DDR5_CS_N", 1, ["In17.Cu"], 3, ["DDR5_DQS1", -50.284295, 3.2], ["DDR5_DQS0", -58.538526, 3.2]],
+          ["DDR5_DQ0", 1, ["F.Cu"], 3, ["DDR5_DQ1", -29.211031, 1.3], ["DDR5_DQ1", -24.742617, 3.2]],
+          ["DDR5_DQ1", 1, ["F.Cu"], 2, ["DDR5_DQ0", -29.211031, 1.3], ["DDR5_DQ0", -24.742617, 3.2]],
+          ["DDR5_DQ10", 1, ["In2.Cu"], 4, ["DDR5_DQ11", -56.071239, 1.7], ["DDR5_CA0", -27.310644, 3.2]],
+          ["DDR5_DQ11", 1, ["In2.Cu"], 5, ["DDR5_DQ10", -56.071239, 1.7], ["DDR5_CA3", -27.743854, 3.2]],
+          ["DDR5_DQ12", 1, ["In14.Cu"], 4, ["DDR5_DQ13", -56.194392, 1.6], ["DDR5_CA4", -29.792667, 3.2]],
+          ["DDR5_DQ13", 1, ["In14.Cu"], 5, ["DDR5_DQ12", -56.194392, 1.6], ["DDR5_CA7", -30.161298, 3.2]],
+          ["DDR5_DQ14", 1, ["In5.Cu"], 4, ["DDR5_DQ15", -56.382589, 1.6], ["DDR5_CA8", -35.528896, 3.2]],
+          ["DDR5_DQ15", 1, ["In5.Cu"], 5, ["DDR5_DQ14", -56.382589, 1.6], ["DDR5_CA11", -35.895685, 3.2]],
+          ["DDR5_DQ16", 1, ["F.Cu"], 3, ["DDR5_DQ17", -29.157249, 1.9], ["DDR5_DQ17", -28.171412, 3.2]],
+          ["DDR5_DQ17", 1, ["F.Cu"], 2, ["DDR5_DQ16", -29.157249, 1.9], ["DDR5_DQ16", -28.171412, 3.2]],
+          ["DDR5_DQ18", 1, ["In2.Cu"], 1, ["DDR5_DQ19", -56.071239, 1.7], null],
+          ["DDR5_DQ19", 1, ["In2.Cu"], 1, ["DDR5_DQ18", -56.071239, 1.7], null],
+          ["DDR5_DQ2", 1, ["In2.Cu"], 2, ["DDR5_DQ3", -54.76974, 3.2], ["DDR5_CA3", -32.927259, 2.6]],
+          ["DDR5_DQ20", 1, ["In14.Cu"], 1, ["DDR5_DQ21", -56.194392, 1.6], null],
+          ["DDR5_DQ21", 1, ["In14.Cu"], 1, ["DDR5_DQ20", -56.194392, 1.6], null],
+          ["DDR5_DQ22", 1, ["In5.Cu"], 1, ["DDR5_DQ23", -56.382589, 1.6], null],
+          ["DDR5_DQ23", 1, ["In5.Cu"], 1, ["DDR5_DQ22", -56.382589, 1.6], null],
+          ["DDR5_DQ24", 1, ["F.Cu"], 2, ["DDR5_DQ25", -29.211031, 1.3], ["DDR5_DQ25", -24.742617, 3.2]],
+          ["DDR5_DQ25", 1, ["F.Cu"], 3, ["DDR5_DQ24", -29.211031, 1.3], ["DDR5_DQ24", -24.742617, 3.2]],
+          ["DDR5_DQ26", 1, ["In2.Cu"], 1, ["DDR5_DQ27", -54.76974, 3.2], null],
+          ["DDR5_DQ27", 1, ["In2.Cu"], 1, ["DDR5_DQ26", -54.76974, 3.2], null],
+          ["DDR5_DQ28", 1, ["In14.Cu"], 1, ["DDR5_DQ29", -54.176726, 3.2], null],
+          ["DDR5_DQ29", 1, ["In14.Cu"], 1, ["DDR5_DQ28", -54.176726, 3.2], null],
+          ["DDR5_DQ3", 1, ["In2.Cu"], 3, ["DDR5_DQ2", -54.76974, 3.2], ["DDR5_CA2", -83.76773, 2.7]],
+          ["DDR5_DQ30", 1, ["In5.Cu"], 1, ["DDR5_DQ31", -53.383188, 3.2], null],
+          ["DDR5_DQ31", 1, ["In5.Cu"], 1, ["DDR5_DQ30", -53.383188, 3.2], null],
+          ["DDR5_DQ4", 1, ["In14.Cu"], 2, ["DDR5_DQ5", -54.176726, 3.2], ["DDR5_CA7", -32.460883, 2.7]],
+          ["DDR5_DQ5", 1, ["In14.Cu"], 3, ["DDR5_DQ4", -54.176726, 3.2], ["DDR5_CA7", -94.064334, 2.7]],
+          ["DDR5_DQ6", 1, ["In5.Cu"], 2, ["DDR5_DQ7", -53.383188, 3.2], ["DDR5_CA11", -31.715104, 3.0]],
+          ["DDR5_DQ7", 1, ["In5.Cu"], 2, ["DDR5_DQ6", -53.383188, 3.2], ["DDR5_CA11", -93.319447, 3.0]],
+          ["DDR5_DQ8", 1, ["F.Cu"], 2, ["DDR5_DQ9", -29.157249, 1.9], ["DDR5_DQ9", -28.171412, 3.2]],
+          ["DDR5_DQ9", 1, ["F.Cu"], 3, ["DDR5_DQ8", -29.157249, 1.9], ["DDR5_DQ8", -28.171412, 3.2]],
+          ["DDR5_DQS0", 2, ["In16.Cu"], 2, null, ["DDR5_RESET_N", -34.194722, 3.1]],
+          ["DDR5_DQS1", 2, ["In16.Cu"], 4, ["DDR5_CS_N", -50.284295, 3.2], ["DDR5_CA12", -47.122167, 3.2]],
+          ["DDR5_DQS2", 2, ["In16.Cu"], 0, null, null],
+          ["DDR5_DQS3", 2, ["In16.Cu"], 0, null, null],
+          ["DDR5_ODT", 1, ["B.Cu"], 2, ["DDR5_ALERT_N", -29.198216, 3.2], ["DDR5_ALERT_N", -29.230938, 3.2]],
+          ["DDR5_RESET_N", 1, ["In17.Cu"], 3, ["DDR5_CS_N", -57.065743, 3.2], ["DDR5_DQS0", -34.194722, 3.1]]
+        ]
+      },
+      "method": [
+        "从角度和直线投影区间求同层、相邻信号层每一对不同通道导线的平行长度。剔除本差分对。铜投影重叠指偏移小于两线半宽之和。长度按导体组合累加，可能大于单线长度。交点数按网络对和 1 nm 坐标去重。门槛判断留 10⁻⁸ mm 数值容差。",
+        "两版应用相同模型。平行投影搜索至 2.5 mm。按实际铜厚和 Dk 用二维有限体积法解偶奇模电容，宽边用旋转对称双导体截面。kC=(Co−Ce)/(Co+Ce)，kL 由真空电容同式求得。间距以分段三次保形插值，内层同面大于 0.90 mm、宽边大于 0.85 mm 的弱耦合忽略。侧耦合与宽边分开汇总。",
+        "平行模型用同向 jωΔt (kC+kL)/2 × sinc(ωΔt) 或反向 jωΔt (kC−kL)/2，按两端到投影中心的传播相位、差分极性及 1/√2 归一化相干累加。原始第一走线端为端口 1，NEXT 取 11，FEXT 取 12 与 21 中较高者。频率从 0.1 GHz 起每 0.1 GHz 至 QSFP 16、DDR5 3.2。DDR5 统计 32 DQ、4 对 DQS、14 CA、1 对 CK 及 4 根控制线。空值表示筛选无有效投影或小于 −100 dB，不代表实际无串扰。",
+        "敏感性模型沿两导线每 20 µm 内取中点，对另一线最近点的 K 作双向平均积分，用方向余弦缩放磁耦合项，再以 0.5 ps 延迟格相干求和。纳入弯角、斜交及短端部的邻近影响。Rev04 最坏 QSFP NEXT 在 10 µm 步长下为 −17.021 dB。该局部近似无法替代三维交叉场求解，亦非实板上下界。",
+        "两种模型均为单激励一阶筛查，不含损耗、封装、孔间场、平面缺口、多重散射与同时翻转，强耦合段误差可能很大。均匀内层同向 TEM 的一阶远端项相消。Rev04 QSFP 相邻层所计平行段全部同向，FEXT 对非理想因素尤其敏感。DDR5 的 DQ 从存储器侧起，CA 从 ASIC 侧起，另给出全部改按 ASIC 侧定义端口 1 的结果。"
+      ]
+    },
+    "QSFP2_RX1_loss": {
+      "lane": "QSFP2_RX1",
+      "route_per_leg_mm": {
+        "F.Cu": 1.62,
+        "In2.Cu": 58.012532
+      },
+      "via_xy_mm": [[37.22, 48.7], [37.22, 49.5], [81.2, 33.4], [81.2, 35.0]],
+      "via_taps": ["F.Cu", "In2.Cu"],
+      "used_mm_each": 0.1545,
+      "stub_mm_each": 1.3605,
+      "stub_quarter_wave_GHz": 30.143171,
+      "stub_required_at_15p3_mm": 2.680378,
+      "stub_required_Dk_at_15p3": 12.964073,
+      "intervia_ripple_period_GHz": 1.413825,
+      "via_equiv_ohm": 41.128884,
+      "ablation": {
+        "unmodified": {
+          "loss_dB_15p30": 6.491612,
+          "loss_dB_16": 4.093635,
+          "loss_peak_dB_GHz": [6.522728, 15.25],
+          "S11_dB_15p30": -2.941252,
+          "local_peak_GHz_12_to_16": [12.475, 13.875, 15.25],
+          "TDR_min_ohm_0_1100ps": 51.397884
+        },
+        "no_stubs": {
+          "loss_dB_15p30": 2.279863,
+          "loss_dB_16": 2.338896,
+          "loss_peak_dB_GHz": [2.338896, 16.0],
+          "S11_dB_15p30": -25.771748,
+          "local_peak_GHz_12_to_16": [],
+          "TDR_min_ohm_0_1100ps": 94.129548
+        },
+        "half_stubs": {
+          "loss_dB_15p30": 3.276391,
+          "loss_dB_16": 2.654416,
+          "loss_peak_dB_GHz": [3.294469, 15.375],
+          "S11_dB_15p30": -7.871983,
+          "local_peak_GHz_12_to_16": [12.6, 13.975, 15.375],
+          "TDR_min_ohm_0_1100ps": 67.257791
+        },
+        "32ohm_via": {
+          "loss_dB_15p30": 8.419172,
+          "loss_dB_16": 5.653957,
+          "loss_peak_dB_GHz": [8.582981, 15.2],
+          "S11_dB_15p30": -2.000551,
+          "local_peak_GHz_12_to_16": [12.425, 13.8, 15.2],
+          "TDR_min_ohm_0_1100ps": 45.066265
+        },
+        "50ohm_via": {
+          "loss_dB_15p30": 5.265862,
+          "loss_dB_16": 3.415323,
+          "loss_peak_dB_GHz": [5.265862, 15.3],
+          "S11_dB_15p30": -3.96361,
+          "local_peak_GHz_12_to_16": [12.525, 13.9, 15.3],
+          "TDR_min_ohm_0_1100ps": 56.411426
+        },
+        "0p05pF_per_tap": {
+          "loss_dB_15p30": 7.647687,
+          "loss_dB_16": 4.92346,
+          "loss_peak_dB_GHz": [7.747894, 15.2],
+          "S11_dB_15p30": -2.310293,
+          "local_peak_GHz_12_to_16": [12.45, 13.825, 15.2],
+          "TDR_min_ohm_0_1100ps": 48.306853
+        },
+        "AC_resistance_factor_1p3": {
+          "loss_dB_15p30": 6.827996,
+          "loss_dB_16": 4.920996,
+          "loss_peak_dB_GHz": [6.887196, 15.225],
+          "S11_dB_15p30": -3.243254,
+          "local_peak_GHz_12_to_16": [12.45, 13.85, 15.225],
+          "TDR_min_ohm_0_1100ps": 51.594697
+        },
+        "intervia_length_x1.02": {
+          "loss_dB_15p30": 5.107969,
+          "loss_dB_16": 6.246409,
+          "loss_peak_dB_GHz": [6.343075, 14.95],
+          "S11_dB_15p30": -4.872167,
+          "local_peak_GHz_12_to_16": [12.25, 13.6, 14.95],
+          "TDR_min_ohm_0_1100ps": 51.398009
+        },
+        "intervia_length_x0.98": {
+          "loss_dB_15p30": 6.038984,
+          "loss_dB_16": 4.803903,
+          "loss_peak_dB_GHz": [6.717797, 15.55],
+          "S11_dB_15p30": -3.361225,
+          "local_peak_GHz_12_to_16": [12.725, 14.15, 15.55],
+          "TDR_min_ohm_0_1100ps": 51.397776
+        }
+      },
+      "interpretation": "四个通孔均有长开路段。按均匀介质计算，15.30 GHz 处残桩约为八分之一波长，单个残桩的四分之一波长零点约在 30.14 GHz。残桩仍产生很强的并联电纳，两个引出点之间 58.013 mm 走线的反射叠加周期约为 1.414 GHz。清除残桩后峰消失，仅改变两孔间长度 ±2% 使峰位移到 14.95 或 15.55 GHz。结果支持两端失配与往返干涉共同作用。无法凭 PCB 确定加载后的过孔谐振频率或唯一损耗值。",
+      "peak_above_5dB_to_16GHz": ["QSFP1_RX1", "QSFP1_TX2", "QSFP1_TX3", "QSFP2_RX1", "QSFP2_RX2", "QSFP2_TX2"],
+      "peak_QSFP_through_12p875_dB_GHz": [4.746457, 12.475]
+    },
+    "return_vias": {
+      "method": "按网络名筛选全部通孔。逐一遍历 GND 通孔取孔心欧氏距离最小值，同距保留板文件先出现者。六层 GND 已保存铺铜经自交闭合处理后逐层检查孔心覆盖，未将孔的高频回流阻抗简化成通过判据。残桩按外层铜心至引出层铜心，未扣钻尖和焊盘。",
+      "all": {
+        "total": 332,
+        "over_1p2_mm": 0,
+        "min_median_p95_max_mm": [0.52974, 0.8, 1.077033, 1.17047],
+        "over_1mm": 18
+      },
+      "by_group": {
+        "PCIe": {
+          "total": 96,
+          "over_1p2_mm": 0,
+          "min_median_p95_max_mm": [0.52974, 0.565685, 1.131371, 1.17047],
+          "over_1mm": 7
+        },
+        "QSFP": {
+          "total": 64,
+          "over_1p2_mm": 0,
+          "min_median_p95_max_mm": [0.52974, 0.8, 1.081665, 1.131371],
+          "over_1mm": 4
+        },
+        "DDR5": {
+          "total": 164,
+          "over_1p2_mm": 0,
+          "min_median_p95_max_mm": [0.52974, 0.8, 0.8, 1.131371],
+          "over_1mm": 5
+        },
+        "other_ref": {
+          "total": 8,
+          "over_1p2_mm": 0,
+          "min_median_p95_max_mm": [0.52974, 0.665754, 1.077033, 1.077033],
+          "over_1mm": 2
+        }
+      },
+      "other_ref_nets": ["REF125M_N", "REF125M_P", "REF156M25_N", "REF156M25_P"],
+      "via_count_all": 2186,
+      "hs_segment_count": 6780,
+      "through_GND": 1162,
+      "distinct_nearest_GND": 196,
+      "GND_centers_in_saved_fill": {
+        "In1.Cu": 1162,
+        "In4.Cu": 1162,
+        "In7.Cu": 1162,
+        "In12.Cu": 1162,
+        "In15.Cu": 1162,
+        "In18.Cu": 1162
+      },
+      "hs_pad_drill_mm": [0.5, 0.2],
+      "reference_changed": 304,
+      "distance_margin_mm": 0.02953,
+      "rows_columns": ["net", "x_mm", "y_mm", "GND_x_mm", "GND_y_mm", "distance_mm", "tap_top", "tap_bottom", "open_stub_mm"],
+      "rows": [
+        ["PCIE_RX02_P", 69.775, 56.8, 70.875, 56.4, 1.17047, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_TX01_N", 68.525, 56.8, 67.425, 56.4, 1.17047, "In3.Cu", "B.Cu", 0.2365],
+        ["DDR5_CA0", 82.0, 25.4, 81.2, 26.2, 1.131371, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA3", 86.0, 25.4, 86.8, 26.2, 1.131371, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_RX01_N", 78.0, 37.4, 78.8, 38.2, 1.131371, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX04_N", 80.4, 37.4, 81.2, 38.2, 1.131371, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX07_N", 82.8, 37.4, 83.6, 38.2, 1.131371, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX10_N", 85.2, 37.4, 86.0, 38.2, 1.131371, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP1_RX2_N", 83.6, 32.6, 84.4, 33.4, 1.131371, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP1_RX4_N", 82.8, 32.6, 82.0, 33.4, 1.131371, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP1_TX4_P", 79.6, 32.6, 78.8, 33.4, 1.131371, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP2_TX1_P", 85.2, 35.0, 86.0, 34.2, 1.131371, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQ26", 91.6, 26.2, 92.6, 25.8, 1.077033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQS0_N", 76.4, 29.4, 75.4, 29.0, 1.077033, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS3_P", 91.6, 29.4, 92.6, 29.0, 1.077033, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_TX01_P", 76.4, 36.6, 75.4, 37.0, 1.077033, "F.Cu", "In3.Cu", 1.2785],
+        ["REF125M_N", 91.6, 35.0, 92.6, 35.4, 1.077033, "F.Cu", "In3.Cu", 1.2785],
+        ["REF156M25_P", 91.6, 31.0, 92.6, 30.6, 1.077033, "F.Cu", "In2.Cu", 1.3605],
+        ["PCIE_RX01_N", 66.525, 56.8, 67.425, 56.4, 0.984886, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_ALERT_N", 66.2, 6.4, 65.4, 6.4, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ALERT_N", 78.2, 6.4, 77.4, 6.4, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ALERT_N", 96.2, 6.4, 95.4, 6.4, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ALERT_N", 108.2, 6.4, 107.4, 6.4, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CA1", 59.8, 4.8, 60.6, 4.8, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA1", 71.8, 4.8, 72.6, 4.8, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA1", 89.8, 4.8, 90.6, 4.8, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA1", 101.8, 4.8, 102.6, 4.8, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA10", 84.4, 27.0, 84.4, 27.8, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA10", 63.0, 6.4, 62.2, 6.4, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA10", 75.0, 6.4, 74.2, 6.4, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA10", 93.0, 6.4, 92.2, 6.4, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA10", 105.0, 6.4, 104.2, 6.4, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA11", 86.0, 27.0, 86.8, 27.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA11", 63.0, 8.0, 63.8, 8.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA11", 75.0, 8.0, 75.8, 8.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA11", 93.0, 8.0, 93.8, 8.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA11", 105.0, 8.0, 105.8, 8.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA12", 82.0, 28.6, 81.2, 28.6, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA12", 64.6, 3.2, 65.4, 3.2, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA12", 76.6, 3.2, 77.4, 3.2, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA12", 94.6, 3.2, 95.4, 3.2, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA12", 106.6, 3.2, 107.4, 3.2, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA13", 64.6, 4.8, 63.8, 4.8, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA13", 76.6, 4.8, 75.8, 4.8, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA13", 94.6, 4.8, 93.8, 4.8, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA13", 106.6, 4.8, 105.8, 4.8, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CA3", 59.8, 8.0, 60.6, 8.0, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA3", 71.8, 8.0, 72.6, 8.0, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA3", 89.8, 8.0, 90.6, 8.0, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA3", 101.8, 8.0, 102.6, 8.0, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA4", 82.0, 26.2, 81.2, 26.2, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA4", 61.4, 3.2, 62.2, 3.2, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA4", 73.4, 3.2, 74.2, 3.2, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA4", 91.4, 3.2, 92.2, 3.2, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA4", 103.4, 3.2, 104.2, 3.2, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA5", 61.4, 4.8, 60.6, 4.8, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA5", 73.4, 4.8, 72.6, 4.8, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA5", 91.4, 4.8, 90.6, 4.8, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA5", 103.4, 4.8, 102.6, 4.8, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA6", 61.4, 6.4, 62.2, 6.4, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA6", 73.4, 6.4, 74.2, 6.4, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA6", 91.4, 6.4, 92.2, 6.4, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA6", 103.4, 6.4, 104.2, 6.4, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA7", 86.0, 26.2, 86.8, 26.2, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA7", 61.4, 8.0, 60.6, 8.0, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA7", 73.4, 8.0, 72.6, 8.0, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA7", 91.4, 8.0, 90.6, 8.0, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA7", 103.4, 8.0, 102.6, 8.0, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA8", 82.0, 27.0, 81.2, 27.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA8", 63.0, 3.2, 62.2, 3.2, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA8", 75.0, 3.2, 74.2, 3.2, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA8", 93.0, 3.2, 92.2, 3.2, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA8", 105.0, 3.2, 104.2, 3.2, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA9", 83.6, 27.0, 83.6, 27.8, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA9", 63.0, 4.8, 63.8, 4.8, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA9", 75.0, 4.8, 75.8, 4.8, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA9", 93.0, 4.8, 93.8, 4.8, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA9", 105.0, 4.8, 105.8, 4.8, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CK_N", 66.2, 4.8, 67.0, 4.8, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_N", 78.2, 4.8, 79.0, 4.8, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_N", 96.2, 4.8, 97.0, 4.8, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_N", 108.2, 4.8, 109.0, 4.8, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_P", 82.0, 29.4, 81.2, 29.4, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_P", 66.2, 3.2, 65.4, 3.2, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_P", 78.2, 3.2, 77.4, 3.2, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_P", 96.2, 3.2, 95.4, 3.2, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_P", 108.2, 3.2, 107.4, 3.2, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CS_N", 64.6, 6.4, 65.4, 6.4, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CS_N", 76.6, 6.4, 77.4, 6.4, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CS_N", 94.6, 6.4, 95.4, 6.4, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CS_N", 106.6, 6.4, 107.4, 6.4, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_DQ10", 80.4, 26.2, 81.2, 26.2, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ12", 80.4, 27.0, 81.2, 27.0, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ13", 78.8, 27.0, 78.8, 27.8, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ14", 80.4, 28.6, 81.2, 28.6, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ19", 87.6, 26.2, 86.8, 26.2, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ20", 89.2, 27.0, 89.2, 27.8, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ21", 87.6, 27.0, 86.8, 27.0, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ23", 87.6, 28.6, 86.8, 28.6, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ28", 91.6, 27.0, 91.6, 27.8, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ29", 90.0, 27.0, 90.0, 27.8, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ30", 91.6, 28.6, 91.6, 27.8, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ4", 78.0, 27.0, 78.0, 27.8, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ5", 76.4, 27.0, 76.4, 27.8, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ7", 76.4, 28.6, 76.4, 27.8, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQS0_N", 62.2, 10.4, 62.2, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS0_P", 63.8, 10.4, 63.8, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS1_N", 74.2, 10.4, 74.2, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS1_P", 75.8, 10.4, 75.8, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS1_P", 80.4, 29.4, 81.2, 29.4, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS2_N", 92.2, 10.4, 92.2, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS2_N", 87.6, 29.4, 86.8, 29.4, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS2_P", 93.8, 10.4, 93.8, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS3_N", 104.2, 10.4, 104.2, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS3_P", 105.8, 10.4, 105.8, 9.6, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_ODT", 86.0, 29.4, 86.8, 29.4, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ODT", 66.2, 8.0, 67.0, 8.0, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ODT", 78.2, 8.0, 79.0, 8.0, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ODT", 96.2, 8.0, 97.0, 8.0, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_ODT", 108.2, 8.0, 109.0, 8.0, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_RESET_N", 86.0, 28.6, 86.8, 28.6, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_RESET_N", 64.6, 8.0, 63.8, 8.0, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_RESET_N", 76.6, 8.0, 75.8, 8.0, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_RESET_N", 94.6, 8.0, 93.8, 8.0, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_RESET_N", 106.6, 8.0, 105.8, 8.0, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["PCIE_RX01_P", 76.4, 37.4, 76.4, 38.2, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX04_P", 78.8, 37.4, 78.8, 38.2, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX07_P", 81.2, 37.4, 81.2, 38.2, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX10_P", 83.6, 37.4, 83.6, 38.2, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX13_N", 87.6, 37.4, 88.4, 37.4, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX13_P", 86.0, 37.4, 86.0, 38.2, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX14_N", 87.6, 35.8, 88.4, 35.8, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_TX00_P", 76.4, 39.0, 76.4, 38.2, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX13_N", 87.6, 36.6, 88.4, 36.6, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX14_N", 90.0, 39.8, 90.8, 39.8, 0.8, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX15_N", 90.0, 39.0, 90.8, 39.0, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP1_RX1_N", 37.22, 26.7, 37.22, 27.5, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP1_RX1_P", 37.22, 25.9, 37.22, 25.1, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP1_RX1_P", 81.2, 31.0, 82.0, 31.0, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP1_RX2_N", 43.22, 26.7, 43.22, 27.5, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP1_RX2_P", 43.22, 25.9, 43.22, 25.1, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP1_RX2_P", 83.6, 31.0, 84.4, 31.0, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP1_RX3_N", 37.22, 24.3, 37.22, 25.1, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP1_RX3_P", 37.22, 23.5, 37.22, 22.7, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP1_RX4_P", 82.8, 31.0, 82.0, 31.0, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP1_TX1_N", 43.22, 13.9, 43.22, 13.1, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP1_TX1_N", 85.2, 31.0, 84.4, 31.0, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP1_TX1_P", 43.22, 14.7, 43.22, 15.5, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP1_TX1_P", 85.2, 32.6, 86.0, 32.6, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP1_TX2_N", 37.22, 13.9, 37.22, 13.1, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP1_TX2_N", 78.0, 31.0, 78.8, 31.0, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP1_TX2_P", 37.22, 14.7, 37.22, 15.5, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP1_TX3_N", 43.22, 16.3, 43.22, 15.5, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP1_TX4_N", 37.22, 16.3, 37.22, 15.5, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP1_TX4_P", 37.22, 17.1, 37.22, 17.9, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP2_RX1_N", 37.22, 49.5, 37.22, 50.3, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP2_RX1_P", 37.22, 48.7, 37.22, 47.9, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP2_RX2_N", 43.22, 49.5, 43.22, 50.3, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_RX2_P", 43.22, 48.7, 43.22, 47.9, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_RX2_P", 83.6, 33.4, 84.4, 33.4, 0.8, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_RX3_N", 37.22, 47.1, 37.22, 47.9, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP2_RX3_P", 37.22, 46.3, 37.22, 45.5, 0.8, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP2_RX4_P", 82.8, 33.4, 82.0, 33.4, 0.8, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP2_TX1_N", 43.22, 36.7, 43.22, 35.9, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP2_TX1_N", 85.2, 33.4, 84.4, 33.4, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP2_TX1_P", 43.22, 37.5, 43.22, 38.3, 0.8, "F.Cu", "In16.Cu", 0.2365],
+        ["QSFP2_TX2_N", 37.22, 36.7, 37.22, 35.9, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP2_TX2_P", 37.22, 37.5, 37.22, 38.3, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP2_TX3_N", 43.22, 39.1, 43.22, 38.3, 0.8, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP2_TX4_N", 37.22, 39.1, 37.22, 38.3, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP2_TX4_N", 79.6, 33.4, 78.8, 33.4, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP2_TX4_P", 37.22, 39.9, 37.22, 40.7, 0.8, "F.Cu", "In6.Cu", 1.0645],
+        ["REF125M_P", 103.8, 33.8, 103.8, 33.0, 0.8, "F.Cu", "In3.Cu", 1.2785],
+        ["REF156M25_N", 103.8, 32.2, 103.8, 33.0, 0.8, "F.Cu", "In2.Cu", 1.3605],
+        ["PCIE_RX05_P", 83.775, 56.8, 83.075, 56.8, 0.7, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX07_P", 91.775, 56.8, 91.075, 56.8, 0.7, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX10_P", 104.775, 56.8, 104.075, 56.8, 0.7, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX11_P", 108.775, 56.8, 108.075, 56.8, 0.7, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX13_P", 116.775, 56.8, 116.075, 56.8, 0.7, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_TX04_P", 81.775, 56.8, 81.075, 56.8, 0.7, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX07_P", 93.775, 56.8, 93.075, 56.8, 0.7, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX10_P", 106.775, 56.8, 106.075, 56.8, 0.7, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX13_P", 118.775, 56.8, 118.075, 56.8, 0.7, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_RX14_P", 120.775, 56.8, 120.1, 56.8, 0.675, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_CA13", 83.6, 28.6, 84.0, 29.05, 0.60208, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_CS_N", 84.4, 28.6, 84.0, 29.05, 0.60208, "F.Cu", "In17.Cu", 0.1545],
+        ["DDR5_DQ15", 78.8, 28.6, 78.4, 29.05, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ22", 89.2, 28.6, 89.6, 29.05, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ31", 90.0, 28.6, 89.6, 29.05, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ6", 78.0, 28.6, 78.4, 29.05, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX00_N", 78.0, 39.0, 78.4, 39.45, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX03_N", 80.4, 39.0, 80.8, 39.45, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX03_P", 78.8, 39.0, 78.4, 39.45, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX06_N", 82.8, 39.0, 83.2, 39.45, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX06_P", 81.2, 39.0, 80.8, 39.45, 0.60208, "F.Cu", "In5.Cu", 1.1465],
+        ["PCIE_TX09_N", 85.2, 39.0, 85.6, 39.45, 0.60208, "F.Cu", "In6.Cu", 1.0645],
+        ["PCIE_TX09_P", 83.6, 39.0, 83.2, 39.45, 0.60208, "F.Cu", "In6.Cu", 1.0645],
+        ["PCIE_TX12_N", 87.6, 39.0, 88.0, 39.45, 0.60208, "F.Cu", "In6.Cu", 1.0645],
+        ["PCIE_TX12_P", 86.0, 39.0, 85.6, 39.45, 0.60208, "F.Cu", "In6.Cu", 1.0645],
+        ["PCIE_TX15_P", 88.4, 39.0, 88.0, 39.45, 0.60208, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP1_RX1_N", 81.2, 32.6, 80.75, 33.0, 0.60208, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP1_TX2_P", 78.0, 32.6, 77.55, 33.0, 0.60208, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP2_RX1_P", 81.2, 33.4, 80.75, 33.0, 0.60208, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP2_TX2_N", 78.0, 33.4, 77.55, 33.0, 0.60208, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA2", 84.4, 25.4, 83.975, 25.825, 0.601041, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX13_N", 119.525, 56.8, 120.1, 56.8, 0.575, "In3.Cu", "B.Cu", 0.2365],
+        ["DDR5_CA1", 83.6, 25.4, 83.975, 25.825, 0.566789, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA6", 84.4, 26.2, 83.975, 25.825, 0.566789, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP1_TX4_N", 79.6, 31.0, 80.025, 30.625, 0.566789, "F.Cu", "In14.Cu", 0.3685],
+        ["PCIE_RX02_N", 78.0, 35.8, 78.4, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX05_N", 80.4, 35.8, 80.8, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX05_P", 78.8, 35.8, 78.4, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX08_N", 82.8, 35.8, 83.2, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX08_P", 81.2, 35.8, 80.8, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX11_N", 85.2, 35.8, 85.6, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX11_P", 83.6, 35.8, 83.2, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX14_P", 86.0, 35.8, 85.6, 36.2, 0.565685, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_TX01_N", 78.0, 36.6, 78.4, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX04_N", 80.4, 36.6, 80.8, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX04_P", 78.8, 36.6, 78.4, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX07_N", 82.8, 36.6, 83.2, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX07_P", 81.2, 36.6, 80.8, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX10_N", 85.2, 36.6, 85.6, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX10_P", 83.6, 36.6, 83.2, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_TX13_P", 86.0, 36.6, 85.6, 36.2, 0.565685, "F.Cu", "In3.Cu", 1.2785],
+        ["PCIE_RX04_N", 80.525, 56.8, 81.075, 56.8, 0.55, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX07_N", 92.525, 56.8, 93.075, 56.8, 0.55, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX10_N", 105.525, 56.8, 106.075, 56.8, 0.55, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX13_N", 117.525, 56.8, 118.075, 56.8, 0.55, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_TX04_N", 82.525, 56.8, 83.075, 56.8, 0.55, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX06_N", 90.525, 56.8, 91.075, 56.8, 0.55, "In5.Cu", "B.Cu", 0.3685],
+        ["PCIE_TX09_N", 103.525, 56.8, 104.075, 56.8, 0.55, "In6.Cu", "B.Cu", 0.4505],
+        ["PCIE_TX10_N", 107.525, 56.8, 108.075, 56.8, 0.55, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX12_N", 115.525, 56.8, 116.075, 56.8, 0.55, "In6.Cu", "B.Cu", 0.4505],
+        ["DDR5_ALERT_N", 84.4, 29.4, 84.0, 29.05, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_CK_N", 83.6, 29.4, 84.0, 29.05, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["DDR5_DQ11", 78.8, 26.2, 78.4, 25.85, 0.531507, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ12", 75.8, 12.0, 76.15, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ13", 74.2, 12.0, 73.85, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ14", 75.8, 11.2, 76.15, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ15", 74.2, 11.2, 73.85, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ18", 89.2, 26.2, 89.6, 25.85, 0.531507, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ2", 78.0, 26.2, 78.4, 25.85, 0.531507, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ20", 93.8, 12.0, 94.15, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ21", 92.2, 12.0, 91.85, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ22", 93.8, 11.2, 94.15, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ23", 92.2, 11.2, 91.85, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ27", 90.0, 26.2, 89.6, 25.85, 0.531507, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ28", 105.8, 12.0, 106.15, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ29", 104.2, 12.0, 103.85, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ30", 105.8, 11.2, 106.15, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ31", 104.2, 11.2, 103.85, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ4", 63.8, 12.0, 64.15, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ5", 62.2, 12.0, 61.85, 11.6, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["DDR5_DQ6", 63.8, 11.2, 64.15, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQ7", 62.2, 11.2, 61.85, 11.6, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["DDR5_DQS0_P", 78.0, 29.4, 78.4, 29.05, 0.531507, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS1_N", 78.8, 29.4, 78.4, 29.05, 0.531507, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS2_P", 89.2, 29.4, 89.6, 29.05, 0.531507, "F.Cu", "In16.Cu", 0.2365],
+        ["DDR5_DQS3_N", 90.0, 29.4, 89.6, 29.05, 0.531507, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_REFCLK_100M_N", 78.0, 39.8, 78.4, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_RX02_N", 70.525, 56.8, 70.875, 56.4, 0.531507, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_TX01_P", 67.775, 56.8, 67.425, 56.4, 0.531507, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX02_N", 80.4, 39.8, 80.8, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX02_P", 78.8, 39.8, 78.4, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX05_N", 82.8, 39.8, 83.2, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX05_P", 81.2, 39.8, 80.8, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX08_N", 85.2, 39.8, 85.6, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX08_P", 83.6, 39.8, 83.2, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX11_N", 87.6, 39.8, 88.0, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX11_P", 86.0, 39.8, 85.6, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_TX14_P", 88.4, 39.8, 88.0, 39.45, 0.531507, "F.Cu", "B.Cu", 0.0],
+        ["QSFP1_RX3_N", 80.4, 32.6, 80.75, 33.0, 0.531507, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP1_RX4_N", 74.4, 32.6, 74.75, 33.0, 0.531507, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP1_TX3_P", 77.2, 32.6, 77.55, 33.0, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_RX1_N", 81.2, 35.0, 80.8, 35.35, 0.531507, "F.Cu", "In2.Cu", 1.3605],
+        ["QSFP2_RX2_N", 83.6, 35.0, 83.2, 35.35, 0.531507, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_RX3_N", 80.4, 35.0, 80.8, 35.35, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP2_RX3_P", 80.4, 33.4, 80.75, 33.0, 0.531507, "F.Cu", "In14.Cu", 0.3685],
+        ["QSFP2_RX4_N", 82.8, 35.0, 83.2, 35.35, 0.531507, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP2_RX4_P", 74.4, 33.4, 74.75, 33.0, 0.531507, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP2_TX2_P", 78.0, 35.0, 77.6, 35.35, 0.531507, "F.Cu", "In3.Cu", 1.2785],
+        ["QSFP2_TX3_N", 77.2, 33.4, 77.55, 33.0, 0.531507, "F.Cu", "In13.Cu", 0.4505],
+        ["QSFP2_TX3_P", 77.2, 35.0, 77.6, 35.35, 0.531507, "F.Cu", "In13.Cu", 0.4505],
+        ["REF125M_P", 91.6, 33.4, 91.25, 33.0, 0.531507, "F.Cu", "In3.Cu", 1.2785],
+        ["REF156M25_N", 91.6, 32.6, 91.25, 33.0, 0.531507, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_CA5", 83.6, 26.2, 83.975, 25.825, 0.53033, "F.Cu", "In13.Cu", 0.4505],
+        ["DDR5_DQ10", 75.8, 12.8, 76.175, 12.425, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ11", 74.2, 12.8, 73.825, 12.425, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ18", 93.8, 12.8, 94.175, 13.175, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ19", 92.2, 12.8, 91.825, 13.175, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ2", 63.8, 12.8, 64.175, 13.175, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ26", 105.8, 12.8, 106.175, 13.175, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ27", 104.2, 12.8, 103.825, 12.425, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["DDR5_DQ3", 62.2, 12.8, 61.825, 13.175, 0.53033, "F.Cu", "In2.Cu", 1.3605],
+        ["PCIE_RX02_P", 76.4, 35.8, 76.775, 35.425, 0.53033, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_TX00_P", 62.775, 56.8, 62.4, 57.175, 0.53033, "In5.Cu", "B.Cu", 0.3685],
+        ["PCIE_TX03_P", 75.775, 56.8, 75.4, 56.425, 0.53033, "In5.Cu", "B.Cu", 0.3685],
+        ["QSFP1_RX3_P", 80.4, 31.0, 80.025, 30.625, 0.53033, "F.Cu", "In6.Cu", 1.0645],
+        ["QSFP1_TX3_N", 77.2, 31.0, 76.825, 30.625, 0.53033, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_TX4_P", 79.6, 35.0, 79.225, 35.375, 0.53033, "F.Cu", "In6.Cu", 1.0645],
+        ["DDR5_CA0", 59.8, 3.2, 59.625, 2.7, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA0", 71.8, 3.2, 71.625, 2.7, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA0", 89.8, 3.2, 89.625, 2.7, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA0", 101.8, 3.2, 101.625, 2.7, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA2", 59.8, 6.4, 59.3, 6.225, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA2", 71.8, 6.4, 71.3, 6.225, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA2", 89.8, 6.4, 89.3, 6.225, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_CA2", 101.8, 6.4, 101.3, 6.225, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["DDR5_DQ3", 76.4, 26.2, 75.9, 26.025, 0.52974, "F.Cu", "In2.Cu", 1.3605],
+        ["PCIE_REFCLK_100M_P", 76.4, 39.8, 75.9, 39.625, 0.52974, "F.Cu", "B.Cu", 0.0],
+        ["PCIE_RX01_P", 65.775, 56.8, 65.275, 56.625, 0.52974, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX04_P", 79.775, 56.8, 79.275, 56.625, 0.52974, "F.Cu", "In16.Cu", 0.2365],
+        ["PCIE_RX05_N", 84.525, 56.8, 84.7, 56.3, 0.52974, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX08_N", 97.525, 56.8, 97.7, 56.3, 0.52974, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX08_P", 96.775, 56.8, 96.6, 56.3, 0.52974, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX11_N", 109.525, 56.8, 109.7, 56.3, 0.52974, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_RX14_N", 121.525, 56.8, 121.7, 56.3, 0.52974, "F.Cu", "In13.Cu", 0.4505],
+        ["PCIE_TX00_N", 63.525, 56.8, 64.025, 56.625, 0.52974, "In5.Cu", "B.Cu", 0.3685],
+        ["PCIE_TX03_N", 76.525, 56.8, 77.025, 56.625, 0.52974, "In5.Cu", "B.Cu", 0.3685],
+        ["PCIE_TX06_P", 89.775, 56.8, 89.275, 56.625, 0.52974, "In5.Cu", "B.Cu", 0.3685],
+        ["PCIE_TX07_N", 94.525, 56.8, 94.7, 56.3, 0.52974, "In3.Cu", "B.Cu", 0.2365],
+        ["PCIE_TX09_P", 102.775, 56.8, 102.275, 56.625, 0.52974, "In6.Cu", "B.Cu", 0.4505],
+        ["PCIE_TX12_P", 114.775, 56.8, 114.275, 56.625, 0.52974, "In6.Cu", "B.Cu", 0.4505],
+        ["PCIE_TX15_N", 127.525, 56.8, 127.7, 56.3, 0.52974, "In6.Cu", "B.Cu", 0.4505],
+        ["PCIE_TX15_P", 126.775, 56.8, 126.6, 56.3, 0.52974, "In6.Cu", "B.Cu", 0.4505],
+        ["QSFP1_RX4_P", 74.4, 31.0, 74.575, 30.5, 0.52974, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP1_TX3_P", 43.22, 17.1, 43.72, 17.275, 0.52974, "F.Cu", "In5.Cu", 1.1465],
+        ["QSFP2_RX4_N", 74.4, 35.0, 74.9, 35.175, 0.52974, "F.Cu", "In17.Cu", 0.1545],
+        ["QSFP2_TX3_P", 43.22, 39.9, 43.72, 40.075, 0.52974, "F.Cu", "In13.Cu", 0.4505],
+        ["REF125M_N", 103.8, 34.6, 103.3, 34.775, 0.52974, "F.Cu", "In3.Cu", 1.2785],
+        ["REF156M25_P", 103.8, 31.4, 103.3, 31.225, 0.52974, "F.Cu", "In2.Cu", 1.3605]
+      ]
+    }
+  },
+  "discrepancies_vs_author": {
+    "geometry": "板文件哈希、总厚、线宽分布、49 对名称和含孔长度、332 个高速孔、1162 个 GND 孔、304 个最近参考面变化及 1.2 mm 超限数与对照一致。",
+    "impedance": {
+      "delta": "独立减作者。静态对照使用 sections 与 n_sections 按长度加权。TDR 对照使用对应时间窗的中位数，任一绝对差严格大于 3 Ω 即标记。",
+      "static_gt3": [],
+      "max_abs_static_delta_ohm": 1.986071,
+      "max_abs_path_delta_mm": 0.0,
+      "baseline": {
+        "fixed_gt3": ["PCIE_REFCLK_100M", "PCIE_RX00", "PCIE_RX09", "PCIE_RX12", "PCIE_RX15", "PCIE_TX08", "PCIE_TX11", "PCIE_TX14", "QSFP1_RX4", "QSFP2_RX4"],
+        "route_gt3": [
+          "PCIE_REFCLK_100M",
+          "PCIE_RX00",
+          "PCIE_RX03",
+          "PCIE_RX06",
+          "PCIE_RX09",
+          "PCIE_RX12",
+          "PCIE_RX15",
+          "PCIE_TX02",
+          "PCIE_TX05",
+          "PCIE_TX08",
+          "PCIE_TX11",
+          "PCIE_TX14",
+          "QSFP1_RX4",
+          "QSFP2_RX4"
+        ],
+        "either_gt3": [
+          "PCIE_REFCLK_100M",
+          "PCIE_RX00",
+          "PCIE_RX03",
+          "PCIE_RX06",
+          "PCIE_RX09",
+          "PCIE_RX12",
+          "PCIE_RX15",
+          "PCIE_TX02",
+          "PCIE_TX05",
+          "PCIE_TX08",
+          "PCIE_TX11",
+          "PCIE_TX14",
+          "QSFP1_RX4",
+          "QSFP2_RX4"
+        ],
+        "outside_author_median_gates": ["PCIE_REFCLK_100M", "PCIE_RX00", "PCIE_RX03", "PCIE_RX06", "PCIE_RX09", "PCIE_RX12", "PCIE_RX15", "PCIE_TX02", "PCIE_TX05", "PCIE_TX08", "PCIE_TX11", "PCIE_TX14"]
+      },
+      "sensitivity": {
+        "mask_Dk_3": {
+          "fixed_gt3": ["PCIE_REFCLK_100M", "PCIE_RX00", "PCIE_RX09", "PCIE_RX12", "PCIE_RX15", "PCIE_TX08", "PCIE_TX11", "PCIE_TX14", "QSFP1_RX4", "QSFP2_RX4"],
+          "route_gt3": ["PCIE_RX03", "PCIE_RX06", "PCIE_RX15", "PCIE_TX02", "PCIE_TX05", "PCIE_TX14", "QSFP1_RX4", "QSFP2_RX4"],
+          "either_gt3": [
+            "PCIE_REFCLK_100M",
+            "PCIE_RX00",
+            "PCIE_RX03",
+            "PCIE_RX06",
+            "PCIE_RX09",
+            "PCIE_RX12",
+            "PCIE_RX15",
+            "PCIE_TX02",
+            "PCIE_TX05",
+            "PCIE_TX08",
+            "PCIE_TX11",
+            "PCIE_TX14",
+            "QSFP1_RX4",
+            "QSFP2_RX4"
+          ],
+          "outside_author_median_gates": ["PCIE_REFCLK_100M", "PCIE_RX00", "PCIE_RX03", "PCIE_RX06", "PCIE_RX09", "PCIE_RX12", "PCIE_RX15", "PCIE_TX02", "PCIE_TX05", "PCIE_TX08", "PCIE_TX11", "PCIE_TX14"]
+        },
+        "no_mask_Dk_1": {
+          "fixed_gt3": [],
+          "route_gt3": [],
+          "either_gt3": [],
+          "outside_author_median_gates": ["PCIE_TX05"]
+        },
+        "skin_impedance_x1p3": {
+          "fixed_gt3": [
+            "PCIE_REFCLK_100M",
+            "PCIE_RX00",
+            "PCIE_RX09",
+            "PCIE_TX08",
+            "QSFP1_RX1",
+            "QSFP1_RX2",
+            "QSFP1_RX3",
+            "QSFP1_RX4",
+            "QSFP1_TX1",
+            "QSFP1_TX2",
+            "QSFP1_TX3",
+            "QSFP1_TX4",
+            "QSFP2_RX1",
+            "QSFP2_RX2",
+            "QSFP2_RX3",
+            "QSFP2_RX4",
+            "QSFP2_TX1",
+            "QSFP2_TX2",
+            "QSFP2_TX3",
+            "QSFP2_TX4"
+          ],
+          "route_gt3": ["PCIE_TX02", "PCIE_TX05", "QSFP1_RX4", "QSFP2_RX4"],
+          "either_gt3": [
+            "PCIE_REFCLK_100M",
+            "PCIE_RX00",
+            "PCIE_RX09",
+            "PCIE_TX02",
+            "PCIE_TX05",
+            "PCIE_TX08",
+            "QSFP1_RX1",
+            "QSFP1_RX2",
+            "QSFP1_RX3",
+            "QSFP1_RX4",
+            "QSFP1_TX1",
+            "QSFP1_TX2",
+            "QSFP1_TX3",
+            "QSFP1_TX4",
+            "QSFP2_RX1",
+            "QSFP2_RX2",
+            "QSFP2_RX3",
+            "QSFP2_RX4",
+            "QSFP2_TX1",
+            "QSFP2_TX2",
+            "QSFP2_TX3",
+            "QSFP2_TX4"
+          ],
+          "outside_author_median_gates": ["PCIE_REFCLK_100M", "PCIE_RX00", "PCIE_RX03", "PCIE_RX06", "PCIE_RX09", "PCIE_RX12", "PCIE_RX15", "PCIE_TX02", "PCIE_TX05", "PCIE_TX08", "PCIE_TX11", "PCIE_TX14"]
+        }
+      },
+      "columns": ["lane", "author_section_mean_ohm", "delta_section_ohm", "author_fixed_median_ohm", "delta_fixed_ohm", "author_route_median_ohm", "delta_route_ohm", "flag_gt3"],
+      "rows": [
+        ["PCIE_REFCLK_100M", 79.716378, -1.408934, 85.171198, -3.90153, 83.769325, -3.257295, true],
+        ["PCIE_RX00", 79.716378, -1.250675, 85.673728, -4.256759, 83.593815, -3.141886, true],
+        ["PCIE_RX01", 81.438497, 0.448272, 84.838795, 1.270938, 84.086278, 0.970033, false],
+        ["PCIE_RX02", 81.439755, 0.383796, 86.623559, -0.522566, 83.900022, 0.905959, false],
+        ["PCIE_RX03", 79.716378, -1.346669, 86.946661, -0.908764, 82.842889, -3.522145, true],
+        ["PCIE_RX04", 81.442804, 0.24405, 86.562952, 0.003681, 83.646023, 0.77191, false],
+        ["PCIE_RX05", 81.440988, 0.324367, 86.776232, 0.044112, 83.759185, 0.858327, false],
+        ["PCIE_RX06", 79.716378, -1.37115, 86.986665, -0.929459, 82.879008, -3.47563, true],
+        ["PCIE_RX07", 81.439008, 0.421347, 84.815416, 1.266693, 84.008498, 0.978346, false],
+        ["PCIE_RX08", 81.437175, 0.507432, 84.866767, 1.225523, 84.318102, 1.052764, false],
+        ["PCIE_RX09", 79.716378, -1.268045, 85.305692, -4.125435, 83.622288, -3.039182, true],
+        ["PCIE_RX10", 81.436252, 0.55313, 84.941549, 1.220863, 84.538087, 1.108839, false],
+        ["PCIE_RX11", 81.435378, 0.594615, 85.072524, 1.26282, 84.79027, 1.151744, false],
+        ["PCIE_RX12", 79.716378, -1.199448, 85.063363, -3.820398, 84.198207, -3.244341, true],
+        ["PCIE_RX13", 81.434927, 0.615086, 85.095196, 1.216521, 84.957693, 1.162602, false],
+        ["PCIE_RX14", 81.43452, 0.630351, 85.128729, 1.208227, 85.119226, 1.205417, false],
+        ["PCIE_RX15", 79.716378, -1.360731, 85.020758, -3.90037, 84.529891, -3.660677, true],
+        ["PCIE_TX00", 81.436962, 0.521506, 84.735156, 1.394353, 84.08089, 1.109649, false],
+        ["PCIE_TX01", 81.437996, 0.468236, 84.656358, 1.36858, 83.891562, 1.010402, false],
+        ["PCIE_TX02", 79.945983, -1.715995, 87.057793, -0.984983, 82.994496, -3.647777, true],
+        ["PCIE_TX03", 81.441419, 0.309811, 86.437911, 0.043906, 83.513838, 0.780779, false],
+        ["PCIE_TX04", 81.4407, 0.338575, 86.548219, 0.112701, 83.564302, 0.872429, false],
+        ["PCIE_TX05", 79.987185, -1.797427, 86.791474, -0.855759, 82.767222, -3.63745, true],
+        ["PCIE_TX06", 81.438832, 0.43371, 86.38233, 0.526531, 83.766505, 1.009306, false],
+        ["PCIE_TX07", 81.437099, 0.510639, 84.71968, 1.322277, 84.052654, 1.091563, false],
+        ["PCIE_TX08", 79.883996, -1.52369, 87.64993, -3.949312, 83.51687, -3.196353, true],
+        ["PCIE_TX09", 81.435876, 0.573735, 84.813352, 1.344984, 84.340929, 1.12859, false],
+        ["PCIE_TX10", 81.435031, 0.610056, 84.939257, 1.313386, 84.5842, 1.190205, false],
+        ["PCIE_TX11", 79.839924, -1.383737, 85.051925, -3.864135, 84.109176, -3.219221, true],
+        ["PCIE_TX12", 81.434537, 0.635734, 85.050991, 1.301715, 84.77439, 1.191469, false],
+        ["PCIE_TX13", 81.434082, 0.65219, 85.081056, 1.253491, 84.965535, 1.222647, false],
+        ["PCIE_TX14", 79.819781, -1.467018, 85.002593, -3.819542, 84.492753, -3.593392, true],
+        ["PCIE_TX15", 81.433886, 0.659313, 85.100692, 1.258258, 85.068099, 1.239479, false],
+        ["QSFP1_RX1", 95.041642, 1.270527, 99.653242, 1.882676, 99.449205, 1.50158, false],
+        ["QSFP1_RX2", 94.973247, 1.346582, 99.494005, 1.991499, 99.494005, 1.521194, false],
+        ["QSFP1_RX3", 94.839516, 1.000864, 99.620168, 1.540146, 99.459109, 1.509476, false],
+        ["QSFP1_RX4", 94.830387, -1.906062, 100.982214, -4.898598, 101.180486, -5.302172, true],
+        ["QSFP1_TX1", 94.927652, 1.386443, 99.435617, 2.064678, 99.478201, 1.513533, false],
+        ["QSFP1_TX2", 95.054061, 0.995, 99.850331, 1.579755, 99.451507, 1.495151, false],
+        ["QSFP1_TX3", 95.155631, 1.143768, 99.906874, 1.609715, 99.457795, 1.494951, false],
+        ["QSFP1_TX4", 94.940478, 0.996476, 99.730399, 1.562306, 99.487431, 1.51609, false],
+        ["QSFP2_RX1", 95.041641, 1.270527, 99.653242, 1.884868, 99.449205, 1.499902, false],
+        ["QSFP2_RX2", 94.973248, 1.340386, 99.483644, 2.036803, 99.458117, 1.506008, false],
+        ["QSFP2_RX3", 94.839516, 1.000864, 99.61889, 1.556415, 99.487616, 1.523046, false],
+        ["QSFP2_RX4", 94.830387, -1.986071, 100.982213, -4.917606, 101.18073, -5.326873, true],
+        ["QSFP2_TX1", 94.927651, 1.395736, 99.436084, 2.059817, 99.469267, 1.540651, false],
+        ["QSFP2_TX2", 95.054061, 1.0012, 99.85033, 1.581381, 99.451507, 1.49752, false],
+        ["QSFP2_TX3", 95.155631, 1.149964, 99.903498, 1.595335, 99.484829, 1.510746, false],
+        ["QSFP2_TX4", 94.889998, 1.003308, 99.676043, 1.542395, 99.459018, 1.514116, false]
+      ],
+      "matched_cross_sections_mm": {
+        "w0.176_pitch0.424": {
+          "independent_ohm": 77.361909,
+          "author_ohm": 79.716378,
+          "delta_ohm": -2.354469,
+          "lanes_gt3": []
+        },
+        "w0.176_pitch0.75": {
+          "independent_ohm": 79.894212,
+          "author_ohm": 81.482705,
+          "delta_ohm": -1.588493,
+          "lanes_gt3": []
+        },
+        "w0.106_pitch0.424": {
+          "independent_ohm": 82.240913,
+          "author_ohm": 81.429692,
+          "delta_ohm": 0.811221,
+          "lanes_gt3": []
+        },
+        "w0.13_pitch0.8": {
+          "independent_ohm": 94.474207,
+          "author_ohm": 96.707105,
+          "delta_ohm": -2.232899,
+          "lanes_gt3": []
+        },
+        "w0.0784_pitch0.424": {
+          "independent_ohm": 96.322383,
+          "author_ohm": 95.211669,
+          "delta_ohm": 1.110713,
+          "lanes_gt3": []
+        },
+        "w0.0784_pitch0.744": {
+          "independent_ohm": 96.455012,
+          "author_ohm": 93.512291,
+          "delta_ohm": 2.94272,
+          "lanes_gt3": []
+        },
+        "w0.0784_pitch0.214": {
+          "independent_ohm": 92.611229,
+          "author_ohm": 91.451641,
+          "delta_ohm": 1.159588,
+          "lanes_gt3": []
+        },
+        "w0.13_pitch0.424": {
+          "independent_ohm": 91.995206,
+          "author_ohm": 95.283852,
+          "delta_ohm": -3.288646,
+          "lanes_gt3": ["QSFP1_RX4", "QSFP2_RX4"]
+        }
+      }
+    },
+    "xtalk_deltas": {
+      "rev03_QSFP_next": {
+        "author_dB": -3.695817,
+        "independent_dB": -3.942915,
+        "delta_dB": -0.247098,
+        "same_pair": true
+      },
+      "rev03_QSFP_fext": {
+        "author_dB": -22.611678,
+        "independent_dB": -28.929615,
+        "delta_dB": -6.317937,
+        "same_pair": false
+      },
+      "rev03_DDR5_next": {
+        "author_dB": -26.996328,
+        "independent_dB": -27.646509,
+        "delta_dB": -0.650181,
+        "same_pair": false
+      },
+      "rev03_DDR5_fext": {
+        "author_dB": -21.922245,
+        "independent_dB": -23.693547,
+        "delta_dB": -1.771302,
+        "same_pair": true
+      },
+      "rev03_DDR5_broadside_next": {
+        "author_dB": -31.531175,
+        "independent_dB": -31.830315,
+        "delta_dB": -0.29914,
+        "same_pair": true
+      },
+      "rev03_DDR5_broadside_fext": {
+        "author_dB": -25.412451,
+        "independent_dB": -25.841404,
+        "delta_dB": -0.428953,
+        "same_pair": true
+      },
+      "rev04_QSFP_next": {
+        "author_dB": -26.114966,
+        "independent_dB": -26.568809,
+        "delta_dB": -0.453843,
+        "same_pair": true
+      },
+      "rev04_QSFP_fext": {
+        "author_dB": -51.290787,
+        "independent_dB": -73.863302,
+        "delta_dB": -22.572515,
+        "same_pair": false
+      },
+      "rev04_DDR5_next": {
+        "author_dB": -28.563338,
+        "independent_dB": -29.157249,
+        "delta_dB": -0.593911,
+        "same_pair": false
+      },
+      "rev04_DDR5_fext": {
+        "author_dB": -23.599422,
+        "independent_dB": -24.742617,
+        "delta_dB": -1.143195,
+        "same_pair": false
+      },
+      "rev04_DDR5_broadside_next": {
+        "author_dB": -49.885522,
+        "independent_dB": -50.284295,
+        "delta_dB": -0.398772,
+        "same_pair": true
+      },
+      "rev04_DDR5_broadside_fext": {
+        "author_dB": -26.801028,
+        "independent_dB": -27.310644,
+        "delta_dB": -0.509616,
+        "same_pair": true
+      }
+    },
+    "interpretation": [
+      "49 对按长度加权的静态截面均值无一偏差超过 3 Ω。按原文两种 TDR 窗口分别比较，固定窗 10 对、路径窗 14 对超差，合并 14 对。作者声明以中位数判定，本报告将时域偏差、静态偏差和过门槛失败分开计数。",
+      "几何简化可检查。PCIE_RX00 的 sections 全程按 0.424 mm 中心距，实际还含 5.725 mm 的 0.750 mm 中心距段。QSFP2_TX4 有约 3.448 mm 的斜向并行段，垂直中心距约 0.2998 mm，作者仅列 0.424 和 0.214 mm。QSFP 内层作者列 0.744 mm 中心距得 93.512 Ω，低于同宽 0.424 mm 的 95.212 Ω，独立孤立双线解分别为 96.455 和 96.322 Ω。需说明插值、边界与阻焊处理。",
+      "Rev03 QSFP 两个偏移恰为 0.240 mm 的区间长度分别为 0.34385、0.16823 mm。按严格小于计 296 段、196.711 mm，二进制浮点直接比较计 298 段、197.223 mm，与作者相同。Rev04 同口径 25 段、9.788 mm，DDR5 两版均一致。",
+      "平行模型 QSFP 最坏 NEXT 组合和频点在两版均吻合，改善 22.626 dB。Rev04 的 FEXT 对理想内层模式速度相等的假设极敏感，独立值与作者相差约 22.57 dB。DDR5 宽边最坏 NEXT、FEXT 均复现改善趋势，全总线最坏值主要由同层外层线决定。DDR5 最坏 FEXT 的 DQ0/1 与 DQ24/25 近似对称。",
+      "作者将 5 dB 判据用于所列频点，汇总 worst_lane_il_db 的 4.621 dB 对应 PCIe TX15 在 16 GHz。QSFP2_RX1 的 6.352 dB 在光口 12.890625 GHz 奈奎斯特频率之外，是已单列的带外峰值。不能把频点通过外推成 0 至 16 GHz 全带通过，亦无依据把带外峰直接判为光口规范失败。",
+      "静态阻抗与时域信号的受损程度不同。QSFP2_RX4 对应的典型 0.424 mm 中心距外层截面独立值 91.995 Ω，作者 95.284 Ω，局部差值 −3.289 Ω。该局部超差适用于 QSFP1_RX4、QSFP2_RX4。全通道长度加权后的静态差值均未超过 3 Ω。"
+    ],
+    "QSFP2_RX1": {
+      "author_peak_dB_GHz": [6.352051, 15.3],
+      "delta_at_15p30_dB": 0.139561,
+      "delta_peak_dB": 0.170678,
+      "delta_peak_GHz": -0.05,
+      "author_full_window_min_ohm": 53.222747,
+      "independent_full_window_min_ohm": 51.397884
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_hole_clearance": 0.17,
+        "min_hole_to_hole": 0.25,
+        "min_track_width": 0.042,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.075,
+        "min_via_diameter": 0.35
+      },
+      "drc_exclusions": []
+    }
+  },
+  "meta": {
+    "filename": "pcie_accel_20l_rev02.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.1,
+        "track_width": 0.2,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "priority": 2147483647
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": []
+  }
+}
